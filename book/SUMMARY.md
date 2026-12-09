@@ -16,6 +16,8 @@
 
 - [Kernel start-up](kernel/startup/index.md)
   - [Reference](kernel/startup/reference.md)
+- [Objects and handles](kernel/objects/index.md)
+  - [Reference](kernel/objects/reference.md)
 - [Channel](kernel/channel/index.md)
   - [Reference](kernel/channel/reference.md)
 
