@@ -33,6 +33,8 @@
   - [Reference](kernel/waiting/reference.md)
   - [Events, timers and timelines](kernel/waiting/timers.md)
   - [Streams](kernel/waiting/streams.md)
+- [Interrupts, time and processors](kernel/processors/index.md)
+  - [Reference](kernel/processors/reference.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)
