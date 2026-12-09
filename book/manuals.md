@@ -9,7 +9,7 @@ The manual is a book of Markdown pages in `book/`, built into a searchable stati
 
 ## Two kinds of page
 
-A system has a **concept page**, which explains how it works and how it fails, and a **reference page**, which lists every operation as a fixed card. They live in one folder: `kernel/channel/index.md` is the concept page and `kernel/channel/reference.md` is the reference page. A page named `reference.md` is a reference page, and every other page is a concept page. A subject without operations has only a concept page, and a subject with few operations may put `## Operations` after `## Model` on its concept page.
+A system has a **concept page**, which explains how it works and how it fails, and a **reference page**, which lists every operation as a fixed card. They live in one folder: `kernel/channel/index.md` is the concept page and `kernel/channel/reference.md` is the reference page. A page named `reference.md` is a reference page, and every other page is a concept page. A subject without operations, layouts, limits, constants or error codes has only a concept page. A subject with layouts, limits, constants or error codes but no operations has a reference page with only the sections that apply, for example `Overview` and `Types`. A subject with few operations may put `## Operations` after `## Model` on its concept page.
 
 A page starts with `## Overview` of at most 12 lines, and then has only the sections that apply to its subject, in the order below. It leaves out a section that does not apply and never fills it with a sentence that says it is empty. A page may add sections of other names between them.
 
@@ -27,7 +27,7 @@ A page starts with `## Overview` of at most 12 lines, and then has only the sect
 | Considerations | The decisions made, and the alternatives rejected and why. |
 | Future | What is deferred. Each entry says `Trigger:` and the condition that gets it built. |
 
-A reference page has `Overview`, `Operations`, `Types` and `Errors`, and `Errors` only when the page defines the error codes itself. `Operations` has one `###` heading per operation with this card, and a row or section appears only when it applies:
+A reference page has `Overview` and then `Operations`, `Types` and `Errors` only when they apply. `Types` holds the limits, constants and layouts, with offsets, sizes and byte order, and `Errors` is only for a page that defines the error codes itself. `Operations` has one `###` heading per operation with this card, and a row or section appears only when it applies:
 
 - The signature in a code block.
 - A two-column table with the rows `Parameters` (meaning, and each limit with its value, unit and the error beyond it), `Rights` (the handle rights needed on each handle argument), `Blocks` (whether it waits, and what ends the wait) and `Effects` (what changes: signals, resource charges, who owns handles in transit).

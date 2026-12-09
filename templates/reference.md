@@ -36,6 +36,12 @@ operation_name(argument: Type, ...) -> Status
 |---|---|---|
 | `LIMIT_NAME` | <value and unit> | <what it limits> |
 
+A layout is a table of offsets, sizes and fields, after a sentence that gives the byte order.
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | <size in bytes> | <field> |
+
 ## Errors
 
 <Only when this page defines the error codes itself.>
