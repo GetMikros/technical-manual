@@ -5,7 +5,7 @@ description: The operations that create, start, end, inspect and control process
 
 ## Overview
 
-The operations on processes and threads: making them, starting them, ending them, suspending and resuming threads, reading and writing the registers of a stopped thread, and the settings of a process. The syscalls are declared in `kernel/syscalls.yaml` with the rights of each handle argument. Before a handler runs, the generated dispatch checks the handle arguments, as [Objects and handles](../objects/reference.md#overview) says, and a dispatch error leaves everything unchanged. How processes and threads work is in [Processes and threads](index.md). The operations that schedule a thread are in Scheduler, and those on signals and exceptions are in Signals and exceptions.
+The operations on processes and threads: making them, starting them, ending them, suspending and resuming threads, reading and writing the registers of a stopped thread, and the settings of a process. The syscalls are declared in `kernel/syscalls.yaml` with the rights of each handle argument. Before a handler runs, the generated dispatch checks the handle arguments, as [Objects and handles](../objects/reference.md#overview) says, and a dispatch error leaves everything unchanged. How processes and threads work is in [Processes and threads](index.md). The operations that schedule a thread are in [Scheduler](scheduler.md#operations), and those on signals and exceptions are in Signals and exceptions.
 
 An output pointer `out` is prepared as the page on objects says. A call that makes an object and then fails to write its handle destroys the object and releases its charges.
 
@@ -422,6 +422,21 @@ Syscall number 29.
 | `NAME_MAX` | 32 bytes | The longest name of a process or a thread. |
 | `KERNEL_STACK_SIZE` | 32 KiB | The kernel stack of each thread. |
 | Initial stack | up to the end of the user range | A start stack pointer may be the end of the user address range. |
+
+### Scheduler constants
+
+| Name | Value | Meaning |
+|---|---|---|
+| `DEFAULT_PRIORITY` | 16 | The priority of a new thread, with the weight 1024. |
+| `MAX_PRIORITY` | 31 | The highest priority that a call can set. |
+| Weight | 1024 times 1.25 to the power of the priority minus 16, rounded | The weight of a priority. The priority 0 has the weight 29, the priority 16 has 1024 and the priority 31 has 29104. |
+| `SLICE_MAX` | 10 ms | The shortest scheduling period, and the longest that a queued thread waits among few threads. |
+| `PERIOD_PER_THREAD` | 1 ms | The period grows by this much for each runnable thread. |
+| `REQUEST_MAX` | 4 ms | The longest request of a thread. |
+| `MIN_SLICE` | 50 µs | The shortest request, and the slice of a thread whose deadline has come while it is not eligible. |
+| `MAX_CPUS` | 256 | The most processors, and the size of an affinity mask in bits. |
+| `HEARTBEAT` | 1 s | In the diagnostic build, the longest that a processor's timer interrupts stay apart. |
+| `WATCHDOG_LIMIT` | 10 s | In the diagnostic build, how long a processor may go without a timer interrupt, and user threads without running while one waits. |
 
 ### Exit codes
 
