@@ -253,7 +253,7 @@ Syscall number 37.
 | Error | Returned when | State after |
 |---|---|---|
 | `INVALID_ARGS` | `out` is not in writable user memory of `INFO_SIZE` bytes. | Nothing changed. |
-| `INTERRUPTED` | A signal that is not ignored and is not in `mask` is pending, or the thread is to be suspended. | Nothing changed. |
+| `INTERRUPTED` | A signal that is not ignored and is not in `mask` is pending, or the thread is asked to end. A suspension does not return the error: the call runs again when the thread is resumed. | Nothing changed. |
 | `TIMED_OUT` | The deadline passed, or the thread is dead. | Nothing changed. |
 
 ### `signal_return`

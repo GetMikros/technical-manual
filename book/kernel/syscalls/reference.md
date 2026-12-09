@@ -54,7 +54,7 @@ A call returns `OK` in `RAX` when it succeeds, and a negative value when it fail
 | -24 | `PEER_CLOSED` | The other end is gone. |
 | -25 | `NOT_FOUND` | The thing asked for does not exist. |
 | -26 | `ALREADY_EXISTS` | The thing to make exists already. |
-| -27 | `INTERRUPTED` | A signal or a suspension ended a wait. |
+| -27 | `INTERRUPTED` | A signal or an exit request ended a wait. A suspension that ends a wait does not show: the call runs again after the resume. |
 | -28 | `IO` | A device or a pager failed. |
 
 The values -6 to -9 and -16 to -19 are not used.

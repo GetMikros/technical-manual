@@ -34,6 +34,8 @@ For each argument the dispatch converts the register to the type of the table: a
 
 The dispatch does not check pointers. Each handler checks that the range that it uses lies in the user address range, and prepares the memory that it writes before it changes anything, so a call that fails on its address changes nothing.
 
+Preparing makes every page of the range writable. A page that belongs to a [paged memory object](../memory-objects/pager.md) may have to be supplied first, and the thread then waits for its pager, so a call that writes an output can block for that reason even when its own operation never blocks. The preparing fails with `INVALID_ARGS` for a range outside the user address range, with `ACCESS_DENIED` when a memory object under the range is sealed or revoked, and with the error of the memory or of the pager otherwise.
+
 ## Behavior
 
 ### The path of a call

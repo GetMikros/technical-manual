@@ -56,7 +56,7 @@ Syscall number 41.
 
 | Error | Returned when | State after |
 |---|---|---|
-| `INTERRUPTED` | A signal whose action would run is pending for the thread, or the thread is to be suspended: the call runs again when it is resumed, or the thread is asked to end. This is checked before the deadline, so a deadline that has passed with such a signal pending returns `INTERRUPTED`. | The thread is awake. |
+| `INTERRUPTED` | A signal whose action would run is pending for the thread, or the thread is asked to end. A thread that is to be suspended also leaves the sleep, and the call runs again when it is resumed, so a suspension does not return `INTERRUPTED` to the program. This is checked before the deadline, so a deadline that has passed with such a signal pending returns `INTERRUPTED`. | The thread is awake. |
 | `NO_MEMORY` | The kernel cannot make room in the list of sleepers. | The thread does not sleep. |
 
 A sleep that reaches its deadline, and a sleep of a thread that has become `DEAD`, return success.
