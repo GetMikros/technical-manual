@@ -5,7 +5,7 @@ description: The bootloader mikrosboot, a UEFI application that loads the kernel
 
 ## Overview
 
-The bootloader is the UEFI application `mikrosboot`, in the package `mikrosboot`. The boot manager or the firmware starts it. It finds the system partition on its boot disk, reads the kernel and the boot modules of a system version, and checks the kernel image. It then builds the kernel's memory map and page tables, ends the firmware's boot services and jumps to the kernel, which it gives a `BootInfo` as described in [Boot handoff](../handoff/index.md).
+The bootloader is the UEFI application `mikrosboot`, in the package `mikrosboot`. The [boot manager](../manager/index.md) or the firmware starts it. It finds the system partition on its boot disk, reads the kernel and the boot modules of a system version, and checks the kernel image. It then builds the kernel's memory map and page tables, ends the firmware's boot services and jumps to the kernel, which it gives a `BootInfo` as described in [Boot handoff](../handoff/index.md).
 
 The bootloader depends on the firmware's boot services: the file system of its own volume, block and disk I/O, the graphics output, the random number generator, the PCI I/O protocol and the device paths. It reads the system partition itself, with a read-only btrfs reader of its own. It starts no other processor, never enables interrupts and does not return to the firmware once boot services have ended. The [reference](reference.md) lists the files, formats and limits.
 
