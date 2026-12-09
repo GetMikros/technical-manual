@@ -4,6 +4,8 @@
 
 ## Boot
 
+- [Bootloader](boot/loader/index.md)
+  - [Reference](boot/loader/reference.md)
 - [Boot handoff](boot/handoff/index.md)
   - [Reference](boot/handoff/reference.md)
 

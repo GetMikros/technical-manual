@@ -7,7 +7,7 @@ description: What the bootloader gives the kernel at its entry point, the BootIn
 
 The bootloader enters the kernel with one argument, the virtual address of `BootInfo`, and ends its work there. `BootInfo` describes the memory map, the kernel image, the command line, the boot modules, the ACPI root table, the UEFI system table, the framebuffer, a random seed and the boot time. The crate `boot_protocol` defines it, and the bootloader and the kernel both build on that crate.
 
-The handoff depends on the Bootloader, which writes it, and on the kernel entry point, which reads it. The [reference](reference.md) lists every offset, constant and memory kind. This page stops where the kernel has decoded `BootInfo` and starts to use the memory map.
+The handoff depends on the [Bootloader](../loader/index.md), which writes it, and on the kernel entry point, which reads it. The [reference](reference.md) lists every offset, constant and memory kind. This page stops where the kernel has decoded `BootInfo` and starts to use the memory map.
 
 ## Model
 
@@ -39,11 +39,11 @@ The bootloader builds the map from the firmware's final memory map, after boot s
 
 ### Address spaces
 
-The kernel image runs at `kernel_virt_base`, in the kernel image range at the top of the address space, and the physical memory that the direct map covers is at `direct_map_base` plus the physical address. Both bases are randomized when the kernel is position independent, the command line does not say `kaslr=off` and the bootloader got random words, as described in Bootloader. When the bootloader has moved the firmware's runtime services, which the flag `RUNTIME_SERVICES_MAPPED` says, they are at the runtime window, at its fixed address. The page tables of the handoff do not map the window.
+The kernel image runs at `kernel_virt_base`, in the kernel image range at the top of the address space, and the physical memory that the direct map covers is at `direct_map_base` plus the physical address. Both bases are randomized when the kernel is position independent, the command line does not say `kaslr=off` and the bootloader got random words, as described in [Bootloader](../loader/index.md#placing-the-kernel-and-the-direct-map). When the bootloader has moved the firmware's runtime services, which the flag `RUNTIME_SERVICES_MAPPED` says, they are at the runtime window, at its fixed address. The page tables of the handoff do not map the window.
 
 ### Boot modules
 
-The bootloader loads the files of a boot list into memory as boot modules. They replace the boot image of earlier versions of the protocol, and `boot_image_phys` and `boot_image_size` are zero. Each module has its own pages, and the modules are in the order of the boot list. Bootloader describes the list.
+The bootloader loads the files of a boot list into memory as boot modules. They replace the boot image of earlier versions of the protocol, and `boot_image_phys` and `boot_image_size` are zero. Each module has its own pages, and the modules are in the order of the boot list. [Bootloader](../loader/index.md#the-boot-list) describes the list.
 
 ## Behavior
 
