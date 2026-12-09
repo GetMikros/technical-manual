@@ -7,7 +7,7 @@ description: How the kernel gives drivers rights to device memory, I/O ports, in
 
 The kernel drives only the hardware that it needs itself: the interrupt controllers, the timers, the serial port, the framebuffer console and the IOMMUs. Other devices are driven by processes, and the kernel gives such a process the right to the device's resources and a few objects through which the hardware reaches it. A resource is a right to a range of one kind: device memory, I/O ports, interrupt lines, requester IDs for DMA, and a few facilities that are not ranges. An interrupt object signals a process when a device raises an interrupt. A bus transaction initiator (BTI) names a device to the IOMMU, and a pinned memory table (PMT) keeps pages reachable by that device.
 
-This chapter depends on the [objects and handles](../objects/index.md) that carry the rights, on the budgets that pay for the objects, on the [memory objects](../memory-objects/index.md) that DMA reaches, and on the interrupt controllers of [Interrupts, time and processors](../processors/index.md). The calls are in the [reference](reference.md), and the IOMMUs are in IOMMUs and DMA isolation.
+This chapter depends on the [objects and handles](../objects/index.md) that carry the rights, on the budgets that pay for the objects, on the [memory objects](../memory-objects/index.md) that DMA reaches, and on the interrupt controllers of [Interrupts, time and processors](../processors/index.md). The calls are in the [reference](reference.md), and the IOMMUs are in [IOMMUs and DMA isolation](iommu.md).
 
 ## Model
 
