@@ -31,6 +31,8 @@
   - [Pager](kernel/memory-objects/pager.md)
 - [Waiting](kernel/waiting/index.md)
   - [Reference](kernel/waiting/reference.md)
+  - [Events, timers and timelines](kernel/waiting/timers.md)
+  - [Streams](kernel/waiting/streams.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)
