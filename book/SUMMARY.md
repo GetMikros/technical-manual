@@ -23,6 +23,7 @@
 - [Processes and threads](kernel/processes/index.md)
   - [Reference](kernel/processes/reference.md)
   - [Scheduler](kernel/processes/scheduler.md)
+  - [Signals and exceptions](kernel/processes/signals.md)
 - [Address spaces](kernel/address-spaces/index.md)
   - [Reference](kernel/address-spaces/reference.md)
 - [Memory objects](kernel/memory-objects/index.md)

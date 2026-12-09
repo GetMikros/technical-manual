@@ -5,7 +5,7 @@ description: The operations that create, start, end, inspect and control process
 
 ## Overview
 
-The operations on processes and threads: making them, starting them, ending them, suspending and resuming threads, reading and writing the registers of a stopped thread, and the settings of a process. The syscalls are declared in `kernel/syscalls.yaml` with the rights of each handle argument. Before a handler runs, the generated dispatch checks the handle arguments, as [Objects and handles](../objects/reference.md#overview) says, and a dispatch error leaves everything unchanged. How processes and threads work is in [Processes and threads](index.md). The operations that schedule a thread are in [Scheduler](scheduler.md#operations), and those on signals and exceptions are in Signals and exceptions.
+The operations on processes and threads: making them, starting them, ending them, suspending and resuming threads, reading and writing the registers of a stopped thread, and the settings of a process. The syscalls are declared in `kernel/syscalls.yaml` with the rights of each handle argument. Before a handler runs, the generated dispatch checks the handle arguments, as [Objects and handles](../objects/reference.md#overview) says, and a dispatch error leaves everything unchanged. How processes and threads work is in [Processes and threads](index.md). The operations that schedule a thread are in [Scheduler](scheduler.md#operations), and those on signals and exceptions are in [Signals and exceptions](signals.md#operations).
 
 An output pointer `out` is prepared as the page on objects says. A call that makes an object and then fails to write its handle destroys the object and releases its charges.
 
@@ -470,6 +470,107 @@ A written `RFLAGS` keeps only the bits `CF`, `PF`, `AF`, `ZF`, `SF`, `TF`, `DF`,
 The extended state is 8 bytes that hold the length of the area, followed by the area, which is an `XSAVE` image in the standard format. The size of the area is the extended state size of the processor. A written image is refused when it enables a component that is not enabled in `XCR0`, when it uses the compacted format, when the rest of its header is not zero, or when `MXCSR` has a bit outside the mask that the thread's current extended state records, which is `0xFFBF` when it records none.
 
 The debug state is 48 bytes, six values of 8 bytes: `DR0` to `DR3`, `DR6` and `DR7`. A written `DR7` may set only the enable bits `L0` to `L3` and the condition and length fields, may not select I/O breakpoints, and an enabled breakpoint must be at an address in the user address range.
+
+### Exceptions and signals
+
+The exception kinds, the values of `ExceptionKind`:
+
+| Value | Name | Raised by |
+|---|---|---|
+| 1 | `GENERAL` | A fault of a vector that has no kind of its own, such as vectors 4, 5, 7, 9, 15 and 20. |
+| 2 | `PAGE_FAULT` | A page fault, vector 14, that is not resolved. |
+| 3 | `UNDEFINED_INSTRUCTION` | An undefined instruction, vector 6. |
+| 4 | `ARITHMETIC` | A divide error, vector 0. |
+| 5 | `FLOATING_POINT` | A floating point error, vector 16 or 19. |
+| 6 | `BREAKPOINT` | A breakpoint instruction, vector 3. |
+| 7 | `DEBUG` | A debug trap, vector 1. |
+| 8 | `PROTECTION` | A fault of vector 10, 11, 12, 13 (general protection) or 21, and a system call outside the syscall gate. |
+| 9 | `ALIGNMENT` | A misaligned access, vector 17. |
+| 10 | `OUT_OF_MEMORY` | A page fault that could not be resolved for lack of memory. |
+| 11 | `THREAD_STARTING` | A thread starts, with `DEBUG_EVENTS`. |
+| 12 | `THREAD_EXITING` | A thread ends, with `DEBUG_EVENTS`. |
+
+The option `DEBUG_EVENTS` of `exception_channel_create` is `1 << 0`. The actions of `thread_resume_from_exception` are `RESUME` 0, `TERMINATE` 1 and `DELIVER_SIGNAL` 2.
+
+The report of an exception is 48 bytes (`0x30`), in the byte order of the machine:
+
+| Offset | Size | Field |
+|---|---|---|
+| `0x00` | 4 | The kind |
+| `0x04` | 4 | Zero |
+| `0x08` | 8 | The object ID of the process |
+| `0x10` | 8 | The object ID of the thread |
+| `0x18` | 8 | The address: the faulting address for `PAGE_FAULT`, the entry address for `THREAD_STARTING`, 0 for `THREAD_EXITING`, otherwise the address of the instruction |
+| `0x20` | 8 | The vector in the low byte, and for the vectors 8, 10, 11, 12, 13, 14, 17, 21, 29 and 30, where the processor pushes an error code, that code in the high 32 bits. A system call outside the gate reports the vector 13 with the code 0, and the thread events report 0. |
+| `0x28` | 8 | The report number of the thread, which `thread_resume_from_exception` takes. The first report of a thread has the number 1. |
+
+Signal numbers:
+
+| Value | Name | Default action |
+|---|---|---|
+| 4 | `ILL` | Terminate |
+| 5 | `TRAP` | Terminate |
+| 7 | `BUS` | Terminate |
+| 8 | `FPE` | Terminate |
+| 9 | `KILL` | Terminate. It cannot be caught, blocked or ignored. |
+| 11 | `SEGV` | Terminate |
+| 17 | `CHLD` | Ignore |
+| 18 | `CONT` | Continue |
+| 19 | `STOP` | Stop. It cannot be caught, blocked or ignored. |
+| 20 | `TSTP` | Stop |
+| 21 | `TTIN` | Stop |
+| 22 | `TTOU` | Stop |
+| 23 | `URG` | Ignore |
+| 28 | `WINCH` | Ignore |
+
+Every other number from 1 to `SIG_MAX` has the default action terminate. The signal with the number `n` has the bit `1 << (n - 1)` in a mask.
+
+| Name | Value | Meaning |
+|---|---|---|
+| `SIG_MAX` | 64 | The highest signal number. |
+| `SIG_RT_MIN` | 32 | The first real-time signal number. |
+| `RT_QUEUE_MAX` | 1024 | The most real-time signals that a process and its threads hold queued. |
+| `ALTSTACK_MIN` | 16384 bytes | The smallest alternate signal stack. |
+| `ACTION_SIZE` | 32 bytes | The size of an action record. |
+| `INFO_SIZE` | 40 bytes | The size of a signal information record. |
+
+The action record is 32 bytes:
+
+| Offset | Size | Field |
+|---|---|---|
+| `0x00` | 8 | The handler: 0 for the default action, 1 to ignore, otherwise the address of a handler in the user address range |
+| `0x08` | 8 | The mask of signals that are blocked while the handler runs |
+| `0x10` | 8 | The restorer, an address in the user address range when there is a handler |
+| `0x18` | 4 | The flags: `RESTART` `1 << 0`, `ONSTACK` `1 << 1`, `NODEFER` `1 << 2`, `RESETHAND` `1 << 3`. Other bits are refused. |
+| `0x1C` | 4 | Zero |
+
+The information record is 40 bytes:
+
+| Offset | Size | Field |
+|---|---|---|
+| `0x00` | 4 | The signal number |
+| `0x04` | 4 | The code: 0 sent to a process, 1 sent to a thread, 2 from an exception. The value 3, for the kernel, is defined and never used. |
+| `0x08` | 8 | The object ID of the sender |
+| `0x10` | 8 | The value that the sender gave |
+| `0x18` | 8 | The address of an exception |
+| `0x20` | 4 | The kind of the exception |
+| `0x24` | 4 | Zero |
+
+### Signal frame
+
+The kernel writes this frame on the stack of a thread to run a handler. The context address is the highest address aligned to 64 bytes at which the frame ends at or below the stack pointer less 128 bytes, or below the end of the alternate stack. The frame starts 72 bytes below the context address and must lie in the user address range.
+
+| Offset from the context address | Size | Field |
+|---|---|---|
+| -72 | 8 | The restorer, which the handler returns to |
+| -64 | 40 | The signal information record |
+| `0x00` | 160 | The general registers, in the layout of the [thread state](#thread-state) |
+| `0xA0` | 8 | The mask of blocked signals that the thread had before the wait or the handler, not a temporary wait mask |
+| `0xA8` | 8 | The length of the extended state |
+| `0xB0` | 16 | Zero |
+| `0xC0` | the length at `0xA8` | The extended state, an `XSAVE` image |
+
+The 24 bytes from 24 below the context address to the context address are zero. The handler starts with `RDI` the signal number, `RSI` the address of the information record, `RDX` the context address, `RSP` the address of the restorer's slot, and the direction flag clear. The other registers keep the values of the interrupted code, and `RAX` holds the status `INTERRUPTED` of a system call that the handler interrupted and that is not restarted.
 
 ### Information records
 

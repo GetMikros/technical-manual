@@ -7,7 +7,7 @@ description: How the kernel represents processes and threads, how they are made,
 
 A process is a handle table, an address space and a budget that threads run in. A thread is the unit that runs: it has its own kernel stack, a priority, an affinity and a set of saved user registers. Both are [objects](../objects/index.md), and a process refers to them only through handles.
 
-The kernel makes exactly one process by itself, `init`, as the [start-up](../startup/index.md#loading-and-starting-init) describes. Every other process is made by a process that holds a budget and a handle to the new process. This chapter covers the life of a process and its threads. How the scheduler runs the threads is in [Scheduler](scheduler.md), and how signals and exceptions reach them is in Signals and exceptions. The [reference](reference.md) lists the operations, the states and the records.
+The kernel makes exactly one process by itself, `init`, as the [start-up](../startup/index.md#loading-and-starting-init) describes. Every other process is made by a process that holds a budget and a handle to the new process. This chapter covers the life of a process and its threads. How the scheduler runs the threads is in [Scheduler](scheduler.md), and how signals and exceptions reach them is in [Signals and exceptions](signals.md). The [reference](reference.md) lists the operations, the states and the records.
 
 ## Model
 
