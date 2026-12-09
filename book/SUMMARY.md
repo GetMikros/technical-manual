@@ -22,6 +22,7 @@
   - [Reference](kernel/objects/reference.md)
 - [Memory objects](kernel/memory-objects/index.md)
   - [Reference](kernel/memory-objects/reference.md)
+  - [Pager](kernel/memory-objects/pager.md)
 - [Channel](kernel/channel/index.md)
   - [Reference](kernel/channel/reference.md)
 

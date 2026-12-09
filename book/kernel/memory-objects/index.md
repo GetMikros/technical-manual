@@ -7,7 +7,7 @@ description: The kernel's memory objects, the objects that own memory and that p
 
 A memory object is a range of bytes that is made of pages. It is the only way a process gets memory: a process maps a memory object into its address space, or reads and writes it through a handle. An object has a size in whole pages and, for most kinds, owns the frames behind its pages. It is an [object](../objects/index.md) like any other, and a process refers to it through a handle.
 
-A memory object depends on the [physical memory](../physical/index.md) for its frames, on the budget of its creator for what it holds, and on the address spaces that map it, which it has to tell when a page changes. A paged object, whose pages a pager supplies, has its own page, Pager. The [reference](reference.md) lists the operations, the kinds, the options, the seals and the limits.
+A memory object depends on the [physical memory](../physical/index.md) for its frames, on the budget of its creator for what it holds, and on the address spaces that map it, which it has to tell when a page changes. A paged object, whose pages a pager supplies, has its own page, [Pager](pager.md). The [reference](reference.md) lists the operations, the kinds, the options, the seals and the limits.
 
 ## Model
 
@@ -110,7 +110,7 @@ The exact state after each call is in the error tables of the [reference](refere
 | Not resizable | `mem_set_size` on an object created without `RESIZABLE` | `NOT_SUPPORTED`, even for the size that it has. | Create the object with `RESIZABLE`. |
 | Sealed | A seal forbids the call | `ACCESS_DENIED`, or `BAD_STATE` for a write seal that cannot be added. | None: a seal is permanent. Make a clone. |
 | Wrong kind | The call needs another kind | `NOT_SUPPORTED`. | Use an object of the right kind. |
-| A write of an unmapped page of a paged object waits | The pager is slow or has gone | The call waits for the pager, and ends with `IO` when the pager fails the page or is gone. | See Pager. |
+| A write of an unmapped page of a paged object waits | The pager is slow or has gone | The call waits for the pager, and ends with `IO` when the pager fails the page or is gone. | See [Pager](pager.md#failure-modes). |
 | A bad range | The range is outside the object, or the offset and length are not page-aligned where the call needs it | `OUT_OF_RANGE` or `INVALID_ARGS`. | Correct the range. |
 
 ## Security considerations
