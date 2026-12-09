@@ -1,0 +1,12 @@
+{
+	"name": "technical-manual",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"setup": "npm ci --prefix site",
+		"check": "node tools/check.mjs --strict",
+		"dev": "npm run dev --prefix site",
+		"build": "npm run check && npm run build --prefix site",
+		"preview": "npm run preview --prefix site"
+	}
+}
