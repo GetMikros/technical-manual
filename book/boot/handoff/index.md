@@ -117,6 +117,8 @@ Deliberately absent: a boot image (the fields are zero), a copy of the ACPI tabl
 
 ## Failure modes
 
+The failures of the bootloader before it enters the kernel, including a memory map or page tables that cannot be built, are in [Bootloader](../loader/index.md#failure-modes).
+
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
 | Wrong magic | The address does not hold a `BootInfo`. | The kernel panics at its entry point. | Start the kernel with its own bootloader. |
@@ -125,8 +127,6 @@ Deliberately absent: a boot image (the fields are zero), a copy of the ACPI tabl
 | Entry size too small | `memory_map_entry_size` is below 24. | The kernel panics when it reads the memory map. | As above. |
 | Kernel of another major version | The kernel's note names a major version other than 1. | The bootloader refuses the kernel and reports a failure before boot services end. | Install a kernel of major version 1. |
 | Framebuffer fails the checks | Its geometry or range is wrong. | The kernel clears `FRAMEBUFFER_PRESENT` in its copy, logs a warning and boots without a framebuffer. | None is needed. |
-| The memory map or the page tables cannot be built | A firmware range overlaps another in the final map, the buffer for the map is full, a range of a kind that the direct map covers ends above `DIRECT_MAP_LIMIT`, or the pool of frames for page tables runs out | The bootloader stops the processor with interrupts disabled and shows nothing, because boot services have ended. | Restart the machine. |
-| 5-level paging is enabled | `CR4.LA57` is set when the bootloader starts to prepare | The bootloader reports the failure before boot services end and does not enter the kernel. | Start the bootloader with 4-level paging. |
 
 ## Security considerations
 

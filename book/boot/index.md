@@ -22,7 +22,7 @@ This chapter covers everything from the firmware's hand-off to the kernel until 
 
 ### The storage
 
-The boot disk has a GUID partition table. The image build creates an EFI system partition, a FAT32 file system with the type GUID of an EFI system partition, and a system partition. The system partition has the root partition type `fa730af6-8ba3-42d9-b155-466909d08135` and a btrfs file system.
+The boot disk has a GUID partition table. The image build creates an EFI system partition, a FAT32 file system, and a system partition, a btrfs file system whose partition type the bootloader looks for, as the [bootloader reference](loader/reference.md#guid-partition-table) says.
 
 | Where | Path | Holds |
 |---|---|---|

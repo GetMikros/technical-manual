@@ -151,4 +151,3 @@ The action Firmware settings exists only when bit 0 of the variable `OsIndicatio
 | Name | Value | Meaning |
 |---|---|---|
 | Countdown step | 1 second | The countdown of `timeout` runs down by one each second. |
-| Watchdog | Disabled | Before it shows the menu, the boot manager sets the firmware's watchdog timer to 0, which turns it off. It does not do so before it starts an image at once or without a menu. |
