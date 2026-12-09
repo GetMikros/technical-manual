@@ -37,6 +37,8 @@
   - [Reference](kernel/processors/reference.md)
   - [Entering the kernel](kernel/processors/entry.md)
   - [Starting the processors](kernel/processors/smp.md)
+  - [Time and the timer](kernel/processors/time.md)
+  - [Locks and preemption](kernel/processors/locks.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)

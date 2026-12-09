@@ -5,7 +5,7 @@ description: The selectors, TSS layout, vectors, frame layout, per-processor dat
 
 ## Overview
 
-The constants and layouts of the processor layer of the x86-64 kernel, and the one system call that belongs to it, `system_get_cpu_count`. [Interrupts, time and processors](index.md) explains how they are used, [Entering the kernel](entry.md) how the entry code uses the frame and the per-processor fields, [Starting the processors](smp.md) how the other processors start and Time and the timer how the clock and the timer work. All values are those of the x86-64 kernel.
+The constants and layouts of the processor layer of the x86-64 kernel, and the one system call that belongs to it, `system_get_cpu_count`. [Interrupts, time and processors](index.md) explains how they are used, [Entering the kernel](entry.md) how the entry code uses the frame and the per-processor fields, [Starting the processors](smp.md) how the other processors start and [Time and the timer](time.md) how the clock and the timer work. All values are those of the x86-64 kernel.
 
 ## Operations
 

@@ -7,7 +7,7 @@ description: How the kernel sets up each x86-64 processor, takes interrupts and 
 
 The processor layer of the kernel is the part that talks to the hardware of one processor and of the processors together. It gives each processor its segments, stacks and data, takes every interrupt and exception through one entry path, programs the interrupt controllers, keeps the monotonic clock and the timer, starts the processors beyond the first, and fixes the rules by which kernel code takes locks.
 
-It depends on the ACPI tables that the firmware left, for the processors and the interrupt controllers and the timers, and on the [scheduler](../processes/scheduler.md) and the [signals and exceptions](../processes/signals.md) of the rest of the kernel, to which it hands the timer interrupt and the exceptions of user threads. Its parts are [Entering the kernel](entry.md), [Starting the processors](smp.md), Time and the timer and Locks and preemption. The [reference](reference.md) lists the selectors, vectors, layouts and constants.
+It depends on the ACPI tables that the firmware left, for the processors and the interrupt controllers and the timers, and on the [scheduler](../processes/scheduler.md) and the [signals and exceptions](../processes/signals.md) of the rest of the kernel, to which it hands the timer interrupt and the exceptions of user threads. Its parts are [Entering the kernel](entry.md), [Starting the processors](smp.md), [Time and the timer](time.md) and [Locks and preemption](locks.md). The [reference](reference.md) lists the selectors, vectors, layouts and constants.
 
 ## Model
 
@@ -33,11 +33,11 @@ The kernel does not read the interrupt source override entries of the MADT, so a
 
 ### The clock and the timer
 
-The monotonic clock counts nanoseconds from the end of the clock's setup. Its source is the invariant time stamp counter when there is one, otherwise the HPET, otherwise the ACPI power management timer. Each processor has a local APIC timer that interrupts at the deadline that the scheduler sets, and the timer interrupt is what ends time slices, wakes sleepers and serves the kernel's maintenance deadlines. Time and the timer describes both.
+The monotonic clock counts nanoseconds from the end of the clock's setup. Its source is the invariant time stamp counter when there is one, otherwise the HPET, otherwise the ACPI power management timer. Each processor has a local APIC timer that interrupts at the deadline that the scheduler sets, and the timer interrupt is what ends time slices, wakes sleepers and serves the kernel's maintenance deadlines. [Time and the timer](time.md) describes both.
 
 ### Locks
 
-Kernel code takes spin locks. A lock never disables interrupts itself, because kernel code runs with interrupts disabled except at preemption points and while a processor is idle. Every lock has a class, and a thread that holds a lock takes only locks of classes that come later in one fixed order. Locks and preemption describes the rules.
+Kernel code takes spin locks. A lock never disables interrupts itself, because kernel code runs with interrupts disabled except at preemption points and while a processor is idle. Every lock has a class, and a thread that holds a lock takes only locks of classes that come later in one fixed order. [Locks and preemption](locks.md) describes the rules.
 
 ## Behavior
 

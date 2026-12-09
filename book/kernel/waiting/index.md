@@ -53,7 +53,7 @@ A futex waits on a word of memory. `futex_wait` names an address, and the kernel
 
 Every wait takes an absolute deadline on the monotonic clock, in nanoseconds. The kernel has no relative timeout and no slack. `i64::MAX` is no deadline.
 
-The clock is the invariant time stamp counter when the processor has one, otherwise the HPET, otherwise the ACPI power management timer. `clock_get_monotonic` returns it, and the clock page that the initial process receives lets a program compute it from the counter without a call. The clock starts at 0 when the kernel sets it up. When the kernel starts the other processors and finds that their counters disagree, it moves the clock to the HPET and goes on from the time it had reached, if there is an HPET. Without an HPET the clock stays on the counter, and each processor reads its own counter, so the time that one processor reads can be earlier than what another read before. The clock page describes the source that the clock has when the initial process starts.
+`clock_get_monotonic` returns the clock, and the clock page that the initial process receives lets a program compute it from the counter without a call. The clock starts at 0 when the kernel sets it up. Its source, which is the time stamp counter, the HPET or the ACPI power management timer, how it is read, and when it moves from the counter to the HPET, are in [Time and the timer](../processors/time.md). The clock page describes the source that the clock has when the initial process starts.
 
 ## Behavior
 

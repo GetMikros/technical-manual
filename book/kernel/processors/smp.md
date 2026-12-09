@@ -7,7 +7,7 @@ description: How the boot processor finds the other processors in the MADT, star
 
 The kernel starts on one processor, the boot processor, and starts the others before it starts `init`. It finds them in the ACPI MADT, starts them one at a time with the INIT and startup interrupts through a page of real-mode code, checks that each has the features that the boot processor has, compares each one's time stamp counter with the boot processor's, and lets them all run the scheduler once the clock is final. A processor that does not start, or whose features differ, is left unused, and the kernel runs on the rest. A processor whose counter disagrees is used.
 
-This page depends on the local APIC and the clock that [Interrupts, time and processors](index.md) and Time and the timer describe. The values are in the [reference](reference.md#starting-processors).
+This page depends on the local APIC and the clock that [Interrupts, time and processors](index.md) and [Time and the timer](time.md) describe. The values are in the [reference](reference.md#starting-processors).
 
 ## Model
 
@@ -77,7 +77,7 @@ Each started processor's time stamp counter is compared with the boot processor'
 
 When both see no difference, the counters agree. Otherwise, when the boot processor's CPUID reports `IA32_TSC_ADJUST` and fewer than three corrections have been made, the boot processor tells the starting processor to add a number to that register, the largest it recorded when the processor was behind or at least as far behind as ahead, and the negative of the largest it recorded otherwise, and waits for the processor to confirm, for up to 100 ms. The comparison then runs again, so a processor takes up to four comparisons. The kernel reads the CPUID bit on the boot processor and does not compare it between processors, and the starting processor reads and writes the register without a check of its own. When the register is not reported, when the corrections are used up, or when a comparison or a confirmation did not finish, the counters disagree. A comparison that is given up while a correction waits has no hand-shake of its own, and if the processor confirms after the boot processor has given up, the two can wait for each other for ever.
 
-The boot processor logs, for each processor, how far apart the counters were at first and after the corrections, and whether the register is present, which is the boot processor's answer. A disagreement does not stop the processor: it stays in use. It is kept, and it decides the clock's source after the last processor has started, as Time and the timer describes.
+The boot processor logs, for each processor, how far apart the counters were at first and after the corrections, and whether the register is present, which is the boot processor's answer. A disagreement does not stop the processor: it stays in use. It is kept, and it decides the clock's source after the last processor has started, as [Time and the timer](time.md#the-clock-after-the-processors-start) describes.
 
 ### The release
 
