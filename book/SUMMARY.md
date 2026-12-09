@@ -29,6 +29,8 @@
 - [Memory objects](kernel/memory-objects/index.md)
   - [Reference](kernel/memory-objects/reference.md)
   - [Pager](kernel/memory-objects/pager.md)
+- [Waiting](kernel/waiting/index.md)
+  - [Reference](kernel/waiting/reference.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)
