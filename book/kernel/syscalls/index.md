@@ -34,7 +34,7 @@ For each argument the dispatch converts the register to the type of the table: a
 
 The dispatch does not check pointers. Each handler checks that the range that it uses lies in the user address range, and prepares the memory that it writes before it changes anything, so a call that fails on its address changes nothing.
 
-Preparing makes every page of the range writable. A page that belongs to a [paged memory object](../memory-objects/pager.md) may have to be supplied first, and the thread then waits for its pager, so a call that writes an output can block for that reason even when its own operation never blocks. The preparing fails with `INVALID_ARGS` for a range outside the user address range, with `ACCESS_DENIED` when a memory object under the range is sealed or revoked, and with the error of the memory or of the pager otherwise.
+Preparing makes every page of the range writable. A page that belongs to a [paged memory object](../memory-objects/pager.md) may have to be supplied first, and the thread then waits for its pager, so a call that writes an output can block for that reason even when its own operation never blocks. Preparing charges a little kernel memory to the caller's budget while the call runs. It fails with `INVALID_ARGS` for a range outside the user address range or one that is not mapped writable in the address space, with `ACCESS_DENIED` when a memory object under the range is sealed or revoked, with `NO_RESOURCES` when the budget refuses the charge, and with the error of the memory or of the pager otherwise. Where another page lists `ACCESS_DENIED`, `NO_RESOURCES` or `NO_MEMORY` for an output that cannot be made writable, an output that is not mapped writable gives `INVALID_ARGS` as well.
 
 ## Behavior
 

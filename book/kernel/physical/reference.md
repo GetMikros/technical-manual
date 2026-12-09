@@ -5,7 +5,29 @@ description: The constants, the page table entry layout, the cache policies and 
 
 ## Overview
 
-The constants, layouts and interfaces of physical memory in the kernel. They are internal to the kernel and no syscall reaches them directly: the calls that give a process memory are described with [memory objects](../objects/reference.md) and address spaces. How the parts work together is in [Physical memory](index.md). The constants that place the kernel's regions in the address space, such as the dynamic region, are in the [Kernel start-up reference](../startup/reference.md#constants), and those of the direct map and the memory kinds are in the [Boot handoff reference](../../boot/handoff/reference.md#addresses-on-x86_64).
+The constants, layouts and interfaces of physical memory in the kernel. They are internal to the kernel, except that `system_get_memory_info` reports two counts of the frame allocator. The calls that give a process memory are described with [memory objects](../memory-objects/reference.md) and address spaces. How the parts work together is in [Physical memory](index.md). The constants that place the kernel's regions in the address space, such as the dynamic region, are in the [Kernel start-up reference](../startup/reference.md#constants), and those of the direct map and the memory kinds are in the [Boot handoff reference](../../boot/handoff/reference.md#addresses-on-x86_64).
+
+## Operations
+
+### `system_get_memory_info`
+
+```text
+system_get_memory_info(out: *mut u8) -> Status
+```
+
+Syscall number 62.
+
+| Field | Value |
+|---|---|
+| Parameters | `out` receives a record of 16 bytes, little-endian: the number of frames that the frame allocator manages, a `u64`, at `0x00`, and the number of free frames, a `u64`, at `0x08`. Both are 0 when the allocator is not set up. |
+| Rights | No handle argument. |
+| Blocks | Only to make `out` writable, as [Syscall interface](../syscalls/index.md#the-checks-of-the-dispatch) says. |
+| Effects | Nothing changes. The counts are of frames of the page size, taken with the allocator's lock held. |
+
+| Error | Returned when | State after |
+|---|---|---|
+| `INVALID_ARGS` | `out` is not in the user address range for 16 bytes. | Nothing changed. |
+| `ACCESS_DENIED`, `NO_RESOURCES` or `NO_MEMORY` | `out` cannot be made writable. | Nothing changed. |
 
 ## Types
 
