@@ -20,6 +20,8 @@
   - [Reference](kernel/physical/reference.md)
 - [Objects and handles](kernel/objects/index.md)
   - [Reference](kernel/objects/reference.md)
+- [Processes and threads](kernel/processes/index.md)
+  - [Reference](kernel/processes/reference.md)
 - [Address spaces](kernel/address-spaces/index.md)
   - [Reference](kernel/address-spaces/reference.md)
 - [Memory objects](kernel/memory-objects/index.md)
