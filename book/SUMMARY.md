@@ -42,6 +42,8 @@
   - [Starting the processors](kernel/processors/smp.md)
   - [Time and the timer](kernel/processors/time.md)
   - [Locks and preemption](kernel/processors/locks.md)
+- [Diagnostics](kernel/diagnostics/index.md)
+  - [Reference](kernel/diagnostics/reference.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)
