@@ -164,7 +164,7 @@ Deliberately absent: signature or hash verification of the kernel image and of t
 
 ## Security considerations
 
-- The bootloader verifies no signature or hash of the kernel image or of the boot modules. It checks the structure of the kernel image and the checksums of the partition tables and of the file system, which detect damage and not tampering. The firmware's Secure Boot, when it is on, verifies the image of the bootloader only, as Boot describes.
+- The bootloader verifies no signature or hash of the kernel image or of the boot modules. It checks the structure of the kernel image and the checksums of the partition tables and of the file system, which detect damage and not tampering. The firmware's Secure Boot, when it is on, verifies the image of the bootloader only, as [Boot](../index.md#security-considerations) describes.
 - Whoever can write `boot.conf` or set the load options of the image controls the command line, including `root=`, `system=`, `nodrivers` and `kaslr=off`.
 - Only `renew_guids` in `boot.conf` makes the bootloader write to the disk, and it changes only the GUIDs and the checksums of the partition tables and then `boot.conf`.
 - A relocation writes 8 bytes inside the image, because the bootloader refuses any other kind of relocation and any target outside a loaded segment.

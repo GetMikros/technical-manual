@@ -130,4 +130,4 @@ Deliberately absent: a boot image (the fields are zero), a copy of the ACPI tabl
 
 ## Security considerations
 
-The kernel trusts the bootloader that started it. It checks the magic, the version, the sizes, the memory map entry size and the framebuffer of `BootInfo`, and nothing else in it, and reads the addresses in it through the direct map. What is verified before the bootloader runs is described in Boot.
+The kernel trusts the bootloader that started it. It checks the magic, the version, the sizes, the memory map entry size and the framebuffer of `BootInfo`, and nothing else in it, and reads the addresses in it through the direct map. What is verified before the bootloader runs is described in [Boot](../index.md#security-considerations).

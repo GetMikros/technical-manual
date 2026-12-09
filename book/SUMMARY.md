@@ -4,6 +4,7 @@
 
 ## Boot
 
+- [Boot](boot/index.md)
 - [Boot manager](boot/manager/index.md)
   - [Reference](boot/manager/reference.md)
 - [Bootloader](boot/loader/index.md)

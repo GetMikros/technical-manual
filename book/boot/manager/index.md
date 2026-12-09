@@ -107,7 +107,7 @@ Deliberately absent: authentication of the menu or of the entries file, any chec
 
 - Whoever can write `\EFI\Mikros\entries.yaml` decides which images start and with which load options, and the load options of the bootloader are words of the kernel command line. The boot manager has no authentication.
 - Holding a key at the start only stops the default entry from starting when a display mode is usable. It starts no other entry and unlocks nothing. Without a usable display the default entry starts whether or not a key is held.
-- The boot manager does not verify the image that it starts. The firmware's security policy applies through `LoadImage`, and a refusal with `EFI_SECURITY_VIOLATION` shows as a failure to start. Boot describes what the image build signs.
+- The boot manager does not verify the image that it starts. The firmware's security policy applies through `LoadImage`, and a refusal with `EFI_SECURITY_VIOLATION` shows as a failure to start. [Boot](../index.md#security-considerations) describes what the image build signs.
 - Detected systems come from firmware variables and from names under `\EFI\` on the boot volume, and the boot manager starts them with no load options.
 
 ## Considerations
