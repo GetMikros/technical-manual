@@ -44,6 +44,7 @@
   - [Locks and preemption](kernel/processors/locks.md)
 - [Diagnostics](kernel/diagnostics/index.md)
   - [Reference](kernel/diagnostics/reference.md)
+  - [Random numbers and firmware variables](kernel/diagnostics/services.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)

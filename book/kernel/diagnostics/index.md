@@ -7,7 +7,7 @@ description: How the kernel keeps its log in a ring of records that writers neve
 
 The kernel keeps one log, a ring of 256 fixed-size records that kernel code and user processes write to and that never makes a writer wait. Every record is written out as a line of text to the serial port as it is made, and drawn on the framebuffer console by a kernel thread. A process reads the log through a log handle, one record at a time, and may take the console over. When the kernel cannot go on, it stops every processor and writes a report of the registers and a backtrace to the serial port and the screen.
 
-This chapter depends on the serial port and the framebuffer that [Kernel start-up](../startup/index.md#the-sequence) sets up, on the clock for the timestamps, and on the [scheduler](../processes/scheduler.md) for the thread that draws. The calls are in the [reference](reference.md). The random number generator and the firmware variable calls, which are also kernel services, are in Random numbers and firmware variables.
+This chapter depends on the serial port and the framebuffer that [Kernel start-up](../startup/index.md#the-sequence) sets up, on the clock for the timestamps, and on the [scheduler](../processes/scheduler.md) for the thread that draws. The calls are in the [reference](reference.md). The random number generator and the firmware variable calls, which are also kernel services, are in [Random numbers and firmware variables](services.md).
 
 ## Model
 
