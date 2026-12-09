@@ -33,6 +33,8 @@
   - [Reference](kernel/waiting/reference.md)
   - [Events, timers and timelines](kernel/waiting/timers.md)
   - [Streams](kernel/waiting/streams.md)
+- [Devices](kernel/devices/index.md)
+  - [Reference](kernel/devices/reference.md)
 - [Interrupts, time and processors](kernel/processors/index.md)
   - [Reference](kernel/processors/reference.md)
   - [Entering the kernel](kernel/processors/entry.md)
