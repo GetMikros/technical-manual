@@ -73,7 +73,7 @@ A section is left out when it does not apply, and is never filled with a sentenc
 [Roadmap](roadmap/index.md)
 ```
 
-Pages before the first part are front pages, a `##` heading is a part, a list item is a chapter, and an item two spaces deeper is a section page of the chapter above it. Pages after the `---` line are back pages. A page with section pages, whether a chapter or a front or back page, is written as a list item and is the `index.md` of its own folder.
+Pages before the first part are front pages, a `##` heading is a part, a list item is a chapter, and an item two spaces deeper is a section page of the chapter above it. Pages after the `---` line are back pages. A page with section pages, whether a chapter or a front or back page, is written as a list item and is the `index.md` of its own folder under `book/`.
 
 ### Naming a page in code
 
@@ -101,7 +101,7 @@ On a push to `main`, CI checks and builds the site and deploys `site/dist` to Gi
 
 ## Implementation
 
-- `tools/book.mjs` reads pages, frontmatter and `SUMMARY.md`. `tools/check.mjs` enforces the structure: frontmatter, headings, section order, the Overview limit, the Failure modes columns, links and anchors, `SUMMARY.md`, the line limit, placeholders, requirement keywords and mermaid syntax. Wording, completeness and whether a section applies are the reviewer's job. It needs only Node, and loads `mermaid` and `jsdom` from `site/node_modules` for the diagram check.
+- `tools/book.mjs` reads pages, frontmatter and `SUMMARY.md`. `tools/check.mjs` enforces the structure: frontmatter, headings, section order, the Overview limit, the Failure modes columns, links and anchors, `SUMMARY.md`, the line limit, placeholders, requirement keywords and mermaid syntax. Wording, completeness, whether a section applies, the `Trigger:` of each Future entry and the failing branches of a diagram are the reviewer's job. It is plain Node with no dependencies of its own, and the diagram check loads `mermaid` and `jsdom` from `site/node_modules`, so `npm run setup` comes first.
 - `site/` is an Astro project with Starlight. Its collection loads `../book`, the sidebar is built from `SUMMARY.md`, a remark plugin rewrites relative `.md` links to routes, and the mermaid integration is listed before Starlight so that diagrams are drawn and not shown as code. Search is Pagefind, built from the built HTML and run in the browser.
 - `.github/workflows/manual.yml` installs `site/`, runs the check and the build, and deploys on a push to `main`.
 - `npm run setup` installs the site's dependencies once. `npm run check` runs the check, which exits 1 on problems and prints one `file:line: message` each. `npm run dev` serves the site on `127.0.0.1:4321` with reload, restarts itself when a page is added, removed or renamed or `SUMMARY.md` changes, and has no search, which works only in a build. `npm run build` checks the book and builds the site with its search index into `site/dist`, and `npm run preview` serves that build.

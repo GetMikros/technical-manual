@@ -6,8 +6,9 @@
 //   node tools/check.mjs --no-diagrams   skip the diagram syntax check
 //   node tools/check.mjs --json          machine-readable output
 //
-// Needs only Node. The diagram check also needs `npm ci --prefix site`, because it uses the site's
-// copy of mermaid and jsdom. Wording, completeness and whether a section applies are for the reviewer.
+// Plain Node with no dependencies of its own. The diagram check uses the site's copy of mermaid and
+// jsdom, so run `npm run setup` first; --strict fails without it. Wording, completeness, `Trigger:` in
+// Future and the failing branches of a diagram are for the reviewer.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
