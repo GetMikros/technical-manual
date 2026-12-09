@@ -16,6 +16,8 @@
 
 - [Kernel start-up](kernel/startup/index.md)
   - [Reference](kernel/startup/reference.md)
+- [Physical memory](kernel/physical/index.md)
+  - [Reference](kernel/physical/reference.md)
 - [Objects and handles](kernel/objects/index.md)
   - [Reference](kernel/objects/reference.md)
 - [Channel](kernel/channel/index.md)
