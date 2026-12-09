@@ -61,7 +61,7 @@ description: One sentence of at most 200 characters, shown in search results.
 
 ## Changing the manual
 
-The manual changes first, by pull request, and a human merges it. An agent that finds the manual silent or wrong stops and proposes the page change, and never guesses in code. A design that is not decided stays in the pull request and never becomes a page. `npm run check` checks the structure of the pages, and `npm run build` builds the site. The README has all the commands.
+The manual changes first, by pull request, and a human decides when it is merged. An agent that finds the manual silent or wrong stops and proposes the page change, and never guesses in code. A design that is not decided stays in the pull request and never becomes a page. `npm run check` checks the structure of the pages, and `npm run build` builds the site. The README has all the commands.
 
 ## Future
 
