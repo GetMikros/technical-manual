@@ -45,7 +45,7 @@ Dropping an endpoint sets `PEER_CLOSED` and clears `WRITABLE` on its peer. The m
 
 ## Behavior
 
-`channel_write` and `channel_read` never block. When the queue is full or empty they return `SHOULD_WAIT`, and the caller waits for `WRITABLE` or `READABLE` with `object_wait_one`, `object_wait_async` or a port, and tries again. `channel_call` never waits for room in the peer's queue either, and returns `SHOULD_WAIT` when the queue is full. After a failed `channel_write` the carried handles are still in the caller's handle table, and the MIDL wrapper of the Rust runtime closes them on every failed write.
+`channel_write` and `channel_read` never block. When the queue is full or empty they return `SHOULD_WAIT`, and the caller waits with `object_wait_one`, `object_wait_async` or a port, on a signal mask of `PEER_CLOSED` and either `WRITABLE`, to write, or `READABLE`, to read, and tries again. The mask includes `PEER_CLOSED` because a peer drop clears `WRITABLE` and sets `PEER_CLOSED`. `channel_call` never waits for room in the peer's queue either, and returns `SHOULD_WAIT` when the queue is full. After a failed `channel_write` the carried handles are still in the caller's handle table, and the MIDL wrapper of the Rust runtime closes them on every failed write.
 
 `channel_call` blocks until a reply arrives, the peer closes, the handle is closed by another thread, a pending signal ends the wait, or the deadline passes. A reply that is already stored still wins over a peer that has closed. A call that ends with `INTERRUPTED` is never issued again, and a signal handler with the restart flag lets the call continue.
 
@@ -108,7 +108,8 @@ The exact state after each call is in the error tables of the [reference](refere
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
-| Queue full | The queue holds its maximum number of messages or bytes. | `channel_write` and `channel_call` return `SHOULD_WAIT`. | Wait for `WRITABLE`, then try again. |
+| Queue full for a write | The queue holds its maximum number of messages or bytes. | `channel_write` returns `SHOULD_WAIT`. | Wait for `WRITABLE`, then write again. |
+| Queue full for a call | The queue of the peer is full when `channel_call` sends its request. | `channel_call` returns `SHOULD_WAIT`, and the call is abandoned. It counts against `RETIRED_MAX`, listed in [Types](reference.md#types). It is freed only when a message with its id arrives or when the endpoint is dropped, and the first never happens because the id was never sent. | Wait for `WRITABLE` before the next call, so that a call does not meet a full queue. |
 | Read buffers too small | The oldest queued message is larger than the caller's buffers. | `channel_read` returns `BUFFER_TOO_SMALL`. | Read again with larger buffers. |
 | Reply too big for a call | The reply is larger than the read buffers of `channel_call`. | `channel_call` returns `BUFFER_TOO_SMALL`, and the call is not issued again. | Make a new call with larger buffers. |
 | Reply's handles cannot be installed | The caller's handle table is full, or the kernel cannot allocate memory. | `channel_call` returns `NO_RESOURCES` or `NO_MEMORY`. | Close handles, then make a new call. |
