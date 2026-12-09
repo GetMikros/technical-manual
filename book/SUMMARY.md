@@ -2,6 +2,11 @@
 
 [Introduction](index.md)
 
+## Boot
+
+- [Boot handoff](boot/handoff/index.md)
+  - [Reference](boot/handoff/reference.md)
+
 ## Kernel
 
 - [Channel](kernel/channel/index.md)
