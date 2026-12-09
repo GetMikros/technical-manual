@@ -9,7 +9,7 @@ Read [`book/manuals.md`](book/manuals.md) first. It has the rules for writing an
 | Path | Holds |
 |---|---|
 | `book/` | The manual: Markdown pages in parts. `book/SUMMARY.md` is the table of contents. |
-| `templates/` | `page.md`, the template for a page, and `implementation-AGENTS.md` for implementation repositories. |
+| `templates/` | `concept.md` and `reference.md`, the templates for the two kinds of page, and `implementation-AGENTS.md` for implementation repositories. |
 | `tools/` | `check.mjs`, which checks the structure of the book. It is plain Node with no dependencies of its own; its diagram check uses the site's `mermaid` and `jsdom`, so run `npm run setup` first. |
 | `site/` | The Astro and Starlight project that builds the book into a static site with search. |
 | `AGENTS.md` | The rules for AI agents that work in this repository. |

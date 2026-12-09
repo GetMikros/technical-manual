@@ -4,7 +4,7 @@ This repository is the Mikros technical manual. The rules for pages are in `book
 
 ## Before you write
 
-1. Read `book/manuals.md`, the template `templates/page.md`, and every page you change or link to.
+1. Read `book/manuals.md`, the template for the page you write (`templates/concept.md` or `templates/reference.md`), and every page you change or link to.
 2. The manual is technical and implementation-level: exact interfaces, layouts, limits, orderings, error results and invariants. Never define user interface or user experience: look, layout, wording, interaction design, first-party app design.
 
 ## Changing the manual

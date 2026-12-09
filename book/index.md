@@ -7,7 +7,7 @@ description: What the Mikros technical manual covers, how its parts are organize
 
 This is the technical and implementation manual of Mikros: how each system is built, what its interface does, how it behaves and how it fails, in detail. What is on `main` is in force, and the code follows it. It does not describe user interface or user experience.
 
-Each chapter is one system and reads like API documentation with the system underneath it: the interface first, then the behavior, the implementation, the failure modes and the reasons for the design. [Manuals](manuals.md) has the rules for writing and changing pages. The [Roadmap](roadmap/index.md) says what is built and what is planned.
+Each system has a concept page that explains how it works and how it fails, and a reference page that lists every operation as a fixed card. [Manuals](manuals.md) has the rules for writing and changing pages. The [Roadmap](roadmap/index.md) says what is built and what is planned.
 
 ## Parts
 

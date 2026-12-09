@@ -15,7 +15,11 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { bookDir, bookPath, normalize, pageFiles, parseFrontmatter, readSummary, repoDir, slugOf, summaryItems } from './book.mjs';
 
-const SECTIONS = ['Overview', 'API', 'Behavior', 'Implementation', 'Failure modes', 'Considerations', 'Future']; // in this order
+// The sections a page can have, in order. A page named reference.md is a reference page; every other
+// page is a concept page. A page has a section only when it applies, and a page may add sections of
+// other names anywhere.
+const CONCEPT_SECTIONS = ['Overview', 'Model', 'Operations', 'Behavior', 'Implementation', 'Invariants', 'Failure modes', 'Performance', 'Security considerations', 'Considerations', 'Future'];
+const REFERENCE_SECTIONS = ['Overview', 'Operations', 'Types', 'Errors'];
 const KEYS = ['title', 'description'];
 const MAX_LINES = 800;
 const MAX_DESCRIPTION = 200;
@@ -140,13 +144,15 @@ function checkPage(page, pages, out) {
 	});
 	const seen = new Set();
 	let last = -1;
+	const isReference = page.path.split('/').pop() === 'reference.md';
+	const known = isReference ? REFERENCE_SECTIONS : CONCEPT_SECTIONS;
 	for (const s of sections) {
 		if (seen.has(s.name)) err(s.line, `two \`## ${s.name}\` sections`);
 		seen.add(s.name);
 		if (s.text.length === 0 && s.fences.length === 0) err(s.line, `\`## ${s.name}\` is empty; write what is true, or leave the section out`);
-		const rank = SECTIONS.indexOf(s.name);
+		const rank = known.indexOf(s.name);
 		if (rank === -1) continue;
-		if (rank < last) err(s.line, `\`## ${s.name}\` is out of order; the sections are ${SECTIONS.join(', ')}`);
+		if (rank < last) err(s.line, `\`## ${s.name}\` is out of order; the sections of ${isReference ? 'a reference' : 'a concept'} page are ${known.join(', ')}`);
 		last = Math.max(last, rank);
 	}
 	if (h2[0]?.text !== 'Overview') err(h2[0]?.line ?? 1, 'a page starts with `## Overview`');
