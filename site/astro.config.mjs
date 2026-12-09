@@ -8,8 +8,9 @@ import mermaid from 'astro-mermaid';
 import { readSummary, slugOf } from '../tools/book.mjs';
 import remarkBookLinks from './src/plugins/remark-book-links.mjs';
 
-// Where the site is hosted. For GitHub Pages under a repository the workflow sets
-// DOCS_SITE to https://<owner>.github.io and DOCS_BASE to /<repository>.
+// Where the site is hosted, when it is not at the root of its host. DOCS_SITE is the origin, such as
+// https://example.org, and DOCS_BASE is the path under it, such as /manual. Without them the site is
+// built for the root.
 const site = process.env.DOCS_SITE || undefined;
 const base = process.env.DOCS_BASE || '/';
 

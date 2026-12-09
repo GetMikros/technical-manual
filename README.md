@@ -32,9 +32,9 @@ Change the manual first, by pull request, and then implement it. Settle every qu
 
 Add this repository as the submodule `manual/` and copy `templates/implementation-AGENTS.md` to the root of the implementation repository as `AGENTS.md`, with a `CLAUDE.md` that contains `@AGENTS.md`. Code may name a page in a comment as `[manual: kernel/ipc]`.
 
-## Publishing
+## Building the site
 
-`.github/workflows/manual.yml` checks and builds the site on every pull request and deploys it to GitHub Pages on every push to `main`. The repository's Pages source has to be set to GitHub Actions for the deploy job to work.
+`npm run build` writes the static site, with its search index, to `site/dist`. `.github/workflows/manual.yml` checks the book and builds the site on every pull request and on every push to `main`. It does not host or deploy the site.
 
 ## License
 
