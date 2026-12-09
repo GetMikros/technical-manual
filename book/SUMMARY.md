@@ -14,6 +14,8 @@
 
 ## Kernel
 
+- [Kernel start-up](kernel/startup/index.md)
+  - [Reference](kernel/startup/reference.md)
 - [Channel](kernel/channel/index.md)
   - [Reference](kernel/channel/reference.md)
 
