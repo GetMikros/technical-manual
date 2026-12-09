@@ -35,6 +35,8 @@
   - [Streams](kernel/waiting/streams.md)
 - [Interrupts, time and processors](kernel/processors/index.md)
   - [Reference](kernel/processors/reference.md)
+  - [Entering the kernel](kernel/processors/entry.md)
+  - [Starting the processors](kernel/processors/smp.md)
 - [Syscall interface](kernel/syscalls/index.md)
   - [Reference](kernel/syscalls/reference.md)
 - [Channel](kernel/channel/index.md)

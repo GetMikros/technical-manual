@@ -7,7 +7,7 @@ description: How the kernel sets up each x86-64 processor, takes interrupts and 
 
 The processor layer of the kernel is the part that talks to the hardware of one processor and of the processors together. It gives each processor its segments, stacks and data, takes every interrupt and exception through one entry path, programs the interrupt controllers, keeps the monotonic clock and the timer, starts the processors beyond the first, and fixes the rules by which kernel code takes locks.
 
-It depends on the ACPI tables that the firmware left, for the processors and the interrupt controllers and the timers, and on the [scheduler](../processes/scheduler.md) and the [signals and exceptions](../processes/signals.md) of the rest of the kernel, to which it hands the timer interrupt and the exceptions of user threads. Its parts are Entering the kernel, Starting the processors, Time and the timer and Locks and preemption. The [reference](reference.md) lists the selectors, vectors, layouts and constants.
+It depends on the ACPI tables that the firmware left, for the processors and the interrupt controllers and the timers, and on the [scheduler](../processes/scheduler.md) and the [signals and exceptions](../processes/signals.md) of the rest of the kernel, to which it hands the timer interrupt and the exceptions of user threads. Its parts are [Entering the kernel](entry.md), [Starting the processors](smp.md), Time and the timer and Locks and preemption. The [reference](reference.md) lists the selectors, vectors, layouts and constants.
 
 ## Model
 
@@ -116,9 +116,9 @@ Deliberately absent: a second level of handlers for vectors the kernel keeps and
 
 ## Security considerations
 
-- The user mode of a processor never runs on the kernel's page tables when the processor needs isolation. The tables for user mode map only the code that enters and leaves the kernel, its data, the IDT, the per-processor entry data and the IST stacks. Entering the kernel describes them.
+- The user mode of a processor never runs on the kernel's page tables when the processor needs isolation. The tables for user mode map only the code that enters and leaves the kernel, its data, the IDT, the per-processor entry data and the IST stacks. [Entering the kernel](entry.md#page-table-isolation) describes them.
 - The entry code clears the AC flag when the processor has SMAP, so that kernel code cannot touch user memory by accident, and the routine that copies user memory is the only code that sets it.
-- The entry code restricts branch prediction, clears buffers and issues a barrier where the processor needs it, as Entering the kernel lists.
+- The entry code restricts branch prediction, clears buffers and issues a barrier where the processor needs it, as [Entering the kernel](entry.md#mitigations) lists.
 - The I/O permission bitmap denies every port to user mode until a process is granted a range, and the kernel sets `CR4.UMIP` when the processor reports it, which stops user mode from reading the descriptor table registers.
 - Each processor's GDT, TSS and entry stack are its own, so no processor changes another's segments.
 
