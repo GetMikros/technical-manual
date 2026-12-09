@@ -7,7 +7,7 @@ This repository implements the Mikros technical manual, a book of pages that are
 ## The manual leads
 
 1. Before you add or change behavior, find the page that describes it: search `manual/book/`, or look for `[manual: path]` comments near the code.
-2. Implement what the page says. If the manual is silent, ambiguous or contradicts itself, or you think a page is wrong, stop and ask. Do not fill the gap in code. Propose the change to the page in the manual repository, by pull request, and implement it after a human has merged it.
+2. Implement what the page says. If the manual is silent, ambiguous or contradicts itself, or you think a page is wrong, stop and ask. Do not fill the gap in code. Propose the change to the page in the manual repository, by pull request, and implement it after it has been merged, which a human decides.
 3. Never diverge silently from a page. A difference between the code and a page is a bug that you report.
 4. The manual does not define user interface or user experience. Do not look for them there.
 

@@ -26,7 +26,7 @@ npm run preview   # serve site/dist
 
 ## Changing the manual
 
-Change the manual first, by pull request, and then implement it. Settle every question before the pull request, because pages leave nothing open. A human merges the pull request, and merging puts the change in force.
+Change the manual first, by pull request, and then implement it. Settle every question before the pull request, because pages leave nothing open. A human decides when the pull request is merged, and merging puts the change in force.
 
 ## Using the manual from an implementation repository
 
