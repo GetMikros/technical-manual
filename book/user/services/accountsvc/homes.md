@@ -5,7 +5,7 @@ description: How the accounts service makes, completes, claims for the user and 
 
 ## Overview
 
-Each user's home folder is `/users/<name>`, a subvolume `users/<name>` of the root file system with nine folders in it, all owned by the user. The accounts service makes it in `CreateUser`, deletes it in `DeleteUser` when asked, and at its start completes and claims the folders of the users it finds in its file. It works through two handles: the folder `/users` of its own namespace, for folders and owners, and the root file system's subvolume management, for making and deleting the subvolume. [Accounts service](index.md) has the requests and the reference the errors.
+Each user's home folder is `/users/<name>`, a subvolume `users/<name>` of the root file system with nine folders in it, all owned by the user. The accounts service makes it in `CreateUser`, deletes it in `DeleteUser` when asked, and at its start completes and claims the folders of the users it finds in its file. It works through two handles: the folder `/users` of its own namespace, for folders and owners, and the root file system's subvolume management, for making and deleting the subvolume. [Accounts service](index.md) has the requests and the [reference](reference.md) the errors.
 
 ## Model
 

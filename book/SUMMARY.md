@@ -106,9 +106,12 @@
 - [The time service](user/services/timesvc/index.md)
   - [Reference](user/services/timesvc/reference.md)
 - [Accounts service](user/services/accountsvc/index.md)
+  - [Reference](user/services/accountsvc/reference.md)
   - [User home folders](user/services/accountsvc/homes.md)
 - [The boot attempts service](user/services/bootsvc/index.md)
   - [Reference](user/services/bootsvc/reference.md)
+- [Diagnostic service](user/services/diagsvc/index.md)
+  - [Reference](user/services/diagsvc/reference.md)
 
 ---
 
