@@ -7,7 +7,7 @@ description: How a tmpfs connection gets a subject, how access lists decide a ca
 
 A connection of tmpfs has rights and, optionally, a subject: the user, app and process that it acts for. The rights bound what the connection can ask for. The subject decides what a node's access list allows, and only a node that has an extended list is ever refused to a subject. This page describes both checks and the cards of `SetOwner`, `GetAcl`, `SetAcl`, `Access` and `Restrict`. The check itself is the crate `mikros-acl`, which tmpfs uses with its `midl` feature.
 
-The page depends on the permission broker, which `SetAcl` asks when a subject changes the lists of another user's node, and on the service directory, through which tmpfs reaches the broker. [The tmpfs reference](reference.md) has the types and the error values, and [File operations](file-operations.md) and Directory operations name the check of each call in its card.
+The page depends on the permission broker, which `SetAcl` asks when a subject changes the lists of another user's node, and on the service directory, through which tmpfs reaches the broker. [The tmpfs reference](reference.md) has the types and the error values, and [File operations](file-operations.md) and [Directory operations](directory-operations.md) name the check of each call in its card.
 
 ## Model
 

@@ -74,7 +74,9 @@
 - [tmpfs](user/services/tmpfs/index.md)
   - [Reference](user/services/tmpfs/reference.md)
   - [tmpfs access control](user/services/tmpfs/access.md)
+  - [tmpfs directory operations](user/services/tmpfs/directory-operations.md)
   - [tmpfs file operations](user/services/tmpfs/file-operations.md)
+  - [tmpfs watchers](user/services/tmpfs/watchers.md)
 
 ---
 

@@ -9,7 +9,7 @@ tmpfs serves three protocols of the library `mikros.fs`: `Filesystem` and `Tempo
 
 The ordinal of an operation is the number after `@` in its MIDL file. The operations return a value of `mikros.fs.Error`, listed under [Types](#types), and not a `mikros.base.Status`. The row `Access` of a card gives the check that the code makes. The policy file of each protocol names an access for each method too, and where it differs from the code the card says what the code does. A request on a node that is no longer in the tree would give `NOT_FOUND`; a connection keeps its node in the tree, so no card lists it. A message that does not decode closes the connection, as [MIDL](../../midl/index.md) describes.
 
-The cards of the `Node` operations are on [File operations](file-operations.md), Directory operations, [Access control](access.md) and Watchers; the cards below are the service protocols and the operations on a node's attributes and on the connection itself.
+The cards of the `Node` operations are on [File operations](file-operations.md), [Directory operations](directory-operations.md), [Access control](access.md) and [Watchers](watchers.md); the cards below are the service protocols and the operations on a node's attributes and on the connection itself.
 
 ## Operations
 
@@ -142,10 +142,10 @@ Ordinal 5. No access check; policy file: `public`. The reply is the `info` of `F
 |---|---|---|
 | `Read`, `Write`, `Append`, `Truncate`, `ReadNext`, `WriteNext`, `Seek` | 10, 11, 12, 13, 27, 28, 19 | [File operations](file-operations.md) |
 | `GetMemoryObject`, `GetRevocableMemoryObject`, `CloneRange`, `Lock`, `Unlock` | 14, 33, 15, 16, 17 | [File operations](file-operations.md) |
-| `Open`, `ReadDirectory`, `Unlink`, `GetToken`, `Rename`, `Link`, `Exchange` | 20, 21, 22, 23, 24, 25, 40 | Directory operations |
-| `CreateSymlink`, `ReadLink`, `BindSocket`, `ConnectSocket` | 26, 18, 31, 32 | Directory operations |
+| `Open`, `ReadDirectory`, `Unlink`, `GetToken`, `Rename`, `Link`, `Exchange` | 20, 21, 22, 23, 24, 25, 40 | [Directory operations](directory-operations.md) |
+| `CreateSymlink`, `ReadLink`, `BindSocket`, `ConnectSocket` | 26, 18, 31, 32 | [Directory operations](directory-operations.md) |
 | `SetOwner`, `GetAcl`, `SetAcl`, `Access`, `Restrict` | 36, 37, 38, 41, 39 | [Access control](access.md) |
-| `Watch`, `Unwatch`, and the events `Watcher.OnEvents` | 29, 30 | Watchers |
+| `Watch`, `Unwatch`, and the events `Watcher.OnEvents` | 29, 30 | [Watchers](watchers.md) |
 
 ## Types
 

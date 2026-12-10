@@ -7,7 +7,7 @@ description: How a tmpfs connection reads, writes, truncates, seeks in, maps and
 
 A connection to a file reads and writes the bytes of the file, keeps an offset for the calls that take none, hands out the file's memory as a memory object, and holds byte-range locks. The bytes live in the memory object of the file, which Memory and budgets describes; this page describes what each call does to the file and to the connection. The same calls on a connection to a directory or a link fail as the cards say.
 
-A request is answered before the next one of the same connection is read, except a `Lock` that waits, which is answered later from a task of its own. [The tmpfs reference](reference.md) lists the limits, the rights and the error values. Directory operations has the operations on names, and Watchers says which calls send events.
+A request is answered before the next one of the same connection is read, except a `Lock` that waits, which is answered later from a task of its own. [The tmpfs reference](reference.md) lists the limits, the rights and the error values. [Directory operations](directory-operations.md) has the operations on names, and [Watchers](watchers.md) says which calls send events.
 
 ## Model
 
