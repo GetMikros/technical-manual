@@ -80,6 +80,8 @@
   - [tmpfs watchers](user/services/tmpfs/watchers.md)
 - [The union service](user/services/union/index.md)
   - [Reference](user/services/union/reference.md)
+  - [Union revocable views](user/services/union/revocable.md)
+  - [Union view operations](user/services/union/view-operations.md)
 
 ---
 

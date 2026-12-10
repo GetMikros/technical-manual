@@ -7,7 +7,7 @@ description: The union service builds views that lay several directories over ea
 
 The union service serves `mikros.fs.Union`. A view is a directory tree that a client sees as one, built from up to eight layer directories that other file systems serve: a name resolves to the first layer that has it, directories of one name merge across the layers, and the first layer may be writable. A change goes to that layer: a file of a lower layer is copied up before it is changed, and a name that is removed but still held below is hidden by a whiteout. A second kind of view forwards every call to one directory and can be revoked, with all connections that were reached through it.
 
-The service starts after tmpfs and calls nothing of its own: it uses only the layer directories that clients give it. Its caller in the tree is the process manager, which makes views that merge directories, such as the folders of a live system, and revocable views of folders for permission grants, as [Namespaces of a process](../../processmgr/namespaces.md) and [Permissions in the process manager](../../processmgr/permissions.md) describe. Union view operations has the cards of the calls on a view, Union revocable views describes revocable views, and [The union reference](reference.md) lists the service protocol, the limits and the names.
+The service starts after tmpfs and calls nothing of its own: it uses only the layer directories that clients give it. Its caller in the tree is the process manager, which makes views that merge directories, such as the folders of a live system, and revocable views of folders for permission grants, as [Namespaces of a process](../../processmgr/namespaces.md) and [Permissions in the process manager](../../processmgr/permissions.md) describe. [Union view operations](view-operations.md) has the cards of the calls on a view, [Union revocable views](revocable.md) describes revocable views, and [The union reference](reference.md) lists the service protocol, the limits and the names.
 
 ## Model
 
@@ -147,7 +147,7 @@ A lookup costs, for each layer that has the directory, one `Open` of the name; f
 - The service does not check access lists itself. A layer's server decides each call on the connection that was given to it, so a view over a layer that was given with more rights than the view allows is limited by the view's rights, and a view over a connection with fewer rights is limited by the connection.
 - A view that is not bound uses its layer connections as they were given, with the subject that each has already, if any. `Restrict` binds them to a new subject.
 - Names of whiteouts cannot be made through a view, but a client with its own connection to a layer can make them there.
-- Revocation closes the connections of a domain, and its other effects are on Union revocable views.
+- Revocation closes the connections of a domain, and its other effects are on [Union revocable views](revocable.md).
 
 ## Considerations
 

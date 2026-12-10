@@ -45,7 +45,7 @@ Ordinal 2.
 | Parameters | `directory` is the connection that the view forwards to. `rights` is what an `Open` or `Clone` on the view may ask for. `key` names the domain that the view joins. `view` is the server end of the connection. |
 | Access | The permission `system.unions.create`, as `Create`. Policy file: `permission:system.unions.create`. |
 | Blocks | No. |
-| Effects | The domain of `key` is found, or made when the key has none or its domain was revoked without failing, and a task serves `view` as a connection of that domain, as Union revocable views describes. The directory is not used yet. |
+| Effects | The domain of `key` is found, or made when the key has none or its domain was revoked without failing, and a task serves `view` as a connection of that domain, as [Union revocable views](revocable.md) describes. The directory is not used yet. |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -73,7 +73,7 @@ Ordinal 3.
 
 ## The Node operations on other pages
 
-The cards of the `Node` calls of a plain view are on Union view operations: `GetAttributes` (1), `SetAttributes` (2), `Clone` (3), `Sync` (4), `QueryFilesystem` (5), `Open` (20), `ReadDirectory` (21), `Unlink` (22), `GetToken` (23), `Rename` (24), `Link` (25), `CreateSymlink` (26), `BindSocket` (31), `ConnectSocket` (32), `SetOwner` (36), `GetAcl` (37), `SetAcl` (38), `Restrict` (39), `Exchange` (40) and `Access` (41), and the table of the calls that a view refuses. The calls of a revocable view are on Union revocable views.
+The cards of the `Node` calls of a plain view are on [Union view operations](view-operations.md): `GetAttributes` (1), `SetAttributes` (2), `Clone` (3), `Sync` (4), `QueryFilesystem` (5), `Open` (20), `ReadDirectory` (21), `Unlink` (22), `GetToken` (23), `Rename` (24), `Link` (25), `CreateSymlink` (26), `BindSocket` (31), `ConnectSocket` (32), `SetOwner` (36), `GetAcl` (37), `SetAcl` (38), `Restrict` (39), `Exchange` (40) and `Access` (41), and the table of the calls that a view refuses. The calls of a revocable view are on [Union revocable views](revocable.md).
 
 ## Types
 
