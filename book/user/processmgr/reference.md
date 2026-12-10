@@ -5,7 +5,7 @@ description: The process manager serves a few interfaces to init and to every pr
 
 ## Overview
 
-The interfaces that the process manager serves, the ones it calls, the startup transfer that it sends to every process, and its constants, limits and log lines. It serves `Launcher` to each process it starts, `InitBootstrap` and `ManagerBootstrap` to init, and `Elevations` to the session manager. The 14 operations of `Launcher` are cards in Launching and ending processes, and the cards of `Elevations` are in Permissions in the process manager. The cards below are the operations of `InitBootstrap` and `ManagerBootstrap`, the messages of `Bootstrap` that the process manager sends, and its `Bind` call. How the process manager works is in [Process manager](index.md). The ordinals and types come from the MIDL files in `midl/mikros.process` and `midl/mikros.service`, and the errors are the values of `mikros.base.Status`.
+The interfaces that the process manager serves, the ones it calls, the startup transfer that it sends to every process, and its constants, limits and log lines. It serves `Launcher` to each process it starts, `InitBootstrap` and `ManagerBootstrap` to init, and `Elevations` to the session manager. The 14 operations of `Launcher` are cards in [Launching and ending processes](launcher.md#operations), and the cards of `Elevations` are in Permissions in the process manager. The cards below are the operations of `InitBootstrap` and `ManagerBootstrap`, the messages of `Bootstrap` that the process manager sends, and its `Bind` call. How the process manager works is in [Process manager](index.md). The ordinals and types come from the MIDL files in `midl/mikros.process` and `midl/mikros.service`, and the errors are the values of `mikros.base.Status`.
 
 ## Interfaces
 
@@ -13,20 +13,20 @@ The interfaces that the process manager serves, the ones it calls, the startup t
 
 | Interface | Ordinal | Operation | Request and reply |
 |---|---|---|---|
-| `Launcher` | 1 | `Spawn` | `SpawnRequest` to `pid: u32`, `process: handle<Process>`, error `Status` |
-| | 2 | `Exec` | `SpawnRequest` to nothing, error `Status`. On success the caller has been killed, and the reply reaches no one. |
-| | 3 | `Kill` | `pid: u32`, `signo: u32` to nothing, error `Status` |
-| | 4 | `Wait` | `selector: i32`, `options: WaitOptions`, `deadline: MonotonicTime` to `pid: u32`, `status: ExitStatus`, error `Status` |
-| | 5 | `GetInfo` | `pid: u32` to `info: ProcessInfo`, error `Status` |
-| | 6 | `List` | nothing to `pids: vector<u32, 4096>` |
-| | 7 | `CreateSession` | nothing to `session: u32`, error `Status` |
-| | 8 | `SetProcessGroup` | `pid: u32`, `process_group: u32` to nothing, error `Status` |
-| | 9 | `KillGroup` | `process_group: u32`, `signo: u32` to nothing, error `Status` |
-| | 10 | `Fork` | `entry`, `stack`, `arg` as `u64` to `pid: u32`, `process: handle<Process>`, error `Status` |
-| | 11 | `KillLoginSession` | `login_session: u32`, `signo: u32` to nothing, error `Status` |
-| | 12 | `OpenElevations` | `server: server_end<Elevations>` to nothing, error `Status` |
-| | 13 | `KillChecked` | `pid: u32`, `koid: u64`, `signo: u32` to nothing, error `Status` |
-| | 14 | `GetReason` | `pid: u32`, `koid: u64`, `permission: string<64>` to `reason: string<256>`, error `Status` |
+| `Launcher` | 1 | [`Spawn`](launcher.md#spawn) | `SpawnRequest` to `pid: u32`, `process: handle<Process>`, error `Status` |
+| | 2 | [`Exec`](launcher.md#exec) | `SpawnRequest` to nothing, error `Status`. On success the caller has been killed, and the reply reaches no one. |
+| | 3 | [`Kill`](launcher.md#kill) | `pid: u32`, `signo: u32` to nothing, error `Status` |
+| | 4 | [`Wait`](launcher.md#wait) | `selector: i32`, `options: WaitOptions`, `deadline: MonotonicTime` to `pid: u32`, `status: ExitStatus`, error `Status` |
+| | 5 | [`GetInfo`](launcher.md#getinfo) | `pid: u32` to `info: ProcessInfo`, error `Status` |
+| | 6 | [`List`](launcher.md#list) | nothing to `pids: vector<u32, 4096>` |
+| | 7 | [`CreateSession`](launcher.md#createsession) | nothing to `session: u32`, error `Status` |
+| | 8 | [`SetProcessGroup`](launcher.md#setprocessgroup) | `pid: u32`, `process_group: u32` to nothing, error `Status` |
+| | 9 | [`KillGroup`](launcher.md#killgroup) | `process_group: u32`, `signo: u32` to nothing, error `Status` |
+| | 10 | [`Fork`](launcher.md#fork) | `entry`, `stack`, `arg` as `u64` to `pid: u32`, `process: handle<Process>`, error `Status` |
+| | 11 | [`KillLoginSession`](launcher.md#killloginsession) | `login_session: u32`, `signo: u32` to nothing, error `Status` |
+| | 12 | [`OpenElevations`](launcher.md#openelevations) | `server: server_end<Elevations>` to nothing, error `Status` |
+| | 13 | [`KillChecked`](launcher.md#killchecked) | `pid: u32`, `koid: u64`, `signo: u32` to nothing, error `Status` |
+| | 14 | [`GetReason`](launcher.md#getreason) | `pid: u32`, `koid: u64`, `permission: string<64>` to `reason: string<256>`, error `Status` |
 | `InitBootstrap` | 1 | [`Register`](#register) | nothing to nothing, error `Status` |
 | | 2 | [`StartServiceManager`](#startservicemanager) | `handles: vector<StartupHandle, 32>` to `pid: u32`, `process: handle<Process>`, error `Status` |
 | `ManagerBootstrap` | 1 | [`Start`](#start) | `startup: ManagerStartup`, no reply |
@@ -51,7 +51,7 @@ The interfaces that the process manager serves, the ones it calls, the startup t
 
 ## Access policy of the Launcher
 
-The file `launcher.policy` declares one access for each operation, and xtask checks that each operation has one entry of a valid form. The process manager does not read the file, and the checks are in its code. The table says what the entry names, what the code checks, and which statuses those checks give besides the errors of a start. The exact conditions and the state after each error are in the cards of Launching and ending processes.
+The file `launcher.policy` declares one access for each operation, and xtask checks that each operation has one entry of a valid form. The process manager does not read the file, and the checks are in its code. The table says what the entry names, what the code checks, and which statuses those checks give besides the errors of a start. The exact conditions and the state after each error are in the cards of [Launching and ending processes](launcher.md#operations).
 
 A caller's identity for the broker is built from its record: its process ID, user, app ID, elevation, kernel object ID and portable checksum. A broker question is a call to the permission broker for that identity, and only the answer `Allowed` counts. It has two exceptions. Without a connection to the broker, or when the call fails, which also drops the connection, the answer is no. Until the broker has answered once, and again after a call to it failed, the service manager that init asked for holds `system.identity.set` and no other permission, and every other caller gets no. Permissions in the process manager has the connection.
 
@@ -118,7 +118,7 @@ Ordinal 2 of `InitBootstrap`.
 | `NO_RESOURCES` | No process ID is free. | Nothing changed, and a later call can go on. |
 | `NO_RESOURCES` | The control channel cannot be made. | The ID stays reserved and is never released, and every later call gets `BAD_STATE`. |
 | The status of the kernel | The arguments object cannot be made. | As above. |
-| The errors of Errors of a start | The start of the service manager fails. | The control endpoint and the identity setter are cleared, the ID is released, and later calls get `BAD_STATE`. |
+| The errors of [Errors of a start](launcher.md#errors-of-a-start) | The start of the service manager fails. | The control endpoint and the identity setter are cleared, the ID is released, and later calls get `BAD_STATE`. |
 | The status of `Bind`, `PEER_CLOSED` or `NO_RESOURCES` | The binding of the process manager's own directory fails after the start. | The service manager is killed, and the control endpoint and the identity setter are cleared. Its record and ID stay. |
 | The status of the kernel | The identity of the process manager's own directory cannot be made, at the end. It uses the lookup that the first binding used, so it does not happen. | The service manager runs, and the control endpoint and the identity setter stay set. The reply is the error, the process handle is dropped, and the task that connects to the broker is not started. |
 
@@ -213,7 +213,7 @@ The process manager sends `Begin`, the `Handles` messages, `Namespace`, and `Com
 | `version` | 4. |
 | `pid`, `parent`, `user`, `app_id` | The process ID, the parent's ID, the user and the app ID of the record. |
 | `bundle` | The folder of the app's package as the process sees it, when the program lies in it, and absent otherwise. |
-| `arguments` | The arguments memory object, as Launching and ending processes describes. |
+| `arguments` | The arguments memory object, as [Launching and ending processes](launcher.md#the-startup-transfer) describes. |
 | `handle_count`, `namespace_count` | The number of handles in the `Handles` messages and of entries in `Namespace`. |
 | `process`, `thread` | The process and its main thread, with all rights. |
 | `launcher`, `directory` | The client ends of the process's `Launcher` and of its bound `Directory`. |
@@ -221,7 +221,7 @@ The process manager sends `Begin`, the `Handles` messages, `Namespace`, and `Com
 | `clock_page` | A duplicate of the clock page that init gave. |
 | `program_base`, `program_phdr`, `program_phnum` | Where the loader put the program: the address that its addresses were moved by, the address of its program headers and their number. |
 | `interpreter_base` | Where the dynamic linker was loaded, 0 when there is none. |
-| `working_directory`, `umask` | As Launching and ending processes gives them. |
+| `working_directory`, `umask` | As [Launching and ending processes](launcher.md#what-a-new-process-gets) gives them. |
 | `program` | The path of the executable in the process's namespace: the normalized path, and for a program of an app the path as the app sees it. For a script it is the interpreter's. |
 
 ## Types

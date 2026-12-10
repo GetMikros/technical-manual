@@ -151,7 +151,7 @@ A refused message ends `init` with the exit code -1, and the kernel panics when 
 
 ### The start of any other program
 
-The process manager makes the process, maps the program, and with it the dynamic linker when the program names one, maps the stack of 8 MiB, creates the thread and a channel of the protocol `Bootstrap`, and calls `process_start` with one end, at the entry of the dynamic linker when there is one and at the entry of the program otherwise. It then sends the transfer. How it chooses the program, the namespace and the handles is in Launcher and Namespaces.
+The process manager makes the process, maps the program, and with it the dynamic linker when the program names one, maps the stack of 8 MiB, creates the thread and a channel of the protocol `Bootstrap`, and calls `process_start` with one end, at the entry of the dynamic linker when there is one and at the entry of the program otherwise. It then sends the transfer. How it chooses the program, the namespace and the handles is in [Launcher](../processmgr/launcher.md) and Namespaces.
 
 ```mermaid
 sequenceDiagram

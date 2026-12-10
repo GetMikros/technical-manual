@@ -54,7 +54,7 @@ flowchart TD
     F -- "no root file system" --> Y["processmgr logs it and carries on"]
 ```
 
-The kernel step is in [Kernel start-up](../kernel/startup/index.md#loading-and-starting-init). Init and what it does when a step fails are in [Init](init/index.md), the loading of programs in Launching and ending processes, and the order of the services in Running and restarting services.
+The kernel step is in [Kernel start-up](../kernel/startup/index.md#loading-and-starting-init). Init and what it does when a step fails are in [Init](init/index.md), the loading of programs in [Launching and ending processes](processmgr/launcher.md), and the order of the services in Running and restarting services.
 
 ## Implementation
 

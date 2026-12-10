@@ -7,7 +7,7 @@ description: The process manager starts and ends programs and keeps the records 
 
 The process manager, `processmgr`, starts every process of the system except init and itself. Init starts it from the boot image and registers with it as process 1, and it starts the service manager. From then on a process asks it for another through its own `Launcher` endpoint. It loads the program, builds the namespace and the arguments, sends the startup transfer, binds the process's service directory, keeps the process table and reports how a process ended.
 
-It owns the table of process records with their parents, process groups, sessions and login sessions, the budget of each user and of each app of a user, the file system server of the boot image, and the streams that carry the standard output and error of a process. It runs on `mikros-rt` on one thread. It depends on init, on the service manager for the binding of directories, on the permission broker, on file system servers for programs, and on the log, time, install and accounts services. How it builds namespaces is in Namespaces of a process, and how it asks permissions in Permissions in the process manager. The steps of a start and the operations of the endpoint are in Launching and ending processes, and the interfaces, limits and log lines are in the [reference](reference.md).
+It owns the table of process records with their parents, process groups, sessions and login sessions, the budget of each user and of each app of a user, the file system server of the boot image, and the streams that carry the standard output and error of a process. It runs on `mikros-rt` on one thread. It depends on init, on the service manager for the binding of directories, on the permission broker, on file system servers for programs, and on the log, time, install and accounts services. How it builds namespaces is in Namespaces of a process, and how it asks permissions in Permissions in the process manager. The steps of a start and the operations of the endpoint are in [Launching and ending processes](launcher.md), and the interfaces, limits and log lines are in the [reference](reference.md).
 
 ## Model
 
@@ -30,7 +30,7 @@ The process manager keeps one record for each process that it started, and one f
 | `portable` | How the process runs when it is a portable app or a build. |
 | `process` | A handle to the process, used to signal it. |
 | `exit` | The exit code and the terminating signal, once the process ended. |
-| `stopped`, `continued` | The latest stop or continue that its parent has not been told, as Launching and ending processes describes. |
+| `stopped`, `continued` | The latest stop or continue that its parent has not been told, as [Launching and ending processes](launcher.md#ending-and-reporting-a-process) describes. |
 
 ### Process IDs
 
@@ -48,7 +48,7 @@ Only the records that exist when a process ends are reparented. A `Spawn` takes 
 
 A new process starts in the process group and session of its spawner. With `new_session` it leads a new group and session, both with its own ID. `CreateSession` does the same for the caller, and fails when the caller's group already has its own ID. `SetProcessGroup` moves the caller, or a running child of the caller, to a group of the target's session. A group that has the target's own ID as its number is always allowed, with members or without, and the caller may be the target even when its record has ended. The login session is the ID of the process that was spawned with `login_session`, and every process below it keeps that ID. Init and the service manager have login session 0, so do the processes that they start without one. `KillLoginSession` signals every running process of a login session. An `Exec` cannot change the user or the login session: one that names a user or asks for a login session fails with `ACCESS_DENIED`.
 
-A group, session or login session number is the ID of the process that began it, and nothing ties it afterwards to that process or to one session. The process manager does not compare the ID of a new leader with the numbers of the groups that still have members, and `KillGroup` selects its members by the group number alone, in every session. After the process IDs have wrapped, a new leader can share its number with an older group of another session, and `KillGroup` of that number reaches the members of both that the caller may signal. `Wait` with a group selector looks only among the caller's own children. The selectors of `Wait`, its results, and the calls that are refused (`Fork`, and `OpenElevations` for any caller but the session manager) are in Launching and ending processes.
+A group, session or login session number is the ID of the process that began it, and nothing ties it afterwards to that process or to one session. The process manager does not compare the ID of a new leader with the numbers of the groups that still have members, and `KillGroup` selects its members by the group number alone, in every session. After the process IDs have wrapped, a new leader can share its number with an older group of another session, and `KillGroup` of that number reaches the members of both that the caller may signal. `Wait` with a group selector looks only among the caller's own children. The selectors of `Wait`, its results, and the calls that are refused (`Fork`, and `OpenElevations` for any caller but the session manager) are in [Launching and ending processes](launcher.md#operations).
 
 ### Users and budgets
 
@@ -134,7 +134,7 @@ flowchart TD
     J --> K["Reply with the process ID and the handle"]
 ```
 
-An `Exec` takes the same way, with the caller's process ID instead of a reserved one, no killed-session check, and the new record put in place of the old one, which kills the old process. A failure of the load before `process_start` only drops the handles of the process that `process_create` made, which the kernel then discards: nothing is killed. A failure after it kills the process, and a failed `Spawn` gives its ID back while a failed `Exec` leaves the caller and its record as they were. Launching and ending processes has every step and its errors.
+An `Exec` takes the same way, with the caller's process ID instead of a reserved one, no killed-session check, and the new record put in place of the old one, which kills the old process. A failure of the load before `process_start` only drops the handles of the process that `process_create` made, which the kernel then discards: nothing is killed. A failure after it kills the process, and a failed `Spawn` gives its ID back while a failed `Exec` leaves the caller and its record as they were. [Launching and ending processes](launcher.md#starting-a-program) has every step and its errors.
 
 ### The end of a process
 
@@ -178,7 +178,7 @@ Deliberately absent: a limit on the processes, the memory or the pages of a user
 
 ## Failure modes
 
-The exact state after each call is in the error tables of Launching and ending processes and of the [reference](reference.md#operations).
+The exact state after each call is in the error tables of [Launching and ending processes](launcher.md#operations) and of the [reference](reference.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
@@ -186,7 +186,7 @@ The exact state after each call is in the error tables of Launching and ending p
 | `StartServiceManager` fails | The control channel or the arguments cannot be made, the start fails, or the binding of the first directory fails | The service manager counts as started once an ID was reserved, so a second call gets `BAD_STATE`. When the channel or the arguments fail, the ID stays reserved and nothing else changed. When the start or the binding fails, the process is killed if it had started, and the control endpoint and the identity setter are cleared. | Init logs the failure. |
 | `StartServiceManager` fails late | The identity of the process manager's own directory cannot be made, after the service manager runs (it uses the lookup that the first binding used, so it does not happen) | The service manager runs, with the control endpoint and the identity setter still set and no kill. The reply to init is the error and the process handle is dropped. The task that connects to the broker is not started. | None. |
 | `Register` fails | The object ID of init's process cannot be read, or the budget cannot be duplicated | The process handle of init is gone and there is no record of init. `StartServiceManager` goes on, and its record can take process ID 1 and be its own parent. | None. |
-| A start fails | Any step of Starting a program | The process is killed when it started, no record is made, and a `Spawn` gives its ID back. An `Exec` leaves the caller running as it was. | Ask again. |
+| A start fails | Any step of [Starting a program](launcher.md#starting-a-program) | The process is killed when it started, no record is made, and a `Spawn` gives its ID back. An `Exec` leaves the caller running as it was. | Ask again. |
 | A spawn fails after the process runs | The duplicate of the reply handle fails | The caller has an error, and the child has its record and parent. | The caller finds the child with `List` or `GetInfo`, and `Wait`s for it or kills it. |
 | An exec fails late | The caller's record ended before the new record replaced it | The new process, which had begun to run, is killed. | None. |
 | A signal to a group or login session stops half-way | One member is terminating and its record is not yet marked ended | The members before it got the signal and the members after it did not. For `KillLoginSession` with signal 9 the session is marked first. | Send again. |
