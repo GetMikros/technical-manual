@@ -5,7 +5,7 @@ description: Init works with a few handles, messages and constants. This page li
 
 ## Overview
 
-The handles that init receives from the kernel and what it does with each, the three calls that it makes on the process manager with the structures it sends, the way it reads the boot image, the constants of the program, and the log lines that it writes. How the start runs and what happens when a step fails is in [Init](index.md). Init has no interface of its own, so this page has no operation cards: the operations of `ManagerBootstrap` and `InitBootstrap` are in the Process manager reference, and the layout of the messages is in MIDL and the wire format.
+The handles that init receives from the kernel and what it does with each, the three calls that it makes on the process manager with the structures it sends, the way it reads the boot image, the constants of the program, and the log lines that it writes. How the start runs and what happens when a step fails is in [Init](index.md). Init has no interface of its own, so this page has no operation cards: the operations of `ManagerBootstrap` and `InitBootstrap` are in the Process manager reference, and the layout of the messages is in [MIDL and the wire format](../midl/reference.md).
 
 ## Calls that init makes
 

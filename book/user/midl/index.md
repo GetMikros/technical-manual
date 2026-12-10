@@ -9,7 +9,7 @@ MIDL is the interface definition language of Mikros. A library is a directory of
 
 `mikros-rt` compiles every library into `mikros_rt::interfaces` when it is built, and `cargo xtask sysroot` writes the C headers into the sysroot. The layout of a message, the checks that a receiver makes and the matching of replies are in the code that `midlc` generates and in the module `__midl` that it generates with it. The access policy is only a declaration: nothing generated reads it.
 
-The reference has the layouts, the limits, the status values, every library and protocol, and the errors of `midlc`.
+The [reference](reference.md) has the layouts, the limits, the status values, every library and protocol, and the errors of `midlc`.
 
 ## Model
 
@@ -51,7 +51,7 @@ protocol Acpi {
 |---|---|---|
 | Constant | `const N u32 = 4;` | An integer, `true` or `false`, or a string no longer than its type. An integer constant can be a bound. |
 | Alias | `alias Duration = i64;` | Another name for a type. `midlc` expands it where it is used. |
-| Structure | `type S = struct { a u8; };` | Members in order, laid out as the reference says. |
+| Structure | `type S = struct { a u8; };` | Members in order, laid out as the [reference](reference.md#structures) says. |
 | Enumeration | `type E = enum : u32 { A = 1; };` | One integer value for each member. |
 | Bit set | `type B = bits : u32 { A = 0x1; };` | The underlying type is unsigned. A member can be written as names joined by `\|`. |
 | Union | `type U = union { 1: a u32; };` | One member out of several, chosen by its ordinal. |
@@ -187,7 +187,7 @@ A client checks a reply in the same way. Its ordinal must be the method's, it mu
 
 ## Access policy
 
-A `.policy` file has one entry for each method that is not an event, and an entry says that the method is `public`, needs a named `permission:`, or is `data-dependent:` on a function of the server. The reference has the grammar of the three forms and the problems that the check reports.
+A `.policy` file has one entry for each method that is not an event, and an entry says that the method is `public`, needs a named `permission:`, or is `data-dependent:` on a function of the server. The [reference](reference.md#policy-files) has the grammar of the three forms and the problems that the check reports.
 
 `cargo xtask check` reads every `.midl` file and its `.policy` file. It fails when a file with such a method has no `.policy` file, when an entry is malformed or names no method of the file, and when a method has two entries or none. A method without an entry therefore does not pass the check. The check is syntactic: a permission is three dot-separated parts of lowercase letters, digits and `_`, and a function is a path of letters, digits, `_` and `:`. The tool does not look up what a permission or a function is.
 
@@ -211,7 +211,7 @@ Some files add a comment that says who is meant to be on the other end of the ch
 
 `analysis` is an interface for editors: the errors of every file, the declarations with their places and the names that refer to them. The command does not use it. `midlc::compile` returns the first error, and the libraries come out in an order in which each follows those it uses.
 
-The options of the command are `--version N`, which keeps what `@available` says exists at version `N`, `--json FILE`, `--rust FILE` with `--kernel PATH`, and `--c DIR`, and the rest of the arguments are the files. The reference has them as a card. The JSON description has `"version": 1` and every library with its declarations, types and layouts: `json::describe` returns it as a value, and `main` writes it.
+The options of the command are `--version N`, which keeps what `@available` says exists at version `N`, `--json FILE`, `--rust FILE` with `--kernel PATH`, and `--c DIR`, and the rest of the arguments are the files. The [reference](reference.md#midlc) has them as a card. The JSON description has `"version": 1` and every library with its declarations, types and layouts: `json::describe` returns it as a value, and `main` writes it.
 
 ### Where the bindings are made
 
@@ -278,7 +278,7 @@ The loop ends at the first error of `next`, and the channel closes when `server`
 
 ### The C bindings
 
-The C bindings have the client side of each protocol only: no server, no asynchronous client and no function that sends an event. `runtime.h` and one header for each library are written into a directory `mikros/midl` of the include path. A header of a library includes `<mikros/midl/runtime.h>` and the header of each other library whose types it names, each as `<mikros/midl/<library>.h>`, and `runtime.h` includes `<mikros/syscalls.h>` and standard C headers only. The C header of a library has the types, the functions that call each method, and for each protocol with events the functions that decode them. Every call takes an arena, a block of memory that holds the request, the reply and the decoded values. The functions return a `mikros_midl_status_t`: `MIKROS_MIDL_OK` (0), `MIKROS_MIDL_ERROR` (1, the method returned its error, which is stored in the `error` argument), or a negative value of the bindings or the kernel. The negative values of the bindings are listed in the reference. The C and Rust bindings differ in what a failed one-way send does with its handles. The Rust runtime closes every handle after any failed write. The C function `mikros_midl_send` closes them only when the kernel returns `INVALID_ARGS` or `ACCESS_DENIED`, and the kernel leaves them in the caller's handle table after a failed write, so a C caller keeps handles that were sent with `SHOULD_WAIT`, `PEER_CLOSED` or another status, and closes them itself.
+The C bindings have the client side of each protocol only: no server, no asynchronous client and no function that sends an event. `runtime.h` and one header for each library are written into a directory `mikros/midl` of the include path. A header of a library includes `<mikros/midl/runtime.h>` and the header of each other library whose types it names, each as `<mikros/midl/<library>.h>`, and `runtime.h` includes `<mikros/syscalls.h>` and standard C headers only. The C header of a library has the types, the functions that call each method, and for each protocol with events the functions that decode them. Every call takes an arena, a block of memory that holds the request, the reply and the decoded values. The functions return a `mikros_midl_status_t`: `MIKROS_MIDL_OK` (0), `MIKROS_MIDL_ERROR` (1, the method returned its error, which is stored in the `error` argument), or a negative value of the bindings or the kernel. The negative values of the bindings are listed in the [reference](reference.md#errors-of-the-bindings). The C and Rust bindings differ in what a failed one-way send does with its handles. The Rust runtime closes every handle after any failed write. The C function `mikros_midl_send` closes them only when the kernel returns `INVALID_ARGS` or `ACCESS_DENIED`, and the kernel leaves them in the caller's handle table after a failed write, so a C caller keeps handles that were sent with `SHOULD_WAIT`, `PEER_CLOSED` or another status, and closes them itself.
 
 ## Invariants
 

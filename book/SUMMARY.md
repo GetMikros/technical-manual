@@ -56,6 +56,7 @@
 - [Program start and the runtime](user/runtime/index.md)
   - [Reference](user/runtime/reference.md)
 - [MIDL and the wire format](user/midl/index.md)
+  - [Reference](user/midl/reference.md)
 - [Init](user/init/index.md)
   - [Reference](user/init/reference.md)
 
