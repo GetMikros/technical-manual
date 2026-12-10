@@ -86,8 +86,10 @@ export function parseFrontmatter(raw) {
  *     # Mikros technical manual          the one level-1 heading: the book's title
  *     [Introduction](index.md)           front pages, before the first part
  *     ## Part title                      a part
- *     - [Chapter](part/chapter.md)       a chapter of the part
- *       - [Section](part/chapter/s.md)   a section page, two spaces deeper
+ *     - [Chapter](part/chapter/index.md)       a chapter of the part, with section pages
+ *       - [Section](part/chapter/s.md)         a section page, two spaces deeper, in the chapter's folder
+ *       - [Group](part/chapter/group/index.md) a section page that has section pages of its own, the
+ *         - [Page](part/chapter/group/p.md)      index.md of a folder directly under the chapter's
  *     ---                                after this line: back pages, as front pages
  *     - [Roadmap](roadmap/index.md)      a back page with section pages is a list item
  *       - [Milestone 6](roadmap/m6.md)
