@@ -7,7 +7,7 @@ description: The permission broker decides whether a process holds a permission,
 
 The permission broker, `permbroker`, answers whether a process holds a permission. It decides from the permissions that manifests registered for app IDs, from the grants that users made, and from what an administrator allowed one process. When a `user` permission is undecided it has a user asked, and when a process lacks an `admin` permission it has an administrator asked, both through the session manager. It stores the users' grants in a file, gives each app ID a number, and tells the services that watch a permission when a grant takes it away.
 
-It is the first service that the service manager starts, and every other service waits for it. It depends on the service manager, which forwards every connection with the identity of the caller and gives the broker its own manifest, on the process manager for the reason of a prompt and to end a late watcher, on the session manager for the questions, and on the root file system for its files. The rules are in [Permission decisions and questions](decisions.md), Grants, revocation and confirmation, [Registered permissions and system grants](registrations.md) and Permission broker files and app numbers. The [reference](reference.md) has every method.
+It is the first service that the service manager starts, and every other service waits for it. It depends on the service manager, which forwards every connection with the identity of the caller and gives the broker its own manifest, on the process manager for the reason of a prompt and to end a late watcher, on the session manager for the questions, and on the root file system for its files. The rules are in [Permission decisions and questions](decisions.md), [Grants, revocation and confirmation](grants.md), [Registered permissions and system grants](registrations.md) and [Permission broker files and app numbers](files.md). The [reference](reference.md) has every method.
 
 ## Model
 
@@ -18,7 +18,7 @@ It is the first service that the service manager starts, and every other service
 | `Store` | The registrations of manifests and grant lists, the users' grants, the permissions held by processes, and the numbers of app IDs. | [Permission decisions and questions](decisions.md#the-records) |
 | `Asks` | The open questions, the refusals, and the times of `Ask` calls. | [Permission decisions and questions](decisions.md#questions) |
 | The prompter | The channel of the session manager that is asked to prompt a user. At most one, replaced on each registration. | [The reference](reference.md#brokerregisterprompter) |
-| The watchers | The connections that watch a permission, and those that watch it with confirmation. | Grants, revocation and confirmation |
+| The watchers | The connections that watch a permission, and those that watch it with confirmation. | [Grants, revocation and confirmation](grants.md#the-watches) |
 | `logged` | The processes that were allowed a registered permission, which the broker logged. | [Registered permissions and system grants](registrations.md#the-log-lines) |
 
 Nothing but the grants and the numbers survives the broker.
@@ -84,7 +84,7 @@ flowchart TD
 
 The manifest must be in a memory object whose handle lacks `WRITE`, with the write seal set ([Memory objects](../../../kernel/memory-objects/index.md)). The broker reads the object's size, which may not exceed 16 MiB, reads its bytes, takes them to end at the last byte that is not zero, and parses them as the service manifest of the folder `system.permbroker`. Its `permissions` then give the broker's own registration.
 
-Two tasks start before the first connection. The log task asks the directory for `mikros.log.Writer` up to 600 times, 100 ms apart, as the log service starts after the broker, and uses the first that connects for the broker's log lines. The files task is Permission broker files and app numbers.
+Two tasks start before the first connection. The log task asks the directory for `mikros.log.Writer` up to 600 times, 100 ms apart, as the log service starts after the broker, and uses the first that connects for the broker's log lines. The files task is [Permission broker files and app numbers](files.md#loading).
 
 ### Serving
 
@@ -134,7 +134,7 @@ Deliberately absent: a limit on connections, a limit of time on the prompter and
 | The session manager is missing | It has not started, or does not answer | `admin` permissions are `DENIED`. No `user` question is asked until it registers. | The session manager starts. |
 | A caller closes its channel | It does not wait for a reply | A `Request`, `SetGrant`, `ListGrants` or `Ask` that it made goes on, and its effects stay: a recorded answer, a stored grant. The reply fails and is ignored. | None. |
 
-The failures of a decision are in [Permission decisions and questions](decisions.md#failure-modes), of revocation in Grants, revocation and confirmation, and of the files in Permission broker files and app numbers.
+The failures of a decision are in [Permission decisions and questions](decisions.md#failure-modes), of revocation in [Grants, revocation and confirmation](grants.md#failure-modes), and of the files in [Permission broker files and app numbers](files.md#failure-modes).
 
 ## Performance
 

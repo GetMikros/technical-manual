@@ -5,7 +5,7 @@ description: Every method and event of the broker's four protocols with its acce
 
 ## Overview
 
-The broker serves `mikros.permissions.Broker` (12 methods and 2 events), `AppNumbers` (2 methods), `Permissions` (1 method) and `SystemGrants` (1 method) on the connections that the service manager forwards, and calls `Prompter` on the channel that the session manager registers. [Permission broker](index.md) describes the service, [Permission decisions and questions](decisions.md) how an answer is made, Grants, revocation and confirmation, [Registered permissions and system grants](registrations.md) and Permission broker files and app numbers the rest.
+The broker serves `mikros.permissions.Broker` (12 methods and 2 events), `AppNumbers` (2 methods), `Permissions` (1 method) and `SystemGrants` (1 method) on the connections that the service manager forwards, and calls `Prompter` on the channel that the session manager registers. [Permission broker](index.md) describes the service, [Permission decisions and questions](decisions.md) how an answer is made, [Grants, revocation and confirmation](grants.md), [Registered permissions and system grants](registrations.md) and [Permission broker files and app numbers](files.md) the rest.
 
 The ordinal of a method is the number after `@` in its MIDL file. Every method with an error clause returns a value of `mikros.base.Status`. The row `Access` gives the check that the code makes: the broker identifies a caller by the app ID of the `ClientIdentity` that the service manager forwarded with the connection, and looks it up among the permissions that manifests gave through `GrantSystem` and the broker's own start (not among grants and grant lists). The policy file of each protocol names the same access. Other than the connection's caller, a `ClientIdentity` argument names the process that a question is about, and the broker takes it as it is.
 
@@ -97,7 +97,7 @@ Ordinal 5.
 | Parameters | `grant` has the `user`, the `app_id`, a `permission` of the scope `user` or `default`, and the `decision`, `ALLOWED` or `DENIED`. |
 | Access | Data-dependent. The caller holds `system.grants.manage`. When the grant is for another user than the caller's, or its decision is `ALLOWED`, the broker also asks, as `Request` would for the caller, for `admin.grants.manage`, which an administrator may allow. Policy file: `data-dependent:permbroker::service::broker::set_grant`. |
 | Blocks | While an administrator is asked, and, when the grant takes a permission away, until every service that watches it with confirmation has confirmed, or 5 seconds. |
-| Effects | The grant is stored for the installed app (no checksum), and the grants file is written about a second later. A permission taken away is reported to the watchers. Grants, revocation and confirmation has the sequence. |
+| Effects | The grant is stored for the installed app (no checksum), and the grants file is written about a second later. A permission taken away is reported to the watchers. [Grants, revocation and confirmation](grants.md) has the sequence. |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -177,7 +177,7 @@ Ordinal 9.
 | Parameters | `permission`, as for `Watch`. |
 | Access | The caller holds `system.permissions.read`. Policy file: `permission:system.permissions.read`. |
 | Blocks | No. |
-| Effects | The connection is added to the confirming watchers of `permission`, and counts against `WATCHES_MAX` as `Watch` does. A revocation is then sent to it as `OnRevokedConfirmed`, and the process that holds the connection is killed unless it confirms in time, as Grants, revocation and confirmation says. |
+| Effects | The connection is added to the confirming watchers of `permission`, and counts against `WATCHES_MAX` as `Watch` does. A revocation is then sent to it as `OnRevokedConfirmed`, and the process that holds the connection is killed unless it confirms in time, as [Grants, revocation and confirmation](grants.md#confirmation) says. |
 
 The errors are those of `Watch`.
 
@@ -276,7 +276,7 @@ Ordinal 1.
 |---|---|
 | Parameters | `app_id`, any string. |
 | Access | The caller holds `system.permissions.read`, the permission of `Check`. Policy file: `permission:system.permissions.read`. |
-| Blocks | Until the broker has read its stored numbers, which can be never (Permission broker files and app numbers). The connection serves nothing meanwhile. |
+| Blocks | Until the broker has read its stored numbers, which can be never ([Permission broker files and app numbers](files.md#loading)). The connection serves nothing meanwhile. |
 | Effects | A new number is the lowest from 1 that no app ID has, and the numbers file is written about a second later. |
 
 | Error | Returned when | State after |

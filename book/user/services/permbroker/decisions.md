@@ -5,7 +5,7 @@ description: How the broker decides a check and a request, with the rules by sco
 
 ## Overview
 
-The broker answers `Check` from its records and never asks anyone. It answers `Request` the same way, except for a `user` permission that the user has not decided and an `admin` permission that the client does not hold: for those it asks the session manager, which asks a user through the prompter or an administrator through `Authorization`. This page has the rules, in the order the code applies them. The records are written to disk as Permission broker files and app numbers says, and the other registrations are in [Registered permissions and system grants](registrations.md).
+The broker answers `Check` from its records and never asks anyone. It answers `Request` the same way, except for a `user` permission that the user has not decided and an `admin` permission that the client does not hold: for those it asks the session manager, which asks a user through the prompter or an administrator through `Authorization`. This page has the rules, in the order the code applies them. The records are written to disk as [Permission broker files and app numbers](files.md) says, and the other registrations are in [Registered permissions and system grants](registrations.md).
 
 The calls are in the [reference](reference.md#brokercheck). The session manager's side of the questions is in the session manager.
 
@@ -133,7 +133,7 @@ An elevated client's `admin` and `user` permissions are not recorded: the check 
 
 ### Folders and full disk
 
-`user.full_disk.access`, as a stored `ALLOWED` grant of the user and app ID or, for a build, as an answer held for its process, answers for the seven folder permissions `user.desktop.access`, `user.documents.access`, `user.downloads.access`, `user.pictures.access`, `user.music.access`, `user.videos.access` and `user.developer.access`, whatever their own grants say, even a stored `DENIED`. It does not answer for `user.volumes.access` or for another user's apps. A registration of `user.full_disk.access` by a manifest does not answer for the folders, because the check of full disk looks at the stored grant and the held answer only. When a `SetGrant` takes `user.full_disk.access` away, the seven folders are reported as revoked too, except those for which the user and app ID have an `ALLOWED` grant of their own (Grants, revocation and confirmation).
+`user.full_disk.access`, as a stored `ALLOWED` grant of the user and app ID or, for a build, as an answer held for its process, answers for the seven folder permissions `user.desktop.access`, `user.documents.access`, `user.downloads.access`, `user.pictures.access`, `user.music.access`, `user.videos.access` and `user.developer.access`, whatever their own grants say, even a stored `DENIED`. It does not answer for `user.volumes.access` or for another user's apps. A registration of `user.full_disk.access` by a manifest does not answer for the folders, because the check of full disk looks at the stored grant and the held answer only. When a `SetGrant` takes `user.full_disk.access` away, the seven folders are reported as revoked too, except those for which the user and app ID have an `ALLOWED` grant of their own ([Grants, revocation and confirmation](grants.md#what-counts-as-a-revocation)).
 
 ## Implementation
 
