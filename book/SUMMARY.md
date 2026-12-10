@@ -76,7 +76,10 @@
   - [tmpfs access control](user/services/tmpfs/access.md)
   - [tmpfs directory operations](user/services/tmpfs/directory-operations.md)
   - [tmpfs file operations](user/services/tmpfs/file-operations.md)
+  - [tmpfs memory and budgets](user/services/tmpfs/memory.md)
   - [tmpfs watchers](user/services/tmpfs/watchers.md)
+- [The union service](user/services/union/index.md)
+  - [Reference](user/services/union/reference.md)
 
 ---
 

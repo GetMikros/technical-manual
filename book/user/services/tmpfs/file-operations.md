@@ -5,7 +5,7 @@ description: How a tmpfs connection reads, writes, truncates, seeks in, maps and
 
 ## Overview
 
-A connection to a file reads and writes the bytes of the file, keeps an offset for the calls that take none, hands out the file's memory as a memory object, and holds byte-range locks. The bytes live in the memory object of the file, which Memory and budgets describes; this page describes what each call does to the file and to the connection. The same calls on a connection to a directory or a link fail as the cards say.
+A connection to a file reads and writes the bytes of the file, keeps an offset for the calls that take none, hands out the file's memory as a memory object, and holds byte-range locks. The bytes live in the memory object of the file, which [Memory and budgets](memory.md) describes; this page describes what each call does to the file and to the connection. The same calls on a connection to a directory or a link fail as the cards say.
 
 A request is answered before the next one of the same connection is read, except a `Lock` that waits, which is answered later from a task of its own. [The tmpfs reference](reference.md) lists the limits, the rights and the error values. [Directory operations](directory-operations.md) has the operations on names, and [Watchers](watchers.md) says which calls send events.
 
@@ -74,14 +74,14 @@ Ordinal 11.
 |---|---|
 | Parameters | `offset` plus the length of `data` may be at most `i64::MAX`. |
 | Access | `WRITE` on the connection, and the node's access list. Policy file: `data-dependent:mikros_acl::permits`. |
-| Effects | The file's memory object grows to hold the end, if it must, and gets `data`. A gap between the old end and `offset` reads as zero. The size becomes the larger of the old size and the end. The `modified` and `changed` times become now, and watchers get `MODIFIED`. The first write makes the memory object and charges it, as Memory and budgets says. `written` is the length of `data`. A write of no bytes changes no data and still sets the times and sends the event. |
+| Effects | The file's memory object grows to hold the end, if it must, and gets `data`. A gap between the old end and `offset` reads as zero. The size becomes the larger of the old size and the end. The `modified` and `changed` times become now, and watchers get `MODIFIED`. The first write makes the memory object and charges it, as [Memory and budgets](memory.md#budgets) says. `written` is the length of `data`. A write of no bytes changes no data and still sets the times and sends the event. |
 
 | Error | Returned when | State after |
 |---|---|---|
 | `ACCESS_DENIED` | The connection lacks `WRITE`, or the access list refuses the subject. | Nothing changed. |
 | `IS_DIRECTORY`, `INVALID` | The node is a directory, or a link. | Nothing changed. |
 | `TOO_BIG` | The end is above `i64::MAX`. | Nothing changed. |
-| `BUSY` | The file is run from a memory object that is in use, as Memory and budgets describes. A write of no bytes passes. | Nothing changed. |
+| `BUSY` | The file is run from a memory object that is in use, as [Memory and budgets](memory.md#running-a-file) describes. A write of no bytes passes. | Nothing changed. |
 | `NO_SPACE` | The kernel refuses to make the memory object or to make it larger, for example when the end is above the largest memory object. | The size is unchanged. |
 | `IO` | The kernel cannot write the memory object, for example because the budget cannot pay for a page, or the paged object cannot be resized. | The size is unchanged. The chunks that were written before the failure stay in the memory object, and those below the old size are visible. |
 
@@ -152,7 +152,7 @@ Ordinal 14.
 |---|---|
 | Parameters | `flags` has `WRITE` for a handle that can write, `EXECUTE` for one to run from, and `PRIVATE` for a copy-on-write clone. Without `PRIVATE` the handle is for the file's paged object. |
 | Access | The call needs `READ`, or else `EXECUTE`, on the connection and in the access list. `EXECUTE` in `flags` needs `EXECUTE` there, and `WRITE` in `flags` needs `WRITE`, with or without `PRIVATE`. Policy file: `data-dependent:mikros_acl::permits`. |
-| Effects | The handle has `DUPLICATE`, `TRANSFER`, `MAP` and `INSPECT`, `READ` when the connection and the list allow `READ` whether or not it was asked for, and `WRITE` and `EXECUTE` when `flags` has them. A file that has no memory object gets one first, which covers the file's size and at least one page. The paged object and its rules are in Memory and budgets. With `PRIVATE` the handle is a clone of the memory object as it is, its changes stay in the clone, and the clone is not counted in the run rules. |
+| Effects | The handle has `DUPLICATE`, `TRANSFER`, `MAP` and `INSPECT`, `READ` when the connection and the list allow `READ` whether or not it was asked for, and `WRITE` and `EXECUTE` when `flags` has them. A file that has no memory object gets one first, which covers the file's size and at least one page. The paged object and its rules are in [Memory and budgets](memory.md#paged-objects). With `PRIVATE` the handle is a clone of the memory object as it is, its changes stay in the clone, and the clone is not counted in the run rules. |
 
 | Error | Returned when | State after |
 |---|---|---|

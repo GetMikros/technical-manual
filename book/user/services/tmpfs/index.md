@@ -7,7 +7,7 @@ description: The temporary file system keeps files, folders, links and sockets i
 
 tmpfs is a boot service that keeps a file system in memory: files, directories, symbolic links and sockets, with their names, modes, owners, access lists and times. It serves the root of that tree as `mikros.fs.Filesystem` and every node as `mikros.fs.Node`, sets the memory budgets of its directories through `mikros.fs.TemporaryFilesystem`, and sends events to the `Watcher` and `SocketListener` endpoints that clients give it. Nothing is stored anywhere else: when tmpfs ends, every file is gone.
 
-It depends on the service manager, which starts it and connects clients to it, on the permission broker for `SetAcl`, and on the time service for the time page. Its callers include the process manager, which builds the folders of `/tmp` and of the services' and drivers' temporary files on it and sets their budgets, the permission broker and the log service. [Directory operations](directory-operations.md), [File operations](file-operations.md), [Access control](access.md), [Watchers](watchers.md) and Memory and budgets describe the parts, and [The tmpfs reference](reference.md) lists the operations and limits.
+It depends on the service manager, which starts it and connects clients to it, on the permission broker for `SetAcl`, and on the time service for the time page. Its callers include the process manager, which builds the folders of `/tmp` and of the services' and drivers' temporary files on it and sets their budgets, the permission broker and the log service. [Directory operations](directory-operations.md), [File operations](file-operations.md), [Access control](access.md), [Watchers](watchers.md) and [Memory and budgets](memory.md) describe the parts, and [The tmpfs reference](reference.md) lists the operations and limits.
 
 ## Model
 
@@ -17,7 +17,7 @@ It depends on the service manager, which starts it and connects clients to it, o
 |---|---|---|
 | The tree of nodes, with their names, modes, owners, lists and times | `Fs.tree`, a `Tree` of the module `memfs` | [Directory operations](directory-operations.md#model) |
 | The connections to nodes, and how many each node has | One task per connection, and `Fs.refs` | This page |
-| The memory of files, their paged objects and the budgets of directories | `File`, `Paged` and `Fs.budgets` | Memory and budgets |
+| The memory of files, their paged objects and the budgets of directories | `File`, `Paged` and `Fs.budgets` | [Memory and budgets](memory.md#model) |
 | The byte-range locks of files | `Fs.locks` | [File operations](file-operations.md#locks) |
 | The watches | `Fs.watches` | [Watchers](watchers.md#model) |
 | The tokens that name directories | `Fs.tokens` | [Directory operations](directory-operations.md#gettoken) |

@@ -16,7 +16,7 @@ This page depends on the [service manager](../servicemgr/index.md), which starts
 | Service | Start | Image | Protocols that it provides | What it is |
 |---|---|---|---|---|
 | [tmpfs](tmpfs/index.md) | boot | boot | `mikros.fs.Filesystem`, `mikros.fs.TemporaryFilesystem` | The in-memory file system and the temporary file system. |
-| union | boot, after `tmpfs` | boot | `mikros.fs.Union` | Composes directory views from layers. |
+| [union](union/index.md) | boot, after `tmpfs` | boot | `mikros.fs.Union` | Composes directory views from layers. |
 | permbroker | boot | boot | `mikros.permissions.Broker`, `AppNumbers`, `Permissions`, `SystemGrants` | Grants, checks and asks for permissions. |
 | logsvc | boot | boot | `mikros.log.Writer`, `OwnReader`, `Reader`, `Sources`, `ProcessSources` | Stores log records and the output of processes. |
 | devicemgr | boot | boot | `mikros.driver.Removal`, `Shutdown`, `RootDrivers`, `Devices`, and `device.volumes` | Starts and supervises the drivers and publishes devices and volumes. |

@@ -58,7 +58,7 @@ Ordinal 1.
 | Parameters | `path` is relative to the root: at most 1024 bytes, a message with more does not decode. A final `/` is dropped, and `.` as a component or as the whole path names the directory from which it starts, so `.` is the root. A link whose relative target stays inside the tree is followed, also as the last component. `budget` is a handle of the type `Budget`, which the message checks: another type, or a handle that cannot be inspected, does not decode and closes the connection. |
 | Access | The permission `system.filesystems.mount`, checked by the service directory when the client connects to `TemporaryFilesystem`. Policy file: `permission:system.filesystems.mount`. The handle needs the right `WRITE`, the right that `mem_create_charged` needs. |
 | Blocks | No. |
-| Effects | The budget is kept for the directory. A budget that the directory had is closed. Memory objects that files below it get from then on are charged to it, as Memory and budgets describes. |
+| Effects | The budget is kept for the directory. A budget that the directory had is closed. Memory objects that files below it get from then on are charged to it, as [Memory and budgets](memory.md#budgets) describes. |
 
 | Error | Returned when | State after |
 |---|---|---|
