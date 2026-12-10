@@ -205,8 +205,20 @@ function checkSummary(pages, out) {
 		if (listed.has(item.path)) err(item.line, `\`${item.path}\` is listed twice`);
 		listed.add(item.path);
 		for (const child of item.children) {
-			if (!item.path.endsWith('/index.md')) err(item.line, `\`${item.path}\` has section pages, so it must be the \`index.md\` of its own folder`);
-			else if (dirname(child.path) !== dirname(item.path)) err(child.line, `\`${child.path}\` is a section page of \`${item.path}\`, so it lives in the same folder`);
+			if (!item.path.endsWith('/index.md')) {
+				err(item.line, `\`${item.path}\` has section pages, so it must be the \`index.md\` of its own folder`);
+				continue;
+			}
+			// A section page is in the folder of its parent, or is the `index.md` of a direct sub-folder of it.
+			// Folders are compared whole, so `user/services-x/` is not a sub-folder of `user/services/`. A
+			// child that is not a page of the book, such as `a/../index.md`, is reported by its own entry.
+			if (!pages.has(child.path)) continue;
+			const folder = dirname(item.path);
+			const inFolder = dirname(child.path) === folder;
+			const subFolderIndex = child.path.endsWith('/index.md') && dirname(dirname(child.path)) === folder;
+			if (!inFolder && !subFolderIndex) {
+				err(child.line, `\`${child.path}\` is a section page of \`${item.path}\`, so it is in \`${folder}/\` or it is the \`index.md\` of a folder directly under \`${folder}/\``);
+			}
 		}
 	}
 	for (const path of pages.keys()) if (!listed.has(path)) out.push({ file: `book/${path}`, line: 1, message: `the page is not listed in SUMMARY.md` });

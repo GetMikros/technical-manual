@@ -48,7 +48,7 @@ description: One sentence of at most 200 characters, shown in search results.
 - `title` is unique in the book. A value that contains `: ` or ` #`, or starts with a backtick, a bracket or a quote, is wrapped in double quotes.
 - Headings start at `##`, do not skip a level and go no deeper than `####`. File and folder names are lowercase kebab-case, and a page has at most 800 lines.
 - A link to another page is a relative path: `[Channel](../kernel/channel/index.md#model)`.
-- `book/SUMMARY.md` lists every page once and builds the sidebar. Pages before the first `##` part are front pages, a `##` heading is a part, a list item is a chapter, and an item two spaces deeper is a section page. Pages after a `---` line are back pages. A page with section pages is the `index.md` of its own folder.
+- `book/SUMMARY.md` lists every page once and builds the sidebar. Pages before the first `##` part are front pages, a `##` heading is a part, a list item is a chapter, and an item two spaces deeper is a section page. Pages after a `---` line are back pages. A page with section pages is the `index.md` of its own folder. A section page is in the folder of its parent page, or is the `index.md` of a folder directly under it, so a chapter can have groups of section pages, each in its own folder.
 - Code that implements a page may name it in a comment, in brackets, by path: `// [manual: kernel/channel]`. Commit messages do not cite the manual.
 
 ## Writing
