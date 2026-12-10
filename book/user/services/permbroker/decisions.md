@@ -7,7 +7,7 @@ description: How the broker decides a check and a request, with the rules by sco
 
 The broker answers `Check` from its records and never asks anyone. It answers `Request` the same way, except for a `user` permission that the user has not decided and an `admin` permission that the client does not hold: for those it asks the session manager, which asks a user through the prompter or an administrator through `Authorization`. This page has the rules, in the order the code applies them. The records are written to disk as Permission broker files and app numbers says, and the other registrations are in [Registered permissions and system grants](registrations.md).
 
-The calls are in the reference. The session manager's side of the questions is in the session manager.
+The calls are in the [reference](reference.md#brokercheck). The session manager's side of the questions is in the session manager.
 
 ## Model
 

@@ -7,7 +7,7 @@ description: The permission broker decides whether a process holds a permission,
 
 The permission broker, `permbroker`, answers whether a process holds a permission. It decides from the permissions that manifests registered for app IDs, from the grants that users made, and from what an administrator allowed one process. When a `user` permission is undecided it has a user asked, and when a process lacks an `admin` permission it has an administrator asked, both through the session manager. It stores the users' grants in a file, gives each app ID a number, and tells the services that watch a permission when a grant takes it away.
 
-It is the first service that the service manager starts, and every other service waits for it. It depends on the service manager, which forwards every connection with the identity of the caller and gives the broker its own manifest, on the process manager for the reason of a prompt and to end a late watcher, on the session manager for the questions, and on the root file system for its files. The rules are in [Permission decisions and questions](decisions.md), Grants, revocation and confirmation, [Registered permissions and system grants](registrations.md) and Permission broker files and app numbers. The reference has every method.
+It is the first service that the service manager starts, and every other service waits for it. It depends on the service manager, which forwards every connection with the identity of the caller and gives the broker its own manifest, on the process manager for the reason of a prompt and to end a late watcher, on the session manager for the questions, and on the root file system for its files. The rules are in [Permission decisions and questions](decisions.md), Grants, revocation and confirmation, [Registered permissions and system grants](registrations.md) and Permission broker files and app numbers. The [reference](reference.md) has every method.
 
 ## Model
 
@@ -17,7 +17,7 @@ It is the first service that the service manager starts, and every other service
 |---|---|---|
 | `Store` | The registrations of manifests and grant lists, the users' grants, the permissions held by processes, and the numbers of app IDs. | [Permission decisions and questions](decisions.md#the-records) |
 | `Asks` | The open questions, the refusals, and the times of `Ask` calls. | [Permission decisions and questions](decisions.md#questions) |
-| The prompter | The channel of the session manager that is asked to prompt a user. At most one, replaced on each registration. | The reference |
+| The prompter | The channel of the session manager that is asked to prompt a user. At most one, replaced on each registration. | [The reference](reference.md#brokerregisterprompter) |
 | The watchers | The connections that watch a permission, and those that watch it with confirmation. | Grants, revocation and confirmation |
 | `logged` | The processes that were allowed a registered permission, which the broker logged. | [Registered permissions and system grants](registrations.md#the-log-lines) |
 
