@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: The order of Mikros work as milestones, what is done and planned, and when a milestone counts as done.
+description: The milestones of Mikros in order, what is done, what is planned, what has no number yet, and when a milestone counts as done.
 ---
 
 ## Overview

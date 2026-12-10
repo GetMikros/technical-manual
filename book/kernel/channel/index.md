@@ -1,6 +1,6 @@
 ---
 title: Channel
-description: The kernel channel, a pair of connected endpoints that carries bytes and handles between processes, and the transport of MIDL protocol calls.
+description: A channel connects two endpoints and carries bytes and handles between them. This page explains its queues, signals, calls and replies, and how it fails.
 ---
 
 ## Overview

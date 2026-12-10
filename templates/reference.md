@@ -1,6 +1,6 @@
 ---
 title: <Subject> reference
-description: <One sentence of at most 200 characters.>
+description: <What the page covers, in one or two sentences of at most 200 characters.>
 ---
 
 <!-- A reference page: folder/reference.md, beside the concept page index.md. Keep only what applies and delete this comment. The rules are in book/manuals.md. -->

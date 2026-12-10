@@ -1,6 +1,6 @@
 ---
 title: Channel reference
-description: Every operation, limit and error of the kernel channel, with the rights, blocking and effects of each operation.
+description: Every channel operation as a card with its signature, rights, blocking, effects and errors, followed by the limits and layouts.
 ---
 
 ## Overview

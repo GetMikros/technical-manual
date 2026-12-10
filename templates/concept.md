@@ -1,6 +1,6 @@
 ---
 title: <Title, unique in the book>
-description: <One sentence of at most 200 characters.>
+description: <What the page covers, in one or two sentences of at most 200 characters.>
 ---
 
 <!-- A concept page: folder/index.md. Keep only the sections that apply, in this order, and delete this comment. The rules are in book/manuals.md. -->
