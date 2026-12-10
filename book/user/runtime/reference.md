@@ -5,7 +5,7 @@ description: The startup messages and the runtime have fixed layouts and limits.
 
 ## Overview
 
-The entry points of `mikros-rt`, the functions that receive the startup state, the four messages of the protocol `Bootstrap`, and the layouts, limits and constants of program start. How a program starts is in [Program start and the runtime](index.md). The kernel's message to `init` is laid out in the [kernel start-up reference](../../kernel/startup/reference.md#the-startup-message), and this page lists only how the runtime decodes it. The wire format of the messages is in MIDL.
+The entry points of `mikros-rt`, the functions that receive the startup state, the four messages of the protocol `Bootstrap`, and the layouts, limits and constants of program start. How a program starts is in [Program start and the runtime](index.md). The kernel's message to `init` is laid out in the [kernel start-up reference](../../kernel/startup/reference.md#the-startup-message), and this page lists only how the runtime decodes it. The wire format of the messages is in [MIDL](../midl/index.md).
 
 ## Operations
 
@@ -76,7 +76,7 @@ receive(bootstrap: Handle) -> Result<Managed, Refused>
 | Error | Returned when | State after |
 |---|---|---|
 | `Refused::Channel(Error::Closed)` | The peer closed the channel, with no message left to read, before `Complete`. | The partial state is dropped. |
-| `Refused::Channel(Error::Invalid)` | A message does not decode as its method declares, by the rules of MIDL: among them, a handle of the wrong object type or without a right that its field declares. | The channel is closed and the partial state is dropped. |
+| `Refused::Channel(Error::Invalid)` | A message does not decode as its method declares, by the rules of [MIDL](../midl/index.md): among them, a handle of the wrong object type or without a right that its field declares. | The channel is closed and the partial state is dropped. |
 | `Refused::Channel(Error::Status(s))` | A system call of the read or of the wait fails with the status `s`. | The partial state is dropped. |
 | `Refused::Order`, `Version`, `Count`, `Offset` | A message breaks a rule of the cards below. A first message that `Bootstrap` declares and that is not `Begin` gives `Order`. A message with an ordinal that `Bootstrap` does not declare and the flexible flag is discarded by the generated reader, with its handles, and does not count as the first message; without the flag it is `Invalid`. | The message and the partial state are dropped, and the channel closes. |
 
@@ -277,7 +277,7 @@ The call fails too when `channel_read` returns an error. The decoder does not ch
 
 ### The messages on the wire
 
-All values are little-endian. A message of `Bootstrap` is a header of 16 bytes, then the body, which begins at offset 16 of the message. The rules of the encoding are in MIDL.
+All values are little-endian. A message of `Bootstrap` is a header of 16 bytes, then the body, which begins at offset 16 of the message. The rules of the encoding are in [MIDL](../midl/index.md).
 
 | Message | Body, inline | Out of line, at most | Handles, at most |
 |---|---|---|---|

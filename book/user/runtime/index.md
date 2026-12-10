@@ -9,7 +9,7 @@ A program starts with one handle, the bootstrap channel, in the first argument o
 
 `mikros-rt` is the runtime of programs that do not use the C library. It defines the entry point `_start`, relocates the image, receives the startup state and runs the function of the program. While the program runs it provides the global allocator, the panic handler, an executor on a port, logging and safe forms of system calls. A program that uses the C library or the Rust standard library starts in the C library, which receives the same transfer with the receiver of `mikros-rt`.
 
-The runtime depends on [channels](../../kernel/channel/index.md), [memory objects](../../kernel/memory-objects/index.md) and [ports](../../kernel/waiting/index.md) of the kernel, and on MIDL for the bindings that it generates. The [reference](reference.md) has the layouts, limits and entry points.
+The runtime depends on [channels](../../kernel/channel/index.md), [memory objects](../../kernel/memory-objects/index.md) and [ports](../../kernel/waiting/index.md) of the kernel, and on [MIDL](../midl/index.md) for the bindings that it generates. The [reference](reference.md) has the layouts, limits and entry points.
 
 ## Model
 
@@ -31,7 +31,7 @@ The value that the function returns is the exit code of the process. The second 
 |---|---|---|
 | Sent by | The kernel, before the first instruction of `init`. | The process manager, after `process_start`. |
 | Received by | `init`, with `startup::receive` that `main!` calls. | Every program that the process manager starts, with `managed::receive` or `managed::receive_async`, or in the C library. |
-| Encoding | Raw little-endian bytes, laid out in the [kernel reference](../../kernel/startup/reference.md#the-startup-message). | Messages of the protocol `mikros.process.Bootstrap`, in the wire format of MIDL. |
+| Encoding | Raw little-endian bytes, laid out in the [kernel reference](../../kernel/startup/reference.md#the-startup-message). | Messages of the protocol `mikros.process.Bootstrap`, in the wire format of [MIDL](../midl/index.md). |
 | Handles | By position, in the order of [the startup handles](../../kernel/startup/reference.md#the-startup-handles). | In the messages, each with a role and an `id`. |
 | Ends with | The message is complete in one read. | The message `Complete`. |
 
@@ -234,7 +234,7 @@ The static state of the runtime is small. `startup` has one set of buffers: 6553
 
 `midl` serves the generated bindings. `channel_call` and `channel_read` read into the reply buffers of a slot, 8 slots in all, so that each call needs one system call and no mapping, and copy the message into vectors of its size. The first slot is static, so that calls made before the allocator can map memory have buffers. The others are allocated when first needed, and given up by the next release of a slot after they have been unused for 3,000,000,000 time stamp counter ticks. A call that finds every slot in use allocates buffers of its own for the call, and a read in that case asks the kernel for the size of the message first. A failed `channel_write` closes the handles that it was given. So does a `channel_call` that fails with `INVALID_ARGS` or `ACCESS_DENIED`, or that finds no memory for buffers. After any other failure of a call, the kernel has written the handles or closed them.
 
-`build.rs` generates two files into the output directory. It reads `kernel/syscalls.yaml` with `syscall-table` and writes `syscalls.rs`, which becomes `sys`. It compiles the `.midl` files of every MIDL library with `midlc`, with the kernel module named `crate::midl`, and writes `interfaces.rs`, which becomes `interfaces`. The language and the generated code are described in MIDL.
+`build.rs` generates two files into the output directory. It reads `kernel/syscalls.yaml` with `syscall-table` and writes `syscalls.rs`, which becomes `sys`. It compiles the `.midl` files of every MIDL library with `midlc`, with the kernel module named `crate::midl`, and writes `interfaces.rs`, which becomes `interfaces`. The language and the generated code are described in [MIDL](../midl/index.md).
 
 ## Invariants
 
