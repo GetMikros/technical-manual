@@ -82,6 +82,9 @@
   - [Reference](user/services/union/reference.md)
   - [Union revocable views](user/services/union/revocable.md)
   - [Union view operations](user/services/union/view-operations.md)
+- [Permission broker](user/services/permbroker/index.md)
+  - [Permission decisions and questions](user/services/permbroker/decisions.md)
+  - [Registered permissions and system grants](user/services/permbroker/registrations.md)
 
 ---
 

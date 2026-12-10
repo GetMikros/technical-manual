@@ -125,7 +125,7 @@ Ordinal 39.
 
 ## Behavior
 
-`SetAcl` asks the broker through two connections that tmpfs makes for the call, one to `mikros.permissions.Broker` and one to `mikros.permissions.AppNumbers`, with its own directory connection. A failure of either, or of a call, counts as a refusal. For a subject with an app number the app ID comes from `AppNumbers.AppId`. `Broker.Request` then gets the identity of the subject, the permission and the reason `change who may use a file or folder of another user`, and only the decision `ALLOWED` lets the call go on. The broker's own check is described in the permission broker.
+`SetAcl` asks the broker through two connections that tmpfs makes for the call, one to `mikros.permissions.Broker` and one to `mikros.permissions.AppNumbers`, with its own directory connection. A failure of either, or of a call, counts as a refusal. For a subject with an app number the app ID comes from `AppNumbers.AppId`. `Broker.Request` then gets the identity of the subject, the permission and the reason `change who may use a file or folder of another user`, and only the decision `ALLOWED` lets the call go on. The broker's own check is described in [the permission broker](../permbroker/index.md).
 
 ```mermaid
 sequenceDiagram
