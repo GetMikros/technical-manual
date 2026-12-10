@@ -7,7 +7,7 @@ description: How the session manager runs the compositor in greeter mode, serves
 
 When a desktop is installed, the session manager starts the compositor in greeter mode as the greeter account and gives it the seat for screen 1, until a user's compositor runs. It gives the compositor a `Login` channel and serves it: the compositor lists the users, logs one in with the name and password, and tells that it showed the welcome screen. A user whose login mode is `CONSOLE` gets a text console, and any other user gets a desktop.
 
-The session manager restarts the compositor in greeter mode whenever it ends and a user's compositor does not run. After three exits within 60 seconds the text console's login takes over. This page describes what the session manager does with the compositor: what it starts, which handles it gives, and what it answers. Starting a desktop is in Desktops, the handover of a console in [text login](text-login.md), and the seat in [seats](seats.md).
+The session manager restarts the compositor in greeter mode whenever it ends and a user's compositor does not run. After three exits within 60 seconds the text console's login takes over. This page describes what the session manager does with the compositor: what it starts, which handles it gives, and what it answers. Starting a desktop is in [Desktops](desktop.md), the handover of a console in [text login](text-login.md), and the seat in [seats](seats.md).
 
 ## Model
 
@@ -31,7 +31,7 @@ The result is read once at start and does not change while the service runs.
 | Field | Meaning |
 |---|---|
 | `greeter` | The process ID of the compositor in greeter mode while it runs. |
-| `greeter_connections` | Its `Compositor` channel, while it runs. Desktops says what it is used for. |
+| `greeter_connections` | Its `Compositor` channel, while it runs. [Desktops](desktop.md#forwarding-connections) says what it is used for. |
 | `wanted` | Whether the compositor in greeter mode is to run when no user's compositor does. It is set at start, after a session ended, when screen 1 is asked for, and when a desktop did not start. It is cleared when the session manager ends the compositor for a login. |
 | `ended` | Whether the session manager is ending the compositor itself, which is no exit. |
 | `fallback` | Whether the compositor failed so often that the text console's login took over. |
@@ -192,7 +192,7 @@ Deliberately absent: a delay between the starts of the compositor, a retry after
 
 - The compositor in greeter mode runs as the greeter account with the user ID 1, in no login session, with no environment. The session manager gives it the `Login`, `Seat` and `Compositor` channels only. The `Login` calls are public because only it holds the channel.
 - A user is started only after `Authenticate` accepted the credentials in the same call, and the name is the one that was checked.
-- A `wayland` connection from the greeter account goes to this compositor, which takes no other protocol and no other user's connection, as Desktops describes.
+- A `wayland` connection from the greeter account goes to this compositor, which takes no other protocol and no other user's connection, as [Desktops](desktop.md#forwarding-connections) describes.
 - `ListUsers` shows the name and full name of every user to the compositor.
 
 ## Considerations

@@ -9,7 +9,7 @@ The session manager, `sessionmgr`, turns the accounts of the system into running
 
 It depends on the accounts service for credentials, on the process manager for every process that it starts, describes or ends, on the permission broker for its permissions and as the broker's prompter, on the device manager's `device.gpu` and `device.input` instances for the seat, and on the boot attempts service to mark the boot good. It serves three protocols itself, serves four more on channels that it makes, and forwards three.
 
-The pages: [authorization and elevation](authorization.md), [text login](text-login.md), [the greeter](greeter.md), [seats](seats.md), desktops, and the [reference](reference.md) with the cards, the constants and the spawn requests.
+The pages: [authorization and elevation](authorization.md), [text login](text-login.md), [the greeter](greeter.md), [seats](seats.md), [desktops](desktop.md), and the [reference](reference.md) with the cards, the constants and the spawn requests.
 
 ## Model
 
@@ -22,7 +22,7 @@ The manifest provides six protocols. The service manager forwards a connection t
 | `mikros.session.Authorization` | Serves it, to the app ID `system.permbroker` only. A connection from another app ID is dropped. | One for each question of the broker. |
 | `mikros.session.Elevation` | Serves it, with the identity of the connecting client kept for the connection. | One for each client, for example the `sudo` command. |
 | `mikros.session.Desktop` | Serves it, with the identity of the client. | One for each client, for example the `desktop` command. |
-| `wayland`, `mikros.desktop.Opener`, `mikros.desktop.FilePicker` | Serves none of them. It forwards the server end to the `Compositor` channel of the compositor that runs for the client's user, as Desktops describes. | One for each client connection. |
+| `wayland`, `mikros.desktop.Opener`, `mikros.desktop.FilePicker` | Serves none of them. It forwards the server end to the `Compositor` channel of the compositor that runs for the client's user, as [Desktops](desktop.md#forwarding-connections) describes. | One for each client connection. |
 
 It serves four more protocols on channels that it makes and hands to the processes it starts.
 
@@ -58,7 +58,7 @@ All state is in memory, in one executor with one thread, and nothing survives th
 | `Requests` | The accounts and launcher connections, the `TextLogin` server, the `Elevations` channel, the login session of each console, the handovers, the seat, the desktops and the open questions. | [Authorization and elevation](authorization.md) |
 | Sessions of the text console | For each console 1 to 6 whether a session runs, and its leader's process ID, which is its login session. | [Text login](text-login.md) |
 | `Seats` | Who owns the seat, the screen that is shown, the revocation events of the connections given out, and the instances given. | [Seats](seats.md) |
-| `Desktops` | The desktop that runs, the compositor in greeter mode, their channels, and the flags that decide whether the greeter runs. | [The greeter](greeter.md) and Desktops |
+| `Desktops` | The desktop that runs, the compositor in greeter mode, their channels, and the flags that decide whether the greeter runs. | [The greeter](greeter.md) and [Desktops](desktop.md) |
 
 A login session is named by the process ID of its leader. A user's text session is the shell that sessionmgr started; a desktop's is its compositor.
 

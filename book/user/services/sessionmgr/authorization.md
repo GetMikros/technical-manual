@@ -143,7 +143,7 @@ Ordinal 5. As `TextLogin.Cancel`, for the questions of the desktop front end. `N
 | `OnAuthorizeEnded` | 6 | `request: u32` | As the `TextLogin` event. |
 | `OnAsk` | 7 | `request: u32`, `app_id: string<128>`, `via: string<128>`, `permission: string<64>`, `reason: string<256>` | An `Ask` question opens on the desktop. |
 
-`Session.Logout` and `Session.Shutdown` are in Desktops.
+`Session.Logout` and `Session.Shutdown` are in [Desktops](desktop.md#the-session-channel).
 
 ## Behavior
 

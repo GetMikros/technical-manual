@@ -69,7 +69,7 @@ Ordinal 3.
 |---|---|
 | Parameters | `console` from 1 to 6. `name` and `password` are the user's credentials. `terminal` is the terminal of the session. |
 | Blocks | While the accounts service checks the credentials, which it may delay after failed attempts, and while the launcher starts the shell. No other call of the channel is read meanwhile. |
-| Effects | Starts `/system/bin/msh` with the app ID `system.cli`, as the user, as the leader of a new login session and session, with `/users/<name>` as its working directory, and the terminal as its descriptors 0, 1 and 2. The reply follows the start. A task waits for the shell. When the user's login mode is `DESKTOP` and a desktop is installed, a second task starts the desktop (Desktops). |
+| Effects | Starts `/system/bin/msh` with the app ID `system.cli`, as the user, as the leader of a new login session and session, with `/users/<name>` as its working directory, and the terminal as its descriptors 0, 1 and 2. The reply follows the start. A task waits for the shell. When the user's login mode is `DESKTOP` and a desktop is installed, a second task starts the desktop ([Desktops](desktop.md#after-a-text-login)). |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -160,7 +160,7 @@ flowchart TD
     A -- "Wait fails" --> B
 ```
 
-The shell is a child of the session manager, so `Wait` reports its exit. When the call fails, the session is ended at once as if it had exited. The ending of the linked desktop sends it `TERM` and does not wait for it, as Desktops says, and the last step waits until that desktop is gone before it shows the login again.
+The shell is a child of the session manager, so `Wait` reports its exit. When the call fails, the session is ended at once as if it had exited. The ending of the linked desktop sends it `TERM` and does not wait for it, as [Desktops](desktop.md#ending-a-desktop) says, and the last step waits until that desktop is gone before it shows the login again.
 
 A console whose session ended can log in again as soon as `OnSessionEnded` is sent.
 

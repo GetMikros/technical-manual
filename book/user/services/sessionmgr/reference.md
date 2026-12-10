@@ -5,7 +5,7 @@ description: The cards of Authorization, Prompter, Elevation and Desktop, and th
 
 ## Overview
 
-This page has the cards of the protocols that the session manager serves to other services and commands: `mikros.session.Authorization`, the `Prompter` that it registers with the broker, `mikros.session.Elevation` and `mikros.session.Desktop`, each with one method. The other protocols that it serves have their cards beside their behavior: `TextLogin` in [text login](text-login.md) and [authorization and elevation](authorization.md), `Login` in [the greeter](greeter.md), and `Session` in desktops and [authorization and elevation](authorization.md). [The session manager](index.md) describes the whole service.
+This page has the cards of the protocols that the session manager serves to other services and commands: `mikros.session.Authorization`, the `Prompter` that it registers with the broker, `mikros.session.Elevation` and `mikros.session.Desktop`, each with one method. The other protocols that it serves have their cards beside their behavior: `TextLogin` in [text login](text-login.md) and [authorization and elevation](authorization.md), `Login` in [the greeter](greeter.md), and `Session` in [desktops](desktop.md) and [authorization and elevation](authorization.md). [The session manager](index.md) describes the whole service.
 
 A method with an error clause returns a value of `mikros.base.Status`. The ordinal is the number after `@` in the MIDL file. The access of each method is the access policy file of its protocol, and sessionmgr decides it in code.
 
@@ -100,7 +100,7 @@ Ordinal 1.
 | Parameters | None. The user is the caller's user. |
 | Access | Data-dependent: the caller must be the process that the launcher describes for its process ID, and run in the login session of a text console's session. Policy file: `data-dependent:sessionmgr::desktop::start`. |
 | Blocks | While the greeter's compositor is ended, up to 5 seconds and then until it is gone; while the desktop's compositor starts and the seat is given to it. |
-| Effects | The compositor of the user's session starts in a new login session that is linked to the caller's text session, and gets the seat. The compositor in greeter mode is ended first. Desktops has the sequence. |
+| Effects | The compositor of the user's session starts in a new login session that is linked to the caller's text session, and gets the seat. The compositor in greeter mode is ended first. [Desktops](desktop.md#starting-a-desktop-from-a-text-session) has the sequence. |
 
 | Error | Returned when | State after |
 |---|---|---|
