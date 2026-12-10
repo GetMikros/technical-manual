@@ -338,7 +338,7 @@ The status of a file system error: `NOT_FOUND` for `NOT_FOUND`, `ACCESS_DENIED` 
 | `NAME_MAX` (`/volumes`) | 255 bytes | The longest entry name. |
 | `READ_MAX` (`/dev`) | 32768 bytes | The most one read returns. |
 | `RANDOM_MAX` (`/dev`) | 4096 bytes | The most one call for random bytes gives. |
-| Layers of a view | 8 | The union service's bound. The process manager does not count: a kept library whose layers exceed it is refused by the union service and gets no view. Kept versions that cannot be opened are dropped before the layers are counted. |
+| Layers of a view | 8 | The union service's bound. The process manager does not count: a kept library whose layers exceed it makes the call fail to encode in the client, so nothing reaches the union service, and the library gets no view. Kept versions that cannot be opened are dropped before the layers are counted. |
 | Portable checksum | 71 bytes | The longest that `Restrict` carries. |
 | Entries of a namespace | 32 | The bound of the `Namespace` message of the startup transfer. `of` does not count them, and a namespace with more makes the transfer fail with `PEER_CLOSED`. |
 

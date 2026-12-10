@@ -167,7 +167,7 @@ A grant list is `permissions: [...]` in the file `permissions.yaml` of a system 
 
 The service manager registers the names of each list with the broker for the app ID of the folder, after it logs the rejected ones and drops the names that the broker does not know. The source `Program` has no scope rules: `check_grant` rejects with it only a name of a bad form and a reserved name. A list of more than `MAX_GRANTS` names is an error.
 
-The install service lets a package have a `permissions.yaml` only when it is a system app or an update of one, and then its set of names, the rejected ones included, is the base copy's. `check_install` returns `Invalid`, `NotSystemApp` or `Differs` for any other case, and the package is refused with `INVALID_ARGS`. xtask reads the list of each system app it installs with `parse_grant_list`, and fails the build for a list that is invalid or has a rejected entry.
+The install service refuses a package whose ID starts with `system.` before it looks at a grant list, so it never has a base copy to compare with: a `permissions.yaml` of any package that it can install gives `Invalid` from `check_install` when it does not parse and `NotSystemApp` otherwise, and the package is refused with `INVALID_ARGS`. The case `Differs`, for the update of a system app whose set of names is not the base copy's, is not reached from the install service. xtask reads the list of each system app it installs with `parse_grant_list`, and fails the build for a list that is invalid or has a rejected entry.
 
 ### Placing a component in an image
 
