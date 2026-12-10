@@ -7,7 +7,7 @@ description: All of user space is one Cargo workspace that xtask turns into a bo
 
 User space is everything that runs in processes on top of the kernel: the first program, the managers that start the others, the services, the drivers, the programs and the apps. All of it is one Cargo workspace, `user`, and the build tool `xtask` turns the packages of the workspace into two images, the boot image and the system image.
 
-The kernel starts one program, `init`, and everything else starts from it. This chapter says what kinds of component there are and in which order the first ones start. The programs that make the system start, and the mechanisms that all programs share, have chapters of their own: [Program start and the runtime](runtime/index.md), [MIDL and the wire format](midl/index.md), [Manifests](manifests/index.md), [Init](init/index.md), the Process manager and the Service manager. The services, the drivers, the programs and the apps are not described yet.
+The kernel starts one program, `init`, and everything else starts from it. This chapter says what kinds of component there are and in which order the first ones start. The programs that make the system start, and the mechanisms that all programs share, have chapters of their own: [Program start and the runtime](runtime/index.md), [MIDL and the wire format](midl/index.md), [Manifests](manifests/index.md), [Init](init/index.md), the [Process manager](processmgr/index.md) and the Service manager. The services, the drivers, the programs and the apps are not described yet.
 
 ## Model
 

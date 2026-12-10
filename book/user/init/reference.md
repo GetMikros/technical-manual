@@ -5,7 +5,7 @@ description: Init works with a few handles, messages and constants. This page li
 
 ## Overview
 
-The handles that init receives from the kernel and what it does with each, the three calls that it makes on the process manager with the structures it sends, the way it reads the boot image, the constants of the program, and the log lines that it writes. How the start runs and what happens when a step fails is in [Init](index.md). Init has no interface of its own, so this page has no operation cards: the operations of `ManagerBootstrap` and `InitBootstrap` are in the Process manager reference, and the layout of the messages is in [MIDL and the wire format](../midl/reference.md).
+The handles that init receives from the kernel and what it does with each, the three calls that it makes on the process manager with the structures it sends, the way it reads the boot image, the constants of the program, and the log lines that it writes. How the start runs and what happens when a step fails is in [Init](index.md). Init has no interface of its own, so this page has no operation cards: the operations of `ManagerBootstrap` and `InitBootstrap` are in the [Process manager reference](../processmgr/reference.md), and the layout of the messages is in [MIDL and the wire format](../midl/reference.md).
 
 ## Calls that init makes
 
@@ -71,7 +71,7 @@ The structure of `Start`, as `midl/mikros.process` defines it. The receiver chec
 
 ### The handles of `StartServiceManager`
 
-The request is a vector of `StartupHandle`, at most 32. Each has a `role`, an `id` and an untyped `handle`, which the receiver does not check or reduce. Init uses only the role `USER`, whose value in `HandleRole` is 16. The other roles are in the Process manager reference. The process manager accepts only the role `USER` and the ids 1 to 5, and refuses the request with `INVALID_ARGS` otherwise. It puts the control endpoint of the service manager first, as the `USER` handle with the id 0, and passes the others on.
+The request is a vector of `StartupHandle`, at most 32. Each has a `role`, an `id` and an untyped `handle`, which the receiver does not check or reduce. Init uses only the role `USER`, whose value in `HandleRole` is 16. The other roles are in the [Process manager reference](../processmgr/reference.md). The process manager accepts only the role `USER` and the ids 1 to 5, and refuses the request with `INVALID_ARGS` otherwise. It puts the control endpoint of the service manager first, as the `USER` handle with the id 0, and passes the others on.
 
 | Id | Object | What init sends |
 |---|---|---|

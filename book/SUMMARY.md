@@ -61,6 +61,8 @@
   - [Reference](user/manifests/reference.md)
 - [Init](user/init/index.md)
   - [Reference](user/init/reference.md)
+- [Process manager](user/processmgr/index.md)
+  - [Reference](user/processmgr/reference.md)
 
 ---
 

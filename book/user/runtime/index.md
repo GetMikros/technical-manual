@@ -35,7 +35,7 @@ The value that the function returns is the exit code of the process. The second 
 | Handles | By position, in the order of [the startup handles](../../kernel/startup/reference.md#the-startup-handles). | In the messages, each with a role and an `id`. |
 | Ends with | The message is complete in one read. | The message `Complete`. |
 
-The process manager is started by `init`, and gets neither. `init` sends it one message of the protocol `ManagerBootstrap`, which its `raw_main!` function reads itself, as [Init](../init/index.md) and Process manager describe. The service manager is started by the process manager and gets the `Bootstrap` transfer.
+The process manager is started by `init`, and gets neither. `init` sends it one message of the protocol `ManagerBootstrap`, which its `raw_main!` function reads itself, as [Init](../init/index.md) and [Process manager](../processmgr/index.md) describe. The service manager is started by the process manager and gets the `Bootstrap` transfer.
 
 ### The modules of the runtime
 

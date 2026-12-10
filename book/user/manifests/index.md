@@ -7,7 +7,7 @@ description: Manifests describe the services, drivers and programs that the syst
 
 A manifest is a YAML file that tells the system what a component is. A service has `service.yaml`, a driver has `driver.yaml`, a program that runs under its own app ID has `<app-id>.yaml` in `/system/programs`, and a system app may have a grant list `permissions.yaml`. The storage profiles file uses the same reader. The library `mikros-yaml` reads the text into a tree, and `mikros-manifest` turns the tree into a typed manifest, or into the first error with its line and column.
 
-xtask puts the files into the boot image and the system image, as the `[package.metadata.mikros]` table of each package says. The service manager, the device manager, the process manager and the install service read them. Of the manifests on this page xtask reads only the grant lists, besides the Cargo metadata. The [reference](reference.md) lists every key with its type, default and error.
+xtask puts the files into the boot image and the system image, as the `[package.metadata.mikros]` table of each package says. The service manager, the device manager, the [process manager](../processmgr/index.md) and the install service read them. Of the manifests on this page xtask reads only the grant lists, besides the Cargo metadata. The [reference](reference.md) lists every key with its type, default and error.
 
 ## Model
 
