@@ -7,7 +7,7 @@ description: All of user space is one Cargo workspace that xtask turns into a bo
 
 User space is everything that runs in processes on top of the kernel: the first program, the managers that start the others, the services, the drivers, the programs and the apps. All of it is one Cargo workspace, `user`, and the build tool `xtask` turns the packages of the workspace into two images, the boot image and the system image.
 
-The kernel starts one program, `init`, and everything else starts from it. This chapter says what kinds of component there are and in which order the first ones start. The programs that make the system start, and the mechanisms that all programs share, have chapters of their own: [Program start and the runtime](runtime/index.md), MIDL and the wire format, Manifests, Init, the Process manager and the Service manager. The services, the drivers, the programs and the apps are not described yet.
+The kernel starts one program, `init`, and everything else starts from it. This chapter says what kinds of component there are and in which order the first ones start. The programs that make the system start, and the mechanisms that all programs share, have chapters of their own: [Program start and the runtime](runtime/index.md), MIDL and the wire format, Manifests, [Init](init/index.md), the Process manager and the Service manager. The services, the drivers, the programs and the apps are not described yet.
 
 ## Model
 
@@ -54,7 +54,7 @@ flowchart TD
     F -- "no root file system" --> Y["processmgr logs it and carries on"]
 ```
 
-The kernel step is in [Kernel start-up](../kernel/startup/index.md#loading-and-starting-init). Init and what it does when a step fails are in Init, the loading of programs in Launching and ending processes, and the order of the services in Running and restarting services.
+The kernel step is in [Kernel start-up](../kernel/startup/index.md#loading-and-starting-init). Init and what it does when a step fails are in [Init](init/index.md), the loading of programs in Launching and ending processes, and the order of the services in Running and restarting services.
 
 ## Implementation
 
