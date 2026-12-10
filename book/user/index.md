@@ -7,7 +7,7 @@ description: All of user space is one Cargo workspace that xtask turns into a bo
 
 User space is everything that runs in processes on top of the kernel: the first program, the managers that start the others, the services, the drivers, the programs and the apps. All of it is one Cargo workspace, `user`, and the build tool `xtask` turns the packages of the workspace into two images, the boot image and the system image.
 
-The kernel starts one program, `init`, and everything else starts from it. This chapter says what kinds of component there are and in which order the first ones start. The programs that make the system start, and the mechanisms that all programs share, have chapters of their own: [Program start and the runtime](runtime/index.md), [MIDL and the wire format](midl/index.md), Manifests, [Init](init/index.md), the Process manager and the Service manager. The services, the drivers, the programs and the apps are not described yet.
+The kernel starts one program, `init`, and everything else starts from it. This chapter says what kinds of component there are and in which order the first ones start. The programs that make the system start, and the mechanisms that all programs share, have chapters of their own: [Program start and the runtime](runtime/index.md), [MIDL and the wire format](midl/index.md), [Manifests](manifests/index.md), [Init](init/index.md), the Process manager and the Service manager. The services, the drivers, the programs and the apps are not described yet.
 
 ## Model
 
@@ -33,7 +33,7 @@ A package with no `runtime` key, or with `runtime = "std"`, is built on the Rust
 
 The `image` key of a package decides where it goes. `boot` puts it in the boot image, and in the system image too. The boot image is the set of modules that the bootloader loads with the kernel, from which the kernel builds the boot image object that `init` reads, as [Kernel start-up](../kernel/startup/reference.md#the-boot-image-object) describes. `system` puts it in the system image only, and `tests` in the images for tests only. The boot image holds the programs that have to run before the root file system exists: `init`, `processmgr`, `servicemgr`, the 16 drivers, and the six services `devicemgr`, `logsvc`, `permbroker`, `timesvc`, `tmpfs` and `union`, besides the DejaVu fonts with their license, a fontconfig file and the time zone data. The system image is the root file system, a btrfs file system whose system partition is described in [Boot](../boot/index.md#the-storage), and it also holds everything of the boot image.
 
-Which editions of the system install a package, and which build kinds, are keys of the same table. Manifests describes the manifests and the keys that decide what an image holds.
+Which editions of the system install a package, and which build kinds, are keys of the same table. [Manifests](manifests/index.md) describes the manifests and the keys that decide what an image holds.
 
 ## Behavior
 
