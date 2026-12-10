@@ -70,6 +70,9 @@
   - [Reference](user/servicemgr/reference.md)
   - [The service directory](user/servicemgr/directory.md)
   - [Running and restarting services](user/servicemgr/supervisor.md)
+- [Services](user/services/index.md)
+- [tmpfs](user/services/tmpfs/index.md)
+  - [Reference](user/services/tmpfs/reference.md)
 
 ---
 
