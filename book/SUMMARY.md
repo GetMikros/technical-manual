@@ -66,6 +66,8 @@
   - [Launching and ending processes](user/processmgr/launcher.md)
   - [Namespaces of a process](user/processmgr/namespaces.md)
   - [Permissions in the process manager](user/processmgr/permissions.md)
+- [Service manager](user/servicemgr/index.md)
+  - [The service directory](user/servicemgr/directory.md)
 
 ---
 

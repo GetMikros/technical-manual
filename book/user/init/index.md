@@ -173,7 +173,7 @@ The log lines are in the [reference](reference.md#log-lines).
 - Whoever holds the root budget with `MANAGE` can end every process that belongs to it with `task_kill`, init among them, as [Processes and threads](../../kernel/processes/index.md#security-considerations) says. The process manager and the service manager hold it, and so does any service whose manifest asks for the boot handle `root_budget`.
 - Init serves nothing and holds no channel after the start. The only input it takes is the kernel's message and the replies to its two calls, and a reply that does not decode closes the channel and fails the step with `Invalid`.
 - Init trusts the boot image. The boot chain verifies no hash or signature of a boot module, as [Bootloader](../../boot/loader/index.md#security-considerations) says, and neither does init or the loader.
-- The platform information object that init makes is writable by its holder when init sends it. The service manager removes `WRITE` from the copies it gives to services, as Service manager describes.
+- The platform information object that init makes is writable by its holder when init sends it. The service manager removes `WRITE` from the copies it gives to services, as [Service manager](../servicemgr/index.md) describes.
 
 ## Considerations
 

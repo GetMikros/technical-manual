@@ -7,7 +7,7 @@ description: Manifests describe the services, drivers and programs that the syst
 
 A manifest is a YAML file that tells the system what a component is. A service has `service.yaml`, a driver has `driver.yaml`, a program that runs under its own app ID has `<app-id>.yaml` in `/system/programs`, and a system app may have a grant list `permissions.yaml`. The storage profiles file uses the same reader. The library `mikros-yaml` reads the text into a tree, and `mikros-manifest` turns the tree into a typed manifest, or into the first error with its line and column.
 
-xtask puts the files into the boot image and the system image, as the `[package.metadata.mikros]` table of each package says. The service manager, the device manager, the [process manager](../processmgr/index.md) and the install service read them. Of the manifests on this page xtask reads only the grant lists, besides the Cargo metadata. The [reference](reference.md) lists every key with its type, default and error.
+xtask puts the files into the boot image and the system image, as the `[package.metadata.mikros]` table of each package says. The [service manager](../servicemgr/index.md), the device manager, the [process manager](../processmgr/index.md) and the install service read them. Of the manifests on this page xtask reads only the grant lists, besides the Cargo metadata. The [reference](reference.md) lists every key with its type, default and error.
 
 ## Model
 
@@ -123,7 +123,7 @@ The process manager reads a manifest of the system when it makes a namespace and
 | Key | Used by |
 |---|---|
 | `binary` | The service manager spawns it, with the app ID of the manifest |
-| `provides` | The service directory: each `protocol` has one provider and the `permission` is what a caller needs to connect. A protocol that more than one manifest lists, or one manifest lists twice, is logged and has no provider, and the services still start. A service that is read later does not take over a protocol that is provided already. A protocol that the service manager serves itself stays its own, and the manifest's entry is logged and ignored. |
+| `provides` | The [service directory](../servicemgr/directory.md): each `protocol` has one provider and the `permission` is what a caller needs to connect. A protocol that more than one manifest lists, or one manifest lists twice, is logged and has no provider, and the services still start. A service that is read later does not take over a protocol that is provided already. A protocol that the service manager serves itself stays its own, and the manifest's entry is logged and ignored. |
 | `restart`, `stop_timeout` | The service manager, in Running and restarting services |
 | `boot_handles` | The service manager hands a duplicate of each named handle of init to the service as a startup handle. A `framebuffer` that init did not give is left out, and any other handle that init did not give fails the start. |
 | `priority` | Up to 16 the service gets no `PRIORITY` resource. From 17 to 31 it gets one that covers 17 to its value, made from the one that the service manager keeps for 17 to 31, which it makes from the root resource that init gave it. Above 31, or from 17 when the service manager has no such resource, the start fails. |

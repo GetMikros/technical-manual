@@ -313,7 +313,7 @@ An item of `provides`:
 
 | Key | Type | Required | Default | Values and use |
 |---|---|---|---|---|
-| `protocol` | string | yes | | The protocol name. A package's service names it `<id>.…`. A protocol that two manifests list, or one manifest lists twice, has no provider. A manifest that is added later and lists a protocol that is provided already leaves the earlier provider as it is. See The service directory. |
+| `protocol` | string | yes | | The protocol name. A package's service names it `<id>.…`. A protocol that two manifests list, or one manifest lists twice, has no provider. A manifest that is added later and lists a protocol that is provided already leaves the earlier provider as it is. See [The service directory](../servicemgr/directory.md). |
 | `permission` | string | no | none | The permission that a caller needs to connect. |
 | `own_app` | boolean | no | false | Package services only. With `true`, only the service's own app may connect, and `allow` is not used. |
 | `allow` | list of strings | no | none | Package services only. When it is not empty and `own_app` is false, the service's own app and the listed apps may connect. With `own_app` false and no `allow`, any app may. |
