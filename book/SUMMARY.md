@@ -112,6 +112,8 @@
   - [Reference](user/services/bootsvc/reference.md)
 - [Session manager](user/services/sessionmgr/index.md)
   - [Reference](user/services/sessionmgr/reference.md)
+  - [Session manager authorization and elevation](user/services/sessionmgr/authorization.md)
+  - [Session manager seats](user/services/sessionmgr/seats.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 

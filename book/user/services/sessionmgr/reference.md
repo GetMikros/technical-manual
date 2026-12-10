@@ -5,7 +5,7 @@ description: The cards of Authorization, Prompter, Elevation and Desktop, and th
 
 ## Overview
 
-This page has the cards of the protocols that the session manager serves to other services and commands: `mikros.session.Authorization`, the `Prompter` that it registers with the broker, `mikros.session.Elevation` and `mikros.session.Desktop`, each with one method. The other protocols that it serves have their cards beside their behavior: `TextLogin` in text login and authorization and elevation, `Login` in the greeter, and `Session` in desktops and authorization and elevation. [The session manager](index.md) describes the whole service.
+This page has the cards of the protocols that the session manager serves to other services and commands: `mikros.session.Authorization`, the `Prompter` that it registers with the broker, `mikros.session.Elevation` and `mikros.session.Desktop`, each with one method. The other protocols that it serves have their cards beside their behavior: `TextLogin` in text login and [authorization and elevation](authorization.md), `Login` in the greeter, and `Session` in desktops and [authorization and elevation](authorization.md). [The session manager](index.md) describes the whole service.
 
 A method with an error clause returns a value of `mikros.base.Status`. The ordinal is the number after `@` in the MIDL file. The access of each method is the access policy file of its protocol, and sessionmgr decides it in code.
 
@@ -23,7 +23,7 @@ Ordinal 1.
 |---|---|
 | Parameters | `client` is the identity of the process that wants the permission: process ID, user, app ID, admin flag, kernel object ID and portable checksum. `via` is the app ID of the service that asks for its client, or empty. `action` is the permission that is asked for. `reason` is the text that the question shows. |
 | Access | Data-dependent. The connection is served only when the `Provider.Connect` that the service manager sent carries the app ID `system.permbroker`; any other connection is dropped. Policy file: `data-dependent:sessionmgr::main`. |
-| Blocks | Until the question ends, as authorization and elevation describes: the answer, a cancel, 60 seconds after the question was sent, or the end of the client. A question for a front end that has another open question waits for that one first. |
+| Blocks | Until the question ends, as [authorization and elevation](authorization.md#the-life-of-a-question) describes: the answer, a cancel, 60 seconds after the question was sent, or the end of the client. A question for a front end that has another open question waits for that one first. |
 | Effects | A client that an administrator elevated, while that user is still an administrator, is allowed at once with that user as `admin`, and nothing is asked. Otherwise the front end of the client's login session is asked with `OnAuthorize`, and the call replies when it ends. |
 
 The method returns no error status. The reply carries the outcome.
