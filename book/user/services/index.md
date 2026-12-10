@@ -20,7 +20,7 @@ This page depends on the [service manager](../servicemgr/index.md), which starts
 | [permbroker](permbroker/index.md) | boot | boot | `mikros.permissions.Broker`, `AppNumbers`, `Permissions`, `SystemGrants` | Grants, checks and asks for permissions. |
 | [logsvc](logsvc/index.md) | boot | boot | `mikros.log.Writer`, `OwnReader`, `Reader`, `Sources`, `ProcessSources` | Stores log records and the output of processes. |
 | [devicemgr](devicemgr/index.md) | boot | boot | `mikros.driver.Removal`, `Shutdown`, `RootDrivers`, `Devices`, and `device.volumes` | Starts and supervises the drivers and publishes devices and volumes. |
-| timesvc | boot | boot | `mikros.time.Clock` | The system clock and the setting of the time. |
+| [timesvc](timesvc/index.md) | boot | boot | `mikros.time.Clock` | The system clock and the setting of the time. |
 | accountsvc | boot, after `tmpfs` | system | `mikros.session.Accounts` | User accounts and their home folders. |
 | bootsvc | boot | system | `mikros.boot.Attempts`, `mikros.boot.Version` | The record of boot attempts and the system version. |
 | sessionmgr | boot, after `devicemgr` and `accountsvc` | system | `mikros.session.Authorization`, `Elevation`, `Desktop`, and the forwarded `wayland`, `mikros.desktop.Opener` and `FilePicker` | Login sessions, seats, the greeter, elevation and the desktop. |

@@ -7,7 +7,7 @@ description: The device manager keeps the tree of devices, binds and supervises 
 
 `devicemgr` keeps the tree of the devices of the machine. It adds the root devices that the platform information and the ACPI tables name, binds a driver from the driver manifests to each device that one matches, starts each driver as a process through the process manager, and supervises it. A driver adds the devices below its own, asks for the resources of its hardware, and publishes services, which the device manager registers in the service directory under the names of the devices.
 
-It serves `mikros.driver.Removal`, `mikros.driver.Shutdown`, `mikros.driver.RootDrivers`, `mikros.driver.Devices` and the volumes protocol to the processes that connect through the directory, and `mikros.driver.DeviceManager` to each driver on a channel of its own. It depends on the [process manager](../../processmgr/launcher.md) to spawn and end the drivers, on the permission broker, on the registrar of the [service manager](../../servicemgr/directory.md#registering-instances), and on the root resource that init gave the service manager. [Devices and binding](devices.md), [The boot framebuffer](boot-framebuffer.md), [Supervising drivers](supervision.md), [The driver channel](driver-channel.md), [Published services and device names](publishing.md), [The root partition and storage profiles](storage.md), [Volumes and removable disks](volumes.md) and [Removing devices and shutting down](shutdown.md) describe the parts, and the reference lists the cards of the protocols that it serves for other processes and its limits.
+It serves `mikros.driver.Removal`, `mikros.driver.Shutdown`, `mikros.driver.RootDrivers`, `mikros.driver.Devices` and the volumes protocol to the processes that connect through the directory, and `mikros.driver.DeviceManager` to each driver on a channel of its own. It depends on the [process manager](../../processmgr/launcher.md) to spawn and end the drivers, on the permission broker, on the registrar of the [service manager](../../servicemgr/directory.md#registering-instances), and on the root resource that init gave the service manager. [Devices and binding](devices.md), [The boot framebuffer](boot-framebuffer.md), [Supervising drivers](supervision.md), [The driver channel](driver-channel.md), [Published services and device names](publishing.md), [The root partition and storage profiles](storage.md), [Volumes and removable disks](volumes.md) and [Removing devices and shutting down](shutdown.md) describe the parts, and the [reference](reference.md) lists the cards of the protocols that it serves for other processes and its limits.
 
 ## Model
 
@@ -143,7 +143,7 @@ Deliberately absent: a limit on the number of devices, resources or services tha
 
 ## Failure modes
 
-The exact state after each call is in the error tables of the reference and of [The driver channel](driver-channel.md#operations).
+The exact state after each call is in the error tables of the [reference](reference.md#operations) and of [The driver channel](driver-channel.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|

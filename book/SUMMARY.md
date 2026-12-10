@@ -94,6 +94,7 @@
   - [Log service records](user/services/logsvc/records.md)
   - [Log service sources](user/services/logsvc/sources.md)
 - [The device manager](user/services/devicemgr/index.md)
+  - [Reference](user/services/devicemgr/reference.md)
   - [The boot framebuffer](user/services/devicemgr/boot-framebuffer.md)
   - [Devices and binding](user/services/devicemgr/devices.md)
   - [The driver channel](user/services/devicemgr/driver-channel.md)
@@ -102,6 +103,7 @@
   - [The root partition and storage profiles](user/services/devicemgr/storage.md)
   - [Supervising drivers](user/services/devicemgr/supervision.md)
   - [Volumes and removable disks](user/services/devicemgr/volumes.md)
+- [The time service](user/services/timesvc/index.md)
 
 ---
 

@@ -79,7 +79,7 @@ The tree starts with an empty root of mode `0o755`, owner 0 and inode 1. The tim
 
 ### Time
 
-Every time that tmpfs writes is a number of nanoseconds since 1970 in UTC, taken from the time page that the time service shares: tmpfs asks that service for the page through the directory, which waits until the service runs, and maps it read-only into its own address space. A read of the time takes the word at offset 0 of the page, repeats while its low 32 bits are odd or change during the read, takes the signed 64-bit offset at offset 8, and adds it to the monotonic clock. Until the page is mapped, and for good when the connection to the time service or the mapping fails, every time is 0. A failed connection logs a warning. Reads of files and listings do not change the `accessed` time.
+Every time that tmpfs writes is a number of nanoseconds since 1970 in UTC, taken from the time page that [the time service](../timesvc/index.md) shares: tmpfs asks that service for the page through the directory, which waits until the service runs, and maps it read-only into its own address space. A read of the time takes the word at offset 0 of the page, repeats while its low 32 bits are odd or change during the read, takes the signed 64-bit offset at offset 8, and adds it to the monotonic clock. Until the page is mapped, and for good when the connection to the time service or the mapping fails, every time is 0. A failed connection logs a warning. Reads of files and listings do not change the `accessed` time.
 
 ### A client reaches a node
 

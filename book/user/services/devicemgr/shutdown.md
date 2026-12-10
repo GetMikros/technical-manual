@@ -7,7 +7,7 @@ description: How the device manager removes a device with the devices below it, 
 
 Removing a device stops its driver and takes it out of the tree, after the devices below it. The device manager does this for a driver's request, for an eject, for a driver that failed, for a take-over, for the framebuffer's root device when a normal driver replaces it, and at shutdown. At shutdown the service manager first tells it the kind of shutdown with `mikros.driver.Shutdown`, and then sends `TERM`. The device manager removes every device but the ACPI device, asks the ACPI server to prepare, and exits.
 
-The `TERM` comes from the service manager's [shutdown](../../servicemgr/supervisor.md#shutdown), which stops the services one after the other. [Supervising drivers](supervision.md#stopping-a-driver) describes how one driver is stopped, and the reference has the card of `SetKind`.
+The `TERM` comes from the service manager's [shutdown](../../servicemgr/supervisor.md#shutdown), which stops the services one after the other. [Supervising drivers](supervision.md#stopping-a-driver) describes how one driver is stopped, and the [reference](reference.md#shutdownsetkind) has the card of `SetKind`.
 
 ## Model
 

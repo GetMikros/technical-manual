@@ -7,7 +7,7 @@ description: The device manager lists volumes, ejects a volume or a removable di
 
 A volume is a partition whose file system driver publishes a file system. The device manager lists the volumes, tells which are mounted, and mounts and ejects them for clients of `device.volumes`, which speaks the interface `mikros.driver.Volumes`. A volume is mounted while the instance `volume-<id>` of `device.filesystem` is registered, and ejecting unregisters it and stops the driver that serves it. For a volume on a removable disk, it removes the devices below the disk's server and stops that driver too, and a mount brings them back. `mikros.driver.Removal` is the other interface for removable disks: it lists them and removes the devices below one.
 
-The device manager asks the permission broker at the call for `user.volumes.access` to eject and `admin.volumes.mount` to mount. The registration of the instances is in [Published services and device names](publishing.md#aliases-of-a-file-system), the stop of a driver in [Supervising drivers](supervision.md#stopping-a-driver), and the cards in the reference.
+The device manager asks the permission broker at the call for `user.volumes.access` to eject and `admin.volumes.mount` to mount. The registration of the instances is in [Published services and device names](publishing.md#aliases-of-a-file-system), the stop of a driver in [Supervising drivers](supervision.md#stopping-a-driver), and the cards in the [reference](reference.md#volumeslist).
 
 ## Model
 
