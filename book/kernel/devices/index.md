@@ -1,6 +1,6 @@
 ---
 title: Devices
-description: How the kernel gives drivers rights to device memory, I/O ports, interrupts and DMA through resources, interrupt objects and bus transaction initiators, and what it reserves for itself.
+description: The kernel gives a driver rights to device memory, I/O ports, interrupts and DMA through resources and a few objects. This page explains resource kinds, interrupt routing and pinning for DMA.
 ---
 
 ## Overview

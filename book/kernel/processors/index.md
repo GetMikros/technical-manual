@@ -1,6 +1,6 @@
 ---
 title: Interrupts, time and processors
-description: How the kernel sets up each x86-64 processor, takes interrupts and exceptions, programs the interrupt controllers, keeps the clock and the timer, starts more processors and orders its locks.
+description: The processor layer sets up each x86-64 processor and takes its interrupts and exceptions. This page explains the interrupt controllers, the clock and timer, starting more processors and lock order.
 ---
 
 ## Overview

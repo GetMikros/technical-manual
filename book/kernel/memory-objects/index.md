@@ -1,6 +1,6 @@
 ---
 title: Memory objects
-description: The kernel's memory objects, the objects that own memory and that processes map, read and write, with their kinds, how they hold pages, how they are charged, shared, cloned, sealed and resized.
+description: A memory object owns pages that processes map, read and write. This page explains its kinds, how it holds pages, and how it is charged, shared, cloned, sealed and resized.
 ---
 
 ## Overview

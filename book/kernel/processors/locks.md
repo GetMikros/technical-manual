@@ -1,6 +1,6 @@
 ---
 title: Locks and preemption
-description: The kernel's spin locks, the fixed order of their classes, the preemption points where interrupts come in and threads switch, and the order checks of the fuzz and diagnostic builds.
+description: The kernel guards shared data with spin locks of 69 classes taken in one fixed order. This page explains the preemption points where interrupts come in and the checks of fuzz and diagnostic builds.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Signals and exceptions
-description: How a thread learns what happened to it, through exceptions that the processor raises and signals that processes and the kernel send, how they are queued and delivered, and the operations on them.
+description: A thread learns what happened to it through exceptions that the processor raises and signals that processes and the kernel send. This page explains how they are queued and delivered.
 ---
 
 ## Overview

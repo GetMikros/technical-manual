@@ -1,6 +1,6 @@
 ---
 title: Diagnostics reference
-description: The calls that write and read the kernel log, release the console and take the diagnostic snapshot, with the record layout, the severities, the limits and the records of the snapshot.
+description: Six calls write and read the kernel log, release the console and take the diagnostic snapshot. This page lists them with the record layout, severities, limits and snapshot records.
 ---
 
 ## Overview

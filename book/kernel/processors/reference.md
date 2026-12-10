@@ -1,6 +1,6 @@
 ---
 title: Interrupts, time and processors reference
-description: The selectors, TSS layout, vectors, frame layout, per-processor data, control register values, local APIC registers and constants of the processor layer, and the call that reports the processor count.
+description: The processor layer rests on fixed selectors, vectors and layouts. This page lists them with the control registers, local APIC registers, constants and the call that reports the processor count.
 ---
 
 ## Overview

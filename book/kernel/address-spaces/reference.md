@@ -1,6 +1,6 @@
 ---
 title: Address spaces reference
-description: The operations that map, unmap and protect memory in an address space and that read and write another process's memory, with the map options, permissions and limits.
+description: An address space is changed with a few operations on regions and on another process's memory. This page lists them with the map options, permissions and limits.
 ---
 
 ## Overview

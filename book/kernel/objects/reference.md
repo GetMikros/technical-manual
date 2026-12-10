@@ -1,6 +1,6 @@
 ---
 title: Objects and handles reference
-description: The object types, rights, signals, handle value layout, information records and limits of the kernel, with the operations on handles, signals and budgets.
+description: The kernel has 17 object types, ten rights and a set of signals. This page lists them with the handle value layout, information records, limits and the operations on handles, signals and budgets.
 ---
 
 ## Overview

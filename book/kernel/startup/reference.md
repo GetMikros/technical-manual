@@ -1,6 +1,6 @@
 ---
 title: Kernel start-up reference
-description: The startup message of the initial process, the layout of the boot image object, the checks on boot modules, the required processor features and the constants of the kernel start-up.
+description: Start-up fixes the startup message of the initial process, the boot image object and the required processor features. This page lists their layouts, the checks on boot modules and the constants.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Physical memory reference
-description: The constants, the page table entry layout, the cache policies and the kernel interfaces of the frame allocator, the kernel heap, the kernel mappings, the TLB shootdown and the user copy.
+description: The memory layer has fixed constants, a page table entry layout and a few internal interfaces. This page lists them with the cache policies, for the allocator, heap, mappings, shootdown and user copy.
 ---
 
 ## Overview

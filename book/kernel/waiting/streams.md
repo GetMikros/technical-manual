@@ -1,6 +1,6 @@
 ---
 title: Streams
-description: The kernel stream, a pair of connected endpoints that carries a byte stream in each direction without message boundaries, with its signals, limits and operations.
+description: A stream carries a byte stream in each direction between two endpoints, without message boundaries. This page explains its signals, limits and operations.
 ---
 
 ## Overview

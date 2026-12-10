@@ -1,6 +1,6 @@
 ---
 title: Objects and handles
-description: The kernel's objects, how a process refers to them through handles, the rights and signals that handles and objects carry, and the budgets that pay for what a process holds.
+description: Processes refer to kernel objects through handles that carry rights, and objects carry signals. This page explains handles, rights, signals and the budgets that pay for what a process holds.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Starting the processors
-description: How the boot processor finds the other processors in the MADT, starts each through the trampoline page, checks its features, compares its time stamp counter and releases it to the scheduler.
+description: The boot processor starts the other processors one at a time through a page of real-mode code. This page explains the feature checks, the comparison of time stamp counters and the release.
 ---
 
 ## Overview

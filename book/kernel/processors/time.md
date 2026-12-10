@@ -1,6 +1,6 @@
 ---
 title: Time and the timer
-description: How the kernel chooses and reads the monotonic clock from the TSC, the HPET or the ACPI timer, measures frequencies, keeps wrapping counters, and arms the local APIC timer of each processor.
+description: The kernel has one monotonic clock and one timer on each processor. This page explains how the clock source is chosen and read, how wrapping counters are extended and how the timer is armed.
 ---
 
 ## Overview

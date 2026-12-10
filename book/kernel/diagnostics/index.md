@@ -1,6 +1,6 @@
 ---
 title: Diagnostics
-description: How the kernel keeps its log in a ring of records that writers never wait on, writes it to the serial port and the screen, lets processes write and read it, and reports a panic.
+description: The kernel keeps one log in a ring of records that writers never wait on. This page explains how the log reaches the serial port and the screen, how processes read it, and how a panic is reported.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Processes and threads
-description: How the kernel represents processes and threads, how they are made, started, suspended, inspected and ended, and what a process owns.
+description: A process owns an address space, handles and threads, and a thread is what the scheduler runs. This page explains how they are made, started, suspended, inspected and ended.
 ---
 
 ## Overview

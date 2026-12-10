@@ -1,6 +1,6 @@
 ---
 title: Random numbers and firmware variables
-description: How the kernel seeds and reseeds its random number generator and serves random bytes, and how a process reads and writes the firmware variables that it owns.
+description: The kernel serves random bytes from a generator that it seeds and reseeds, and lets a process use the firmware variables that carry its vendor GUID. This page explains both and lists their calls.
 ---
 
 ## Overview

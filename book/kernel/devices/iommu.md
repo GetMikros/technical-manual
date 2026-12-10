@@ -1,6 +1,6 @@
 ---
 title: IOMMUs and DMA isolation
-description: How the kernel finds the Intel and AMD IOMMUs, turns on translation so that devices reach only pinned pages, remaps interrupts, and logs blocked DMA, and what happens when enabling fails.
+description: The kernel enables the Intel and AMD IOMMUs at start-up so that devices reach only pinned pages. This page explains translation, interrupt remapping, fault logging and a failure to enable them.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Pager
-description: How a paged memory object gets its pages from a pager, the page request protocol, supplying and lending, dirty tracking and writeback, revocation, and the operations on pagers.
+description: A paged memory object gets its pages from a pager process. This page explains the page request protocol, supplying and lending, dirty tracking and writeback, revocation, and the operations on pagers.
 ---
 
 ## Overview

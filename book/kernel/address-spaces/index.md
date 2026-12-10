@@ -1,6 +1,6 @@
 ---
 title: Address spaces
-description: How each process gets an address space of regions that show memory objects, how regions are placed, changed and removed, how page faults are resolved, and how one process reads another's memory.
+description: Each process has an address space that shows memory objects in regions. This page explains how regions are placed and changed, how page faults are resolved, and how one process reads another's memory.
 ---
 
 ## Overview

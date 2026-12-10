@@ -1,6 +1,6 @@
 ---
 title: Physical memory
-description: How the kernel manages physical frames, its heap, its own mappings and the page tables, how it invalidates translations on every processor, and how it copies to and from user memory.
+description: The kernel manages physical memory as frames and keeps its own heap and mappings. This page explains the frame allocator, page tables, shootdowns on every processor and copies to and from user memory.
 ---
 
 ## Overview

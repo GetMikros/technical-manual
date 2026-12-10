@@ -1,6 +1,6 @@
 ---
 title: Processes and threads reference
-description: The operations that create, start, end, inspect and control processes and threads, with the states, state layouts, information records and limits.
+description: Processes and threads are controlled with a set of operations. This page lists them with the states, state layouts, information records and limits.
 ---
 
 ## Overview

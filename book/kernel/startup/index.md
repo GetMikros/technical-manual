@@ -1,6 +1,6 @@
 ---
 title: Kernel start-up
-description: How the kernel starts, from its entry point to the first user thread of init and the scheduler loop, what it checks, what it builds and what makes it stop.
+description: The kernel starts on the boot processor and ends in the scheduler loop with init running. This page explains each step from the entry point, what it checks and builds, and what makes it stop.
 ---
 
 ## Overview

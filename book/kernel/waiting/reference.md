@@ -1,6 +1,6 @@
 ---
 title: Waiting reference
-description: The operations that wait for signals, queue and read port packets, wait on memory with futexes and read the clock, with the packet layout, the limits and the clock page.
+description: Waiting uses a few calls on objects, ports, futexes and the clock. This page lists them with the packet layout, the limits and the clock page.
 ---
 
 ## Overview

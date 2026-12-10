@@ -1,6 +1,6 @@
 ---
 title: Memory objects reference
-description: Every operation on a memory object, with the kinds, options, seals, limits and the information record.
+description: A memory object is made and changed with a set of operations. This page lists each with the kinds, options, seals, limits and the information record.
 ---
 
 ## Overview

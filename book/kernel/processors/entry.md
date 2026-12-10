@@ -1,6 +1,6 @@
 ---
 title: Entering the kernel
-description: The entry stubs and the paths that an interrupt or exception takes in and out of the kernel, the stacks and page tables it uses, and the mitigations that run on the way.
+description: Every interrupt and exception enters the kernel through one of 256 stubs and two common paths. This page explains the stacks and page tables they use and the mitigations that run on the way.
 ---
 
 ## Overview

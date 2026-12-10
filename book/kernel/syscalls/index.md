@@ -1,6 +1,6 @@
 ---
 title: Syscall interface
-description: How user space calls the kernel, the calling convention, the table that declares every call and the code generated from it, the checks before a call, and what every call does on its way back.
+description: User space calls the kernel with the SYSCALL instruction, and one table declares every call. This page explains the calling convention, the generated code, the checks before a call and the return.
 ---
 
 ## Overview

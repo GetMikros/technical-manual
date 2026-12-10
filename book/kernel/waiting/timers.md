@@ -1,6 +1,6 @@
 ---
 title: Events, timers and timelines
-description: The objects that threads wait on without a resource behind them, events that a process sets, timers that fire at a time, and timelines that count up, with the operations on them.
+description: Events, timers and timelines are objects that threads wait on without a resource behind them. This page explains each and lists the operations on them.
 ---
 
 ## Overview

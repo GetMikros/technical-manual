@@ -1,6 +1,6 @@
 ---
 title: Waiting
-description: How a thread waits in the kernel, for the signals of an object, through ports that collect signals, on a word of memory with a futex, and on the clock, and what ends a wait.
+description: A thread waits for the signals of an object, on a port, on a word of memory or on the clock. This page explains how each wait works and what ends it.
 ---
 
 ## Overview

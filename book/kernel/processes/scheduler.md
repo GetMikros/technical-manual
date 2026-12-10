@@ -1,6 +1,6 @@
 ---
 title: Scheduler
-description: How the kernel chooses the thread to run on each processor, with the weighted fair queue, priorities, time slices, placement, stealing and affinity, and the operations that set them.
+description: Each processor runs the thread that its weighted fair queue picks. This page explains priorities, time slices, placement, stealing and affinity, and the operations that set them.
 ---
 
 ## Overview

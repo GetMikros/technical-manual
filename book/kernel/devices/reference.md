@@ -1,6 +1,6 @@
 ---
 title: Devices reference
-description: The calls that make resources, interrupt objects, bus transaction initiators and pins, with their errors, and the kinds, options, limits, costs and message layouts that they use.
+description: Eight calls make resources, interrupt objects, bus transaction initiators and pins. This page lists each with its errors, and the kinds, options, limits, costs and message layouts they use.
 ---
 
 ## Overview

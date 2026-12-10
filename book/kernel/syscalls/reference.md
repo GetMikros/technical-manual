@@ -1,6 +1,6 @@
 ---
 title: Syscall interface reference
-description: The registers of a system call, the status values, the format of the table that declares the calls, and the number and name of every system call.
+description: A system call is made with fixed registers and returns a status. This page lists the registers, the status values, the format of the declaring table, and the number and name of every call.
 ---
 
 ## Overview
