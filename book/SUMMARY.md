@@ -93,6 +93,9 @@
   - [Log service files](user/services/logsvc/files.md)
   - [Log service records](user/services/logsvc/records.md)
   - [Log service sources](user/services/logsvc/sources.md)
+- [The device manager](user/services/devicemgr/index.md)
+  - [Devices and binding](user/services/devicemgr/devices.md)
+  - [Supervising drivers](user/services/devicemgr/supervision.md)
 
 ---
 
