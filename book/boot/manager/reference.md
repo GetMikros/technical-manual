@@ -1,6 +1,6 @@
 ---
 title: Boot manager reference
-description: The entries file format, the default entries, the detection rules, the paths and the firmware variables of the boot manager.
+description: The boot manager reads one entries file and starts images by path. This page lists the file format, the default entries, the detection rules, the paths and the firmware variables.
 ---
 
 ## Overview
