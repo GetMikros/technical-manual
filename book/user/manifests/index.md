@@ -7,7 +7,7 @@ description: Manifests describe the services, drivers and programs that the syst
 
 A manifest is a YAML file that tells the system what a component is. A service has `service.yaml`, a driver has `driver.yaml`, a program that runs under its own app ID has `<app-id>.yaml` in `/system/programs`, and a system app may have a grant list `permissions.yaml`. The storage profiles file uses the same reader. The library `mikros-yaml` reads the text into a tree, and `mikros-manifest` turns the tree into a typed manifest, or into the first error with its line and column.
 
-xtask puts the files into the boot image and the system image, as the `[package.metadata.mikros]` table of each package says. The service manager, the device manager, the process manager and the install service read them. Of the manifests on this page xtask reads only the grant lists, besides the Cargo metadata. The reference lists every key with its type, default and error.
+xtask puts the files into the boot image and the system image, as the `[package.metadata.mikros]` table of each package says. The service manager, the device manager, the process manager and the install service read them. Of the manifests on this page xtask reads only the grant lists, besides the Cargo metadata. The [reference](reference.md) lists every key with its type, default and error.
 
 ## Model
 
@@ -36,19 +36,19 @@ A manifest names itself, and the parser checks the name against the folder or fi
 
 ### Terms
 
-- **Forms.** The forms of a name, a package ID, a hardware ID and a permission name are in Forms.
+- **Forms.** The forms of a name, a package ID, a hardware ID and a permission name are in [Forms](reference.md#forms-of-names).
 - **Unknown key.** A key that the manifest kind does not have. It is no error. A service, driver or program manifest returns it with its line and column, and a consumer may log it. The storage profiles return the key's name without a place, and a grant list returns none.
 - **Absent value.** The plain scalars `null` and `~`, or nothing after the colon. A key with an absent value reads as a missing key.
 
 ### The Cargo metadata
 
-The table `[package.metadata.mikros]` of a package under `user/` is read by xtask. It names what the package is (`kind`), which image holds it (`image`), the file of its manifest (`manifest`), and which builds and editions install it (`kinds`, `editions`, `stand_in`). Five more keys install files besides the program: `completions`, `config`, `share`, `cursors` and `sdk`, which the reference lists with the places they install to. The Cargo metadata is a manifest of the build and the YAML manifests are manifests of the running system. xtask does not read a service, driver or program manifest: it copies the file, so an invalid one is found when a consumer reads it at boot.
+The table `[package.metadata.mikros]` of a package under `user/` is read by xtask. It names what the package is (`kind`), which image holds it (`image`), the file of its manifest (`manifest`), and which builds and editions install it (`kinds`, `editions`, `stand_in`). Five more keys install files besides the program: `completions`, `config`, `share`, `cursors` and `sdk`, which the [reference](reference.md#the-cargo-metadata-of-a-component) lists with the places they install to. The Cargo metadata is a manifest of the build and the YAML manifests are manifests of the running system. xtask does not read a service, driver or program manifest: it copies the file, so an invalid one is found when a consumer reads it at boot.
 
 ## Behavior
 
 ### The YAML dialect
 
-The reader takes one document. It keeps every value as text, and the reader of each key picks the type (see Types).
+The reader takes one document. It keeps every value as text, and the reader of each key picks the type (see [Types](reference.md#types)).
 
 | Subject | Read | Refused |
 |---|---|---|
@@ -61,7 +61,7 @@ The reader takes one document. It keeps every value as text, and the reader of e
 | Unsupported | | Anchors, aliases, tags, explicit keys `?`, and a `%` in column 0 on the first line that holds content (`Unsupported`). |
 | Text | UTF-8. A byte order mark at the start is skipped. `\r\n` is read as `\n`. | A NUL byte (`NullByte`). Bytes that are not UTF-8 (`NotUtf8`). |
 
-A file may have `SIZE_MAX` bytes and collections may nest `DEPTH_MAX` deep, the root map counting as the first, and a deeper one is `TooDeep`. A column counts bytes, not characters. Where an error is reported is in `mikros_yaml::parse`. A value that is quoted or a block scalar is never a boolean, an integer or absent, so `"true"` is not `true` and `"null"` is not absent.
+A file may have `SIZE_MAX` bytes and collections may nest `DEPTH_MAX` deep, the root map counting as the first, and a deeper one is `TooDeep`. A column counts bytes, not characters. Where an error is reported is in [`mikros_yaml::parse`](reference.md#mikros_yamlparse). A value that is quoted or a block scalar is never a boolean, an integer or absent, so `"true"` is not `true` and `"null"` is not absent.
 
 ### Reading a manifest
 
@@ -86,7 +86,7 @@ The consumers report an error differently.
 | Service manager | Service manifests of packages, from the install service, which returns at most 16384 bytes of one | 16384 bytes, applied by the install service | A file that the install service refuses or cannot read: Error log `service <name>: no manifest: <result>`. An invalid file: Error log `service <name>: <line>:<column>: <kind>`. The service is left out. | Not logged |
 | Device manager | `driver.yaml` of each folder of `/system/drivers` | 16 MiB | Error log `device-manager: <path>:<line>:<column>: <kind>`. The driver does not exist. | Warning log |
 | Device manager | `config/storage/profiles.yaml` | 64 KiB | Warning log that the file is invalid, so the defaults apply. No position. | Warning log |
-| Process manager | The manifest of an app ID, for its namespace and for naming the app ID, and the program manifests of commands | 64 KiB, see Types | For a namespace and for commands, silently as no manifest. For naming an app ID, Error log `/<path>:<line>:<column>: <kind>`, and as no manifest. | Ignored |
+| Process manager | The manifest of an app ID, for its namespace and for naming the app ID, and the program manifests of commands | 64 KiB, see [Types](reference.md#limits-and-constants) | For a namespace and for commands, silently as no manifest. For naming an app ID, Error log `/<path>:<line>:<column>: <kind>`, and as no manifest. | Ignored |
 | Install service | The service manifests and the driver manifest of a package, at install | The file in the package, with no limit. Only the reply that carries a service manifest to the service manager has the limit of 16384 bytes. | The package is refused with `INVALID_ARGS`, and the kind is printed | Ignored |
 
 A file larger than the limit of a reader is a read failure of that reader, not a YAML error, so `TooLarge` of the YAML reader is only returned to a caller that passes a longer slice.
@@ -114,7 +114,7 @@ sequenceDiagram
 
 xtask lays a component out the same way in the boot image and the system image, so a manifest has one name in both: `system/services/system.<name>/service.yaml`, `system/drivers/system.driver.<name>/driver.yaml` and `system/programs/<file>`. Until the root file system is available the root of a process's namespace is the boot image. The service manager reads `/system/services`, and the device manager reads `/system/drivers`, from the namespace they get at start. Once the root file system exists, the service manager reads its `services` folder again and starts only the services whose names it does not know. The device manager reads the root's `/system/drivers` once, and a driver whose name it knows already is not used.
 
-The process manager reads a manifest of the system when it makes a namespace and when a caller names an app ID: from the root file system when that is available, and otherwise from the boot image, and from the boot image also when the read on the root fails. A read on the root has a limit of 64 KiB, and the copy in the boot image has none. It reads the `namespace` entries of a manifest only once the root file system is available. Before that, a process gets the root of the boot image and `/dev`. The paths and rights of the entries are checked then, and an entry that fails the checks stops the process from starting: Namespace entries lists the checks, and Namespaces of a process describes how the namespace is made.
+The process manager reads a manifest of the system when it makes a namespace and when a caller names an app ID: from the root file system when that is available, and otherwise from the boot image, and from the boot image also when the read on the root fails. A read on the root has a limit of 64 KiB, and the copy in the boot image has none. It reads the `namespace` entries of a manifest only once the root file system is available. Before that, a process gets the root of the boot image and `/dev`. The paths and rights of the entries are checked then, and an entry that fails the checks stops the process from starting: [Namespace entries](reference.md#namespace-entries) lists the checks, and Namespaces of a process describes how the namespace is made.
 
 ### Services
 
@@ -239,7 +239,7 @@ Deliberately absent: a version key in any manifest, YAML anchors, aliases, tags 
 | The root has a driver of a name that the boot image has | Same `name` in both | The boot image's driver is used, the root's is not, and the device manager logs it | Rename the driver |
 | A program manifest is invalid | A violation of its key rules, or an `app_id` that is a service's | The service manager registers no permissions for it. The process manager counts it as no manifest, so `binary` and `spawned_by` are not checked for a caller that holds `system.identity.set`. | Correct the file |
 | A manifest is longer than 64 KiB | The process manager reads at most that | For the manifests of the system the copy in the boot image is used when it has one, which has no limit, and otherwise the manifest counts as none: its `namespace` is not applied and a program manifest does not restrict naming the app ID. The manifest of an installed driver, and the `manifest.yaml` and the service files of a package, are only read from the root file system, so the process of such a driver or package service does not start. | Keep manifests below 64 KiB |
-| A namespace entry is not valid | An entry that Namespace entries lists | The process manager does not start the process and returns the status of the entry | Correct the entry |
+| A namespace entry is not valid | An entry that [Namespace entries](reference.md#namespace-entries) lists | The process manager does not start the process and returns the status of the entry | Correct the entry |
 | A package is refused | Its service manifest, driver manifest or grant list is invalid, or breaks the rules for packages | The install fails with `INVALID_ARGS` | Correct the package |
 | The Cargo metadata is invalid | A key, `kind`, `image`, `runtime` or `editions` value that xtask does not know, or a missing `image` | The build fails and names the package | Correct the metadata |
 | The storage profiles are invalid | Any other shape than the file allows | The device manager logs it and the default cache policy applies | Correct the file |
@@ -248,7 +248,7 @@ Deliberately absent: a version key in any manifest, YAML anchors, aliases, tags 
 
 - The manifests of the system are part of the image, so a manifest has the integrity of the image. The service manager hands the broker its own manifest in a memory object sealed against writes, and the broker uses the manifest only from an object that is write-sealed and without the `WRITE` right.
 - A manifest decides what a process may do, so each parser narrows what a kind may ask: a service, program or driver manifest cannot list `system.log_sources.create`, a service or driver manifest no `user` permission, and a program manifest only the scopes `system`, `admin` and `user` and at most 32 names.
-- The manifest of a package is untrusted. Its service has the package's app ID, protocols named under the package's ID, and a binary that starts with the package's folder, which the process manager checks again, once normalized, when it spawns the service. It has no boot handles and, at install, no scoped permission. An installed driver has the package ID as its name and folder, needs neither `bus` nor `ioports`, matches only the four forms of Installed drivers (a PCI function's vendor and device, with its subsystem and revision, and a USB interface's vendor, product and interface number), is never chosen for a device of the classes HID, mass storage and hub, and must be installed for every user. `parse_driver` itself refuses of the permissions only `system.log_sources.create` and the `user` scope. The rule that an installed driver asks for no `admin` permission and for no `system` permission but `system.permissions.request` and `system.filesystems.mount` is enforced by the install service alone, at install.
+- The manifest of a package is untrusted. Its service has the package's app ID, protocols named under the package's ID, and a binary that starts with the package's folder, which the process manager checks again, once normalized, when it spawns the service. It has no boot handles and, at install, no scoped permission. An installed driver has the package ID as its name and folder, needs neither `bus` nor `ioports`, matches only the four forms of [Installed drivers](reference.md#installed-drivers) (a PCI function's vendor and device, with its subsystem and revision, and a USB interface's vendor, product and interface number), is never chosen for a device of the classes HID, mass storage and hub, and must be installed for every user. `parse_driver` itself refuses of the permissions only `system.log_sources.create` and the `user` scope. The rule that an installed driver asks for no `admin` permission and for no `system` permission but `system.permissions.request` and `system.filesystems.mount` is enforced by the install service alone, at install.
 - The rules on `admin` names and the twelve reserved names are in `check_grant`, which grant lists and program manifests go through. The parsers of service and driver manifests refuse only `system.log_sources.create` and the `user` scope, and the broker's `GrantSystem` accepts any name that it knows of the scopes `system`, `admin` and `user`. A system service or driver manifest that lists `admin.settings.write`, which is reserved, is therefore read and registered.
 - A program manifest cannot take the app ID of a service, and `system.cli` and the `system.driver.` prefix cannot be named by one. A grant list can only be that of a system app, and an update of the app may not change its set of names. The grant list of a greeter holds no `admin` permission and no `user` permission but `user.power.control`. Neither a grant list nor a program manifest registers one of twelve reserved names, among them `user.full_disk.access` and `admin.settings.write`.
 - A program manifest that is invalid is not refused by the process manager but counts as none, which relaxes the checks for a caller that holds `system.identity.set`.

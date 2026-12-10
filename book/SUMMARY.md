@@ -58,6 +58,7 @@
 - [MIDL and the wire format](user/midl/index.md)
   - [Reference](user/midl/reference.md)
 - [Manifests](user/manifests/index.md)
+  - [Reference](user/manifests/reference.md)
 - [Init](user/init/index.md)
   - [Reference](user/init/reference.md)
 
