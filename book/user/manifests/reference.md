@@ -247,7 +247,7 @@ overlaps(a: &str, b: &str) -> bool
 | Parameters | `path` is the `path` of a namespace entry. `a` and `b` are normalized paths. |
 | Effects | `normalize` returns the absolute path without empty and `.` components, with each `..` resolved lexically and never above `/`, and `None` for a path that is not absolute. `overlaps` is true when the paths are equal or one lies below the other, which it decides at component boundaries. |
 
-The function `order` reads `name`, `after` and `start` of the services and returns the order that the boot services start in and the services that never start, with a reason. It is described in Running and restarting services.
+The function `order` reads `name`, `after` and `start` of the services and returns the order that the boot services start in and the services that never start, with a reason. It is described in [Running and restarting services](../servicemgr/supervisor.md).
 
 ## Types
 
@@ -300,12 +300,12 @@ The keys in the order that they are read.
 | `name` | string | yes | | A name, which is the folder minus `system.`. Other services use it in `after`. |
 | `binary` | string | yes | | The absolute path of the program, below `/system`. |
 | `start` | string | yes | | `boot` or `on-demand`. An on-demand service starts at the first connection to a protocol that it provides, and at boot when a boot service lists it in `after`. |
-| `restart` | string | no | `never` | `always`, `on-failure` or `never`. What the service manager does with each is in Running and restarting services. |
+| `restart` | string | no | `never` | `always`, `on-failure` or `never`. What the service manager does with each is in [Running and restarting services](../servicemgr/supervisor.md). |
 | `provides` | list of maps | no | none | The protocols of the service: the keys below. |
 | `boot_handles` | list of strings | no | none | Names of the handles of init that the service gets: the five below. |
 | `priority` | integer | no | 16 | Any integer of 64 bits. Below 17 the service gets no `PRIORITY` resource. A start with 17 or more fails when the service manager has no `PRIORITY` resource to make it from, and a start above 31 fails. |
-| `stop_timeout` | integer | no | 10 | At least 1: the seconds from `TERM` to `KILL`, as Running and restarting services describes. |
-| `after` | list of strings | no | none | Names of services that start before this one. The parser does not check them. `order` adds the dependency of every service but `permbroker` on `permbroker`, and blocks at boot a service whose `after` names no manifest (`UnknownAfter`) or that shares its `name` with another (`DuplicateName`); see Running and restarting services. |
+| `stop_timeout` | integer | no | 10 | At least 1: the seconds from `TERM` to `KILL`, as [Running and restarting services](../servicemgr/supervisor.md) describes. |
+| `after` | list of strings | no | none | Names of services that start before this one. The parser does not check them. `order` adds the dependency of every service but `permbroker` on `permbroker`, and blocks at boot a service whose `after` names no manifest (`UnknownAfter`) or that shares its `name` with another (`DuplicateName`); see [Running and restarting services](../servicemgr/supervisor.md). |
 | `permissions` | list of strings | no | none | Permissions registered for the app ID. A name is checked at parse time only for the scope `user` and for `system.log_sources.create`, and so every `BadScope` is reported before any `ReservedPermission`. The broker refuses a name that it does not know and a name of the scope `default` when the service starts. |
 | `namespace` | list of maps | no | none | Entries of the process's namespace: the keys below. For a package service the keys are parsed and not used. |
 

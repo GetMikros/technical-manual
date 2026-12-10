@@ -118,13 +118,13 @@ The process manager reads a manifest of the system when it makes a namespace and
 
 ### Services
 
-`name`, `after` and `start` are what `order` reads to decide which services start at boot and in which order: see Running and restarting services for the algorithm. Every service but `permbroker` waits for `permbroker`, whatever its `after`. At boot, an `after` name that no manifest has blocks the service, and so does a name that a service that never starts has. A service that is added later is started after the services of its `after`, and an `after` name that no manifest has is skipped. The other keys have these readers.
+`name`, `after` and `start` are what `order` reads to decide which services start at boot and in which order: see [Running and restarting services](../servicemgr/supervisor.md) for the algorithm. Every service but `permbroker` waits for `permbroker`, whatever its `after`. At boot, an `after` name that no manifest has blocks the service, and so does a name that a service that never starts has. A service that is added later is started after the services of its `after`, and an `after` name that no manifest has is skipped. The other keys have these readers.
 
 | Key | Used by |
 |---|---|
 | `binary` | The service manager spawns it, with the app ID of the manifest |
 | `provides` | The [service directory](../servicemgr/directory.md): each `protocol` has one provider and the `permission` is what a caller needs to connect. A protocol that more than one manifest lists, or one manifest lists twice, is logged and has no provider, and the services still start. A service that is read later does not take over a protocol that is provided already. A protocol that the service manager serves itself stays its own, and the manifest's entry is logged and ignored. |
-| `restart`, `stop_timeout` | The service manager, in Running and restarting services |
+| `restart`, `stop_timeout` | The service manager, in [Running and restarting services](../servicemgr/supervisor.md) |
 | `boot_handles` | The service manager hands a duplicate of each named handle of init to the service as a startup handle. A `framebuffer` that init did not give is left out, and any other handle that init did not give fails the start. |
 | `priority` | Up to 16 the service gets no `PRIORITY` resource. From 17 to 31 it gets one that covers 17 to its value, made from the one that the service manager keeps for 17 to 31, which it makes from the root resource that init gave it. Above 31, or from 17 when the service manager has no such resource, the start fails. |
 | `permissions` | The service manager registers them with the permission broker for the app ID before it starts the service, as one call. A name that the broker does not know, and a name of the scope `default`, fail the call: nothing is registered, the start fails and is logged as `service <name> did not start: registering <app ID>: <status>`. |
