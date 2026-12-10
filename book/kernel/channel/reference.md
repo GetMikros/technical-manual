@@ -167,6 +167,33 @@ Syscall number 65.
 | `NO_RESOURCES` | The handle table is full, or a budget limit is exceeded, while the handles of the reply are installed. | The reply is dropped, and its sizes are written to `out`. |
 | `NO_RESOURCES` or `NO_MEMORY` | The kernel cannot prepare the reply buffers, because a budget limit is exceeded or memory runs out. Or the kernel runs out of memory while it installs the handles of the reply. | The reply is dropped, and no sizes are written. |
 
+Example, from `user/runtime/mikros-rt/src/midl.rs`, which sets up the argument block and the call. On `OK` it reads `out[0]` as the length of the reply and `out[1]` as its handle count:
+
+```rust
+let args: [u64; 8] = [
+    bytes.as_ptr() as u64,
+    bytes.len() as u64,
+    handles.as_ptr() as u64,
+    handles.len() as u64,
+    reply_bytes as u64,
+    BYTES_MAX as u64,
+    reply_handles as u64,
+    HANDLES_MAX as u64,
+];
+let mut out = [0u64; 2];
+
+// SAFETY: the arguments and the buffers they point to are valid.
+let s = unsafe {
+    sys::channel_call(
+        channel,
+        0,
+        deadline,
+        args.as_ptr().cast(),
+        out.as_mut_ptr().cast(),
+    )
+};
+```
+
 ## Types
 
 | Name | Value | Meaning |
@@ -199,3 +226,17 @@ The `out` block of `channel_call` is 16 bytes of two `u64` fields, in the byte o
 |---|---|---|
 | 0 | 8 | Reply length |
 | 8 | 8 | Reply handle count |
+
+### Charges
+
+The kernel charges kernel memory to a budget. Every charge is computed from the sizes of kernel structures, and the charge of a message also from its length and its handle count, so the interface gives no fixed value.
+
+| Name | Formula | Charged to | Charged when | Released when |
+|---|---|---|---|---|
+| `CHANNEL_COST` | 2 times (the size of `Core` plus the size of `Endpoint`), plus the size of `SpinLock<Shared>` | The budget of the caller of `channel_create` or `exception_channel_create` | The channel is created. | The last reference to the channel's shared state is dropped, which is after both endpoints are destroyed and after no queued message carries one of them. |
+| Message charge | The size of `Message`, plus the length of the message in bytes, plus the handle count times the size of `Entry` | The budget of the writer | A message is written, by `channel_write` or by the request of `channel_call`. | The message is read or dropped. A message queued toward an endpoint that is destroyed is dropped with it. |
+| `TRANSIT_COST` | The size of `Slot`, once for each endpoint that the message carries | The budget of the writer | A message that carries endpoints is written. | The message is dropped. |
+| `CALL_COST` | 2 times (the size of `Call` plus the size of the pair of a transaction id and an optional charge) | The budget of the caller | `channel_call` starts a call. | The reply of a completed call is taken. A call that was abandoned before its reply arrived keeps the charge until its late reply arrives and is discarded. A call whose reply had already arrived when it was abandoned releases the charge at once. Destroying the calling endpoint releases the charges of all its calls. |
+| Wait charge | 2 times the size of `usize`, plus the size of `Waiter`, plus 2 times the size of `Arc<Waiter>`, plus 2 times the size of `Caller` | The budget of the caller | `channel_call` has queued its request and starts to wait for the reply. | The wait ends. |
+
+A charge goes to the budget and to every ancestor of it. A charge that exceeds a limit of any of them fails with `NO_RESOURCES` and changes no budget.
