@@ -50,7 +50,7 @@ flowchart TD
     B -- "fails" --> X["init logs it and sleeps for ever"]
     C -- "fails" --> X
     D -- "fails" --> X
-    B -. "once started" .-> H["init watches processmgr and servicemgr: if one ends, init exits and the kernel panics"]
+    D -. "once both are started" .-> H["init watches processmgr and servicemgr: if one ends, init exits and the kernel panics"]
     F -- "no root file system" --> Y["processmgr logs it and carries on"]
 ```
 
