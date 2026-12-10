@@ -7,7 +7,7 @@ description: The device manager keeps the tree of devices, binds and supervises 
 
 `devicemgr` keeps the tree of the devices of the machine. It adds the root devices that the platform information and the ACPI tables name, binds a driver from the driver manifests to each device that one matches, starts each driver as a process through the process manager, and supervises it. A driver adds the devices below its own, asks for the resources of its hardware, and publishes services, which the device manager registers in the service directory under the names of the devices.
 
-It serves `mikros.driver.Removal`, `mikros.driver.Shutdown`, `mikros.driver.RootDrivers`, `mikros.driver.Devices` and the volumes protocol to the processes that connect through the directory, and `mikros.driver.DeviceManager` to each driver on a channel of its own. It depends on the [process manager](../../processmgr/launcher.md) to spawn and end the drivers, on the permission broker, on the registrar of the [service manager](../../servicemgr/directory.md#registering-instances), and on the root resource that init gave the service manager. [Devices and binding](devices.md), The boot framebuffer, [Supervising drivers](supervision.md), The driver channel, Published services and device names, The root partition and storage profiles, Volumes and removable disks and Removing devices and shutting down describe the parts, and the reference lists the cards of the protocols that it serves for other processes and its limits.
+It serves `mikros.driver.Removal`, `mikros.driver.Shutdown`, `mikros.driver.RootDrivers`, `mikros.driver.Devices` and the volumes protocol to the processes that connect through the directory, and `mikros.driver.DeviceManager` to each driver on a channel of its own. It depends on the [process manager](../../processmgr/launcher.md) to spawn and end the drivers, on the permission broker, on the registrar of the [service manager](../../servicemgr/directory.md#registering-instances), and on the root resource that init gave the service manager. [Devices and binding](devices.md), [The boot framebuffer](boot-framebuffer.md), [Supervising drivers](supervision.md), [The driver channel](driver-channel.md), [Published services and device names](publishing.md), The root partition and storage profiles, Volumes and removable disks and Removing devices and shutting down describe the parts, and the reference lists the cards of the protocols that it serves for other processes and its limits.
 
 ## Model
 
@@ -22,7 +22,7 @@ A device has an ID, a name, hardware IDs, properties, a parent, resources and th
 | The devices, with their drivers, process IDs and channels | `Devices` in the `Manager` | [Devices and binding](devices.md#the-device-record) |
 | The drivers of the valid manifests | `Manager.drivers` | [Devices and binding](devices.md#binding-a-driver) |
 | The supervisor of each bound device | One task for each | [Supervising drivers](supervision.md) |
-| The service IDs and device names given in this boot | `ServiceIds`, `Names` | Published services and device names |
+| The service IDs and device names given in this boot | `ServiceIds`, `Names` | [Published services and device names](publishing.md) |
 | The choice of the root partition, and the profiles | `Profiles` | The root partition and storage profiles |
 | Which volumes are mounted, and the volumes that an eject removed | `volumes::State` | Volumes and ejecting |
 | The kind of the next shutdown | `power_off` | Removing devices and shutting down |
@@ -94,7 +94,7 @@ flowchart TD
 
 `TERM` is blocked first, so a `TERM` that arrives before the devices are known stays pending until the task `shutdown::watch` takes it. The root devices are added in this order, so that earlier ones keep their IDs:
 
-1. `boot-framebuffer`, when the startup handle and the header flag say that a framebuffer exists, unless the header names a PCI function for it and an MCFG entry covers that function. A function that no MCFG entry covers gets this device at once. The boot framebuffer describes the covered case.
+1. `boot-framebuffer`, when the startup handle and the header flag say that a framebuffer exists, unless the header names a PCI function for it and an MCFG entry covers that function. A function that no MCFG entry covers gets this device at once. [The boot framebuffer](boot-framebuffer.md) describes the covered case.
 2. One `pci-host-<segment>` for each MCFG entry whose first bus is not after its last. An entry for which the kernel refuses the `MMIO` resource is logged and gets no device.
 3. `acpi`, when the header names an ACPI root table.
 4. `basic-render`, always.
@@ -143,7 +143,7 @@ Deliberately absent: a limit on the number of devices, resources or services tha
 
 ## Failure modes
 
-The exact state after each call is in the error tables of the reference and of The driver channel.
+The exact state after each call is in the error tables of the reference and of [The driver channel](driver-channel.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
@@ -159,7 +159,7 @@ The exact state after each call is in the error tables of the reference and of T
 ## Security considerations
 
 - The permissions of the protocols are checked when the client connects, by the directory, and the device manager does not check them again. `RootDrivers` has no permission in the manifest and is guarded by the caller's app ID in the code.
-- The channel of a driver is private: the driver holds the only client end. The device ID of that channel fixes what the driver may do. It adds devices only below its own device, removes only its own children, and publishes only the classes of the class table. An installed driver publishes only `gpu`.
+- The channel of a driver is private: the driver holds the only client end. The device ID of that channel fixes what the driver may do. It adds devices only below its own device, removes only its own children, and publishes only the classes of [the class table](publishing.md#the-classes). An installed driver publishes only `gpu`.
 - A driver may ask for resources of the kinds `MMIO`, `IOPORT`, `IRQ`, `MSI` and `BTI` only when its manifest needs `bus`. [What a driver may map](devices.md#what-a-driver-may-map) says which memory it may reach.
 - A driver cannot give a device the property `boot_esp`, and a hardware ID that it gives must have the form of one. The device manager does not take a hardware ID as proof of identity: whether a device has the boot framebuffer follows from where the device is in the tree.
 - The permissions of a driver are registered for its own app ID from its manifest, at each start. An installed driver does not start while it needs DMA and no IOMMU isolates DMA.

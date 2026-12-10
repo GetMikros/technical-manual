@@ -7,7 +7,7 @@ description: The device record of the device manager, the root devices it adds f
 
 The device manager keeps every device in one list, in the order the devices were added. This page describes the record of a device, the four kinds of root device that the device manager adds itself and the tables it reads for them, the rules by which a driver is bound to a device, and the checks that decide which resources a driver may ask for.
 
-A device that a driver adds is described in The driver channel. How a bound driver is started and kept running is in [Supervising drivers](supervision.md). The driver manifest keys and the function `choose` are in [Manifests](../../manifests/index.md#drivers) and the [manifests reference](../../manifests/reference.md#the-driver-manifest).
+A device that a driver adds is described in [The driver channel](driver-channel.md#devicemanageradddevice). How a bound driver is started and kept running is in [Supervising drivers](supervision.md). The driver manifest keys and the function `choose` are in [Manifests](../../manifests/index.md#drivers) and the [manifests reference](../../manifests/reference.md#the-driver-manifest).
 
 ## Model
 
@@ -38,7 +38,7 @@ The device manager adds these devices, in this order, and no other device is wit
 
 | Name | Hardware ID | Properties | Resources | Added when |
 |---|---|---|---|---|
-| `boot-framebuffer` | `platform:boot-framebuffer` | `size`, `width`, `height`, `stride`, `format` in decimal, and `red_mask`, `green_mask`, `blue_mask`, `reserved_mask` as `0x` and lowercase hexadecimal | None | See The boot framebuffer. |
+| `boot-framebuffer` | `platform:boot-framebuffer` | `size`, `width`, `height`, `stride`, `format` in decimal, and `red_mask`, `green_mask`, `blue_mask`, `reserved_mask` as `0x` and lowercase hexadecimal | None | See [The boot framebuffer](boot-framebuffer.md). |
 | `pci-host-<segment>`, the segment in decimal | `platform:pci-host-ecam` | `segment`, `bus_start` and `bus_end` in decimal, `ecam_base` as `0x` hexadecimal, `dma_isolated` as `true` or `false` | One `MMIO` resource made with `SHARED` from the root resource, covering the configuration space of the buses: from `ecam_base` plus `bus_start` times 1 MiB, for `bus_end - bus_start + 1` times 1 MiB bytes | For each MCFG entry whose first bus is not after its last, and whose resource the kernel grants. A refusal is logged as "no resource for ECAM at {base}: {status}" and gives no device. |
 | `acpi` | `platform:acpi` | `rsdp`, the physical address of the ACPI root table as `0x` hexadecimal | None | The platform information names a root table. |
 | `basic-render` | `platform:basic-render` | None | None | Always. |
@@ -86,7 +86,7 @@ A device keeps the driver that was bound. The binding changes only when a normal
 
 A driver gets resources in two ways: the device manager gives it copies of the resources of its device in `Start`, and it asks for more with `RequestResource` if its manifest lists `bus`.
 
-`Start` carries a duplicate, with the same rights, of each resource of the device. It leaves out the resources of kind `IOPORT` unless the manifest lists `ioports`, and it adds a new `DMA` resource when the manifest lists `dma`. A resource whose kind cannot be read, or that cannot be duplicated, ends the start with a line. The driver channel has the checks of `RequestResource`. For a request of kind `MMIO`, the device manager asks `may_map` first.
+`Start` carries a duplicate, with the same rights, of each resource of the device. It leaves out the resources of kind `IOPORT` unless the manifest lists `ioports`, and it adds a new `DMA` resource when the manifest lists `dma`. A resource whose kind cannot be read, or that cannot be duplicated, ends the start with a line. [The driver channel](driver-channel.md#devicemanagerrequestresource) has the checks of `RequestResource`. For a request of kind `MMIO`, the device manager asks `may_map` first.
 
 | Driver | Memory refused |
 |---|---|
@@ -119,7 +119,7 @@ Deliberately absent: a check that a name is not empty, a resource limit for the 
 
 ## Security considerations
 
-- The device manager takes a hardware ID as a string with the form of one. It does not prove what a device is, so the choice of which device has the boot framebuffer follows the position of the device in the tree, as The boot framebuffer says.
+- The device manager takes a hardware ID as a string with the form of one. It does not prove what a device is, so the choice of which device has the boot framebuffer follows the position of the device in the tree, as [The boot framebuffer](boot-framebuffer.md) says.
 - A driver that asks for `MMIO` cannot map the ACPI tables, and reaches reserved memory only within the ranges that ACPI names. The kernel, not the device manager, refuses what the kernel keeps for itself.
 - Only a driver named `acpi` may map the ACPI memory. An installed driver has the package ID for its name, which has two parts at least, so it cannot take that name.
 - The resources of a device go only to its own driver, as duplicates, and the `IOPORT` ones only to a driver that lists `ioports`.

@@ -7,7 +7,7 @@ description: How the device manager starts the driver bound to a device through 
 
 One task, the supervisor, runs for each device that has a bound driver. It registers the driver's permissions with the broker, spawns the driver as a process, calls `Start` on its `Driver` channel, waits for the process to end, and starts it again when it ended without being stopped. It stops after a limit of restarts, when the driver declines its device, and when the device is removed, ejected or taken over.
 
-It uses the [process manager's launcher](../../processmgr/launcher.md) to spawn and signal drivers, the permission broker for the permissions of a driver, and the driver of the parent device for the bus channel of a child. [Devices and binding](devices.md) describes the device and its binding, The driver channel the channel that the driver talks back on, and Removing devices and shutting down the removal.
+It uses the [process manager's launcher](../../processmgr/launcher.md) to spawn and signal drivers, the permission broker for the permissions of a driver, and the driver of the parent device for the bus channel of a child. [Devices and binding](devices.md) describes the device and its binding, [The driver channel](driver-channel.md) the channel that the driver talks back on, and Removing devices and shutting down the removal.
 
 ## Model
 
@@ -23,7 +23,7 @@ A supervisor task has the device ID and a list of the times of its restarts. Eve
 | App ID | The app ID of the manifest: `system.driver.<name>`, or the package ID of an installed driver. The device manager holds `system.identity.set` for this. |
 | User, session | The device manager's own user. No login session and no new session. |
 | Working directory, umask | None, and the default. |
-| Handles | `PROVIDER` id 0: the server end of the new `Driver` channel. `PRIORITY` id 0 when the manifest's `priority` is from 17 to 31: a resource that covers 17 up to the priority. `USER` id 1: the framebuffer's memory object, only for the device that has it, as The boot framebuffer says. |
+| Handles | `PROVIDER` id 0: the server end of the new `Driver` channel. `PRIORITY` id 0 when the manifest's `priority` is from 17 to 31: a resource that covers 17 up to the priority. `USER` id 1: the framebuffer's memory object, only for the device that has it, as [The boot framebuffer](boot-framebuffer.md) says. |
 
 The permissions of the manifest are registered for the app ID before each spawn, with `Broker.GrantSystem`, a whole list in one call. The process manager loads the program from the root file system's programs first when the root is available, as [the launcher](../../processmgr/launcher.md#the-request) says, and gives it the namespace of the manifest.
 
@@ -55,7 +55,7 @@ The steps, in order. A failure before the spawn is logged as "driver {name} for 
 
 1. The driver is looked up by its bound name. The task ends when the device or the driver is gone.
 2. `prepare` builds the description and the resources for `Start`, as [What a driver may map](devices.md#what-a-driver-may-map) says. A failure ends the supervisor.
-3. A driver of the kind `normal` first runs the framebuffer take-over of The boot framebuffer.
+3. A driver of the kind `normal` first runs the framebuffer take-over of [The boot framebuffer](boot-framebuffer.md#taking-the-framebuffer-from-the-root-device).
 4. For a device with a parent, `ConnectChild` goes to the parent's driver with a new channel and `dma`, which is true when the manifest lists `dma`. The device manager keeps one end for `Start`. A parent without a driver client, or an error of the call, fails the device.
 5. For the host bridge of the boot framebuffer's function, the console is released.
 6. `spawn` fails with a reason before it spawns when the driver is installed and lists `dma` while no IOMMU isolates DMA, when there is no broker, when `GrantSystem` fails, when the priority is above 31 or there is no `PRIORITY` resource to make it from, when the framebuffer is missing, and when the arguments cannot be made. `Spawn` failing gives "Spawn failed" with its status.
@@ -77,7 +77,7 @@ The steps, in order. A failure before the spawn is logged as "driver {name} for 
 
 ### Waiting for the end
 
-The supervisor waits for the signal `TERMINATED` on the process, reads its exit code, a signed 64-bit value at offset 0, and the signal that ended it, an unsigned 32-bit value at offset `0x10`, from the process information record, as [the service manager's watch](../../servicemgr/supervisor.md#watching-and-the-restart-policy) does, and then waits for the task that serves the `DeviceManager` channel to end, which unregisters the services of the driver, as Published services and device names says. The process ID and the client are then cleared. The supervisor decides next from the device's flags, in this order.
+The supervisor waits for the signal `TERMINATED` on the process, reads its exit code, a signed 64-bit value at offset 0, and the signal that ended it, an unsigned 32-bit value at offset `0x10`, from the process information record, as [the service manager's watch](../../servicemgr/supervisor.md#watching-and-the-restart-policy) does, and then waits for the task that serves the `DeviceManager` channel to end, which unregisters the services of the driver, as [Published services and device names](publishing.md#unregistering) says. The process ID and the client are then cleared. The supervisor decides next from the device's flags, in this order.
 
 | Flag | Effect |
 |---|---|
@@ -110,7 +110,7 @@ flowchart TD
 
 When a driver ends, its children are not removed. Each child is marked as kept for the next start of its parent's driver, and its own driver keeps running. When the new driver adds a device with the same name and the same hardware IDs under its device, `AddDevice` gives back the kept child and does not make a new one. The new driver's resources and properties of that call are not used. The child's ID, its driver and its children stay. The device manager then calls `ConnectChild` on the new driver for a new bus channel and `Reconnect` with it on the child's driver, in a task after the reply. When either call fails, the child's driver is killed, and its supervisor treats that as a driver that ended. A child whose driver is not running is not reconnected.
 
-A kept child that the new driver has not added `READD_LIMIT` after its `Start` began is removed: "device {child} was not added again in time". The driver can ask for the description of a kept child with `GetKeptChild`, by name, as The driver channel says. A second restart before the deadline moves the mark of a child that was not added again to the new start, and the deadline of the new start applies to it.
+A kept child that the new driver has not added `READD_LIMIT` after its `Start` began is removed: "device {child} was not added again in time". The driver can ask for the description of a kept child with `GetKeptChild`, by name, as [The driver channel](driver-channel.md#devicemanagergetkeptchild) says. A second restart before the deadline moves the mark of a child that was not added again to the new start, and the deadline of the new start applies to it.
 
 ### Taking over a device
 
@@ -126,7 +126,7 @@ The supervisor of the device sees `taken_over` when the process has ended, as th
 
 `reconnect` is the task of `Added::Again`. It does nothing when the device has no parent or no `Driver` client. A failure of `ConnectChild` or `Reconnect` is logged as "reconnecting device {id} failed" and the driver is killed.
 
-`RequestReset` of a driver is `ResetChild` on its parent's driver, as The driver channel says. The device manager does not stop or start anything for it.
+`RequestReset` of a driver is `ResetChild` on its parent's driver, as [The driver channel](driver-channel.md#devicemanagerrequestreset) says. The device manager does not stop or start anything for it.
 
 ### Stopping a driver
 

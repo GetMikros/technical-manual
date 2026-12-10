@@ -94,7 +94,10 @@
   - [Log service records](user/services/logsvc/records.md)
   - [Log service sources](user/services/logsvc/sources.md)
 - [The device manager](user/services/devicemgr/index.md)
+  - [The boot framebuffer](user/services/devicemgr/boot-framebuffer.md)
   - [Devices and binding](user/services/devicemgr/devices.md)
+  - [The driver channel](user/services/devicemgr/driver-channel.md)
+  - [Published services and device names](user/services/devicemgr/publishing.md)
   - [Supervising drivers](user/services/devicemgr/supervision.md)
 
 ---
