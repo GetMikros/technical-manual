@@ -7,7 +7,7 @@ description: The install service installs, updates and removes packages on the r
 
 The install service, `pkgsvc`, installs, updates and removes packages, the `.mika` files, on the root file system, and tells the rest of the system what is installed: the packages, the commands they have, the services they run and the files of a package that is run from its file. It serves `mikros.packages.Installer`, 13 methods, on every connection that the service manager forwards, and `mikros.fs.Node` on the two kinds of folder that it hands out, which Install service commands and Install service package folder describe. It is an on-demand service: the first connection starts it.
 
-It keeps no copy of what is installed. Every answer is read from the root file system, from the subvolumes of the packages and from a few files of its own (Install service records and files). It depends on the root file system and its subvolume management, the accounts service, the [permission broker](../permbroker/index.md), the boot attempts service ([bootsvc](../bootsvc/index.md)), the service manager and the settings service. The methods are in the reference.
+It keeps no copy of what is installed. Every answer is read from the root file system, from the subvolumes of the packages and from a few files of its own (Install service records and files). It depends on the root file system and its subvolume management, the accounts service, the [permission broker](../permbroker/index.md), the boot attempts service ([bootsvc](../bootsvc/index.md)), the service manager and the settings service. The methods are in the [reference](reference.md).
 
 ## Model
 
@@ -19,7 +19,7 @@ It keeps no copy of what is installed. Every answer is read from the root file s
 | Components | Packages inside a package, the optional ones that an install leaves out, `AddComponent`, `InstallComponent` | [Install service components](components.md) |
 | Removing | `Remove`, the questions, the packages that were there only for others | [Install service removals](removing.md) |
 | Places | Where each kind of package lives, the kept versions of libraries | [Install service places and kept libraries](places-and-kept-versions.md) |
-| Package parts | The services, the driver and the boot list, the grant list and the settings schema of a package | Install service package parts |
+| Package parts | The services, the driver and the boot list, the grant list and the settings schema of a package | [Install service package parts](package-parts.md) |
 | Commands | Which package owns a command, the folder of commands | Install service commands |
 | Package folder | `Open`: the files of a package, served as a folder | Install service package folder |
 | Public folders | `CreatePublic`, `OpenPublic` | Install service public folders |

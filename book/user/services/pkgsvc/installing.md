@@ -5,7 +5,7 @@ description: How Inspect and Install check a package, ask the permission broker,
 
 ## Overview
 
-`Install` writes a package into the root file system and `Inspect` only checks it. An install replaces the installed version of the same ID in the same place, so installing and updating are the same call. This page covers the checks of a package, the order of an install, the question to the broker, the write into a new subvolume and what is recorded. The packages inside a package are in [Install service components](components.md), the places in [Install service places and kept libraries](places-and-kept-versions.md), and the steps for the services, the driver and the settings in Install service package parts. The cards are in the reference.
+`Install` writes a package into the root file system and `Inspect` only checks it. An install replaces the installed version of the same ID in the same place, so installing and updating are the same call. This page covers the checks of a package, the order of an install, the question to the broker, the write into a new subvolume and what is recorded. The packages inside a package are in [Install service components](components.md), the places in [Install service places and kept libraries](places-and-kept-versions.md), and the steps for the services, the driver and the settings in [Install service package parts](package-parts.md). The cards are in the [reference](reference.md).
 
 ## Model
 
@@ -82,13 +82,13 @@ The scope of the package is the caller's user when `install` is `local`, and eve
 
 ### Checks of one package
 
-The plan runs these for the package and for each component that is installed with it, in this order, and the first failure is the error. A driver package also has its driver manifest checked, and a package with services has each service manifest checked (Install service package parts).
+The plan runs these for the package and for each component that is installed with it, in this order, and the first failure is the error. A driver package also has its driver manifest checked, and a package with services has each service manifest checked ([Install service package parts](package-parts.md)).
 
 | Check | Error |
 |---|---|
 | A driver: `driver` is `driver.yaml`, and the driver manifest is valid and asks for nothing an installed driver may not have | `INVALID_ARGS` |
 | Every service manifest named in `services` is valid for a package service | `INVALID_ARGS` |
-| A `permissions.yaml` in the package is refused as Install service package parts says | `INVALID_ARGS` |
+| A `permissions.yaml` in the package is refused as [Install service package parts](package-parts.md#grant-lists) says | `INVALID_ARGS` |
 | `installable` is `false` | `INVALID_ARGS` |
 | A name in `bins` is a file in `system/bin` of the root file system | `ALREADY_EXISTS` |
 | The ID is installed, as a package of any kind, in the other scope: for a global package in the caller's own user scope, for a local one for every user | `ALREADY_EXISTS` |
@@ -141,9 +141,9 @@ Once the files are in place, the service takes these steps for the package, in o
 
 1. It sets the record of the package: its owner when it is a component, and whether it was installed as a dependency. The record is the one of this install: the `dependency` flag of the last `Install` is the one that stays.
 2. It records which package owns each command that another package of the scope has too (Install service commands). The commands that the call's `commands` names are taken over by this package. An update keeps a command only when `commands` names it again.
-3. For a driver, it writes the boot list and starts a new try of the boot (Install service package parts).
+3. For a driver, it writes the boot list and starts a new try of the boot ([Install service package parts](package-parts.md#drivers)).
 4. For a package for every user with services, or whose replaced version had services, it makes the folders `state/apps/<id>/data` and `state/apps/<id>/cache`, when the package has services, and tells the service manager.
-5. It hands the settings schema to the settings service, or takes the old one away (Install service package parts).
+5. It hands the settings schema to the settings service, or takes the old one away ([Install service package parts](package-parts.md#settings)).
 
 When every package is written, the components that were left out are kept and the kept versions of libraries that nothing needs any more are deleted ([Install service components](components.md#left-out-components), [Install service places and kept libraries](places-and-kept-versions.md#cleaning)). The first failure of any of these steps ends the call with its error. Only the folders of step 4 can fail the call: telling the service manager and the settings service write to standard error when they fail, and nothing more.
 

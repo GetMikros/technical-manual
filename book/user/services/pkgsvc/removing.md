@@ -5,7 +5,7 @@ description: How Remove plans a removal, asks the broker outside the lock for ea
 
 ## Overview
 
-`Remove` deletes an installed package, the components that it owns, and the packages that were installed only because others needed them and that nothing needs any more. It plans the removal from what is installed, asks the broker when something goes for every user, and then takes the steps. This page covers the plan, the questions, the cascade and the steps of one deletion. The card is in the reference, the places in [Install service places and kept libraries](places-and-kept-versions.md), and the records that name owners and dependencies in Install service records and files.
+`Remove` deletes an installed package, the components that it owns, and the packages that were installed only because others needed them and that nothing needs any more. It plans the removal from what is installed, asks the broker when something goes for every user, and then takes the steps. This page covers the plan, the questions, the cascade and the steps of one deletion. The card is in the [reference](reference.md), the places in [Install service places and kept libraries](places-and-kept-versions.md), and the records that name owners and dependencies in Install service records and files.
 
 ## Behavior
 
@@ -69,7 +69,7 @@ Each package of the plan is deleted by these steps, in order, while the lock is 
 | 1 | Reads whether the package has `settings.yaml`, and deletes its subvolume. |
 | 2 | Removes the owners of commands that this package held, so that another package of the scope that has the command takes it over (Install service commands). |
 | 3 | Deletes the folder of its kept components ([Install service components](components.md#left-out-components)). |
-| 4 | For a driver, writes the boot list again and starts a new try of the boot (Install service package parts). |
+| 4 | For a driver, writes the boot list again and starts a new try of the boot ([Install service package parts](package-parts.md#drivers)). |
 | 5 | For a package for every user that had services, tells the service manager. A failure is written to standard error. |
 | 6 | Deletes the subvolume `public/<id>`, ignoring a failure (Install service public folders). |
 | 7 | When step 1 found a schema, tells the settings service to forget it, and the values too unless `keep_data` is true. A failure is written to standard error. |

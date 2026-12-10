@@ -5,7 +5,7 @@ description: How a package holds other packages as components, which an install 
 
 ## Overview
 
-A package can hold other packages, its components: `.mika` files that its manifest lists under `components`. A component is installed as a package of its own, in the place its own manifest names, and is recorded as owned by the package that holds it. A component that the manifest marks optional is installed only when the caller asks, or when it is installed already. This page covers which components an install takes, where the files of the others are kept, and `AddComponent` and `InstallComponent`, which install one later. The cards are in the reference, and the records in Install service records and files.
+A package can hold other packages, its components: `.mika` files that its manifest lists under `components`. A component is installed as a package of its own, in the place its own manifest names, and is recorded as owned by the package that holds it. A component that the manifest marks optional is installed only when the caller asks, or when it is installed already. This page covers which components an install takes, where the files of the others are kept, and `AddComponent` and `InstallComponent`, which install one later. The cards are in the [reference](reference.md), and the records in Install service records and files.
 
 ## Model
 
