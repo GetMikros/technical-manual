@@ -7,7 +7,7 @@ description: The settings service keeps the preferences of apps and the system s
 
 The settings service, `settingsvc`, keeps the values that apps and the system settings hold, in layers, in the state folder `/system/state/settingsvc`, and serves them. It serves `mikros.settings.Preferences` to every app, `mikros.settings.Registry` to the install service and the accounts service only, and `mikros.settings.Admin` to holders of `system.settings.manage`. It takes the schemas that declare the settings from the system image, from the registry and from the base copies of system apps, builds the catalog of them for the Settings app, and tells watchers of changes.
 
-It depends on the [service manager](../../servicemgr/index.md), which starts it and forwards each connection with the identity of the client, on the [permission broker](../permbroker/index.md), which it asks before it applies a protected change, and on the [log service](../logsvc/index.md). The install service registers the schemas of packages. Generations describes the files, [values](values.md) the layers and limits, schemas the schema files and the registry, the catalog its build and version, watches the events, the administrator protocol the changes that ask the broker, and the reference the methods of `Preferences` and `Registry` with the types, limits and log lines.
+It depends on the [service manager](../../servicemgr/index.md), which starts it and forwards each connection with the identity of the client, on the [permission broker](../permbroker/index.md), which it asks before it applies a protected change, and on the [log service](../logsvc/index.md). The install service registers the schemas of packages. Generations describes the files, [values](values.md) the layers and limits, schemas the schema files and the registry, [the catalog](catalog.md) its build and version, watches the events, the administrator protocol the changes that ask the broker, and the [reference](reference.md) the methods of `Preferences` and `Registry` with the types, limits and log lines.
 
 ## Model
 
@@ -17,7 +17,7 @@ It depends on the [service manager](../../servicemgr/index.md), which starts it 
 |---|---|---|
 | The values of the layers: the defaults, the system values and the values of each user | The store in memory, and a generation of it on disk | [Values](values.md), Generations |
 | The schemas, their translations, and the root pages | The engine's table of owners, from files and from the store | Schemas |
-| The catalog, its version and its message | The engine and `State`, with the file `catalog.version` | Catalog |
+| The catalog, its version and its message | The engine and `State`, with the file `catalog.version` | [Catalog](catalog.md) |
 | Transient values | The engine, until they expire | [Values](values.md#transient-values) |
 | Connections, watches, lost events, the versions told to administrators | `State` | Watches |
 
@@ -68,7 +68,7 @@ flowchart TD
     J -- "the Provider channel closes" --> K["Exit with success"]
 ```
 
-The service holds `TERM` as its first act, so the signal stays pending for the stop task and does not end the process wherever it is. The file loads are in Settings service schemas, the choice of the version in Settings service catalog and the recovery in Settings service generations. The start reads no clock, waits for no other service, and connects to the broker only for the first protected change. It serves requests only after the whole start has finished, because one thread does both.
+The service holds `TERM` as its first act, so the signal stays pending for the stop task and does not end the process wherever it is. The file loads are in Settings service schemas, the choice of the version in [Settings service catalog](catalog.md#the-version) and the recovery in Settings service generations. The start reads no clock, waits for no other service, and connects to the broker only for the first protected change. It serves requests only after the whole start has finished, because one thread does both.
 
 For each `Provider.Connect` the service starts one task that serves the connection until it closes. A `Registry` task ends at once for a caller that is not allowed, which drops the connection.
 
@@ -131,7 +131,7 @@ Deliberately absent: a time limit on the broker's answer, a limit on the number 
 - Each start writes one generation and the version file.
 - The message of the catalog is built once for each version and copied into a new memory object for each `GetCatalog` that sends it. `GetSchema` and `GetL10n` make a memory object for each call.
 - The maintenance task wakes at least once a second.
-- Every limit and its value is in the limits table.
+- Every limit and its value is in the [limits table](reference.md#limits-and-constants).
 
 ## Security considerations
 
@@ -140,7 +140,7 @@ Deliberately absent: a time limit on the broker's answer, a limit on the number 
 - `Registry` takes its calls from two app IDs and drops the connections of all others. The service does not check that the owner a caller names is its own.
 - `Admin` is open to a client that holds `system.settings.manage` when it connects. A change that only an administrator should make asks the broker with `Request` and never `Check`, so that an administrator is asked each time and the answer is for that one call. The client is told only `DENIED` or `UNAVAILABLE` of the broker's state. The administrator page has the rules.
 - The values of keys are never in a log line, and are left out of the reason of a question when a permission protects reading the key.
-- Every list and file that a client or a package gives is bounded before it is kept: files, translations, schemas, keys, watches and calls, as the limits table lists.
+- Every list and file that a client or a package gives is bounded before it is kept: files, translations, schemas, keys, watches and calls, as the [limits table](reference.md#limits-and-constants) lists.
 
 ## Considerations
 

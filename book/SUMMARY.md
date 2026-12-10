@@ -118,6 +118,8 @@
   - [Session manager seats](user/services/sessionmgr/seats.md)
   - [Session manager text login](user/services/sessionmgr/text-login.md)
 - [Settings service](user/services/settingsvc/index.md)
+  - [Reference](user/services/settingsvc/reference.md)
+  - [Settings service catalog](user/services/settingsvc/catalog.md)
   - [Settings service values](user/services/settingsvc/values.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)

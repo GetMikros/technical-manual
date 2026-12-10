@@ -5,7 +5,7 @@ description: How the settings service layers, resolves, changes and limits the v
 
 ## Overview
 
-The settings service keeps values in layers and answers each `Get` with the first layer that holds a valid value. An app reaches only its own keys, through `mikros.settings.Preferences`. The rules here are those of the `engine` module of the `mikros-prefs` package, which the service links, and of the checks of `mikros-schema`. [Settings service](index.md) describes the service, Settings service schemas where the schema of a key comes from, Settings service watches how a change is told, and the reference the methods with their errors. An administrator reads and changes the same layers through the administrator protocol.
+The settings service keeps values in layers and answers each `Get` with the first layer that holds a valid value. An app reaches only its own keys, through `mikros.settings.Preferences`. The rules here are those of the `engine` module of the `mikros-prefs` package, which the service links, and of the checks of `mikros-schema`. [Settings service](index.md) describes the service, Settings service schemas where the schema of a key comes from, Settings service watches how a change is told, and the [reference](reference.md) the methods with their errors. An administrator reads and changes the same layers through the administrator protocol.
 
 ## Model
 
@@ -35,7 +35,7 @@ A transient `Set` holds its values in memory for the connection that made it, fo
 
 ### Limits
 
-The limits of the changes in a call, of the keys and bytes of an app and user, of the text of an app without a schema, of the hold and the rate of transient values, and of the entries in a reply are in the limits table, with the error beyond each. The bytes of an app and user are the keys and values that start with `app_id/` in the user's stored values: a key counts its length, and a value counts 1 for a bool, 8 for an int or a number, its length for a text, and for a list the sum of its items' lengths each plus 1.
+The limits of the changes in a call, of the keys and bytes of an app and user, of the text of an app without a schema, of the hold and the rate of transient values, and of the entries in a reply are in the [limits table](reference.md#limits-and-constants), with the error beyond each. The bytes of an app and user are the keys and values that start with `app_id/` in the user's stored values: a key counts its length, and a value counts 1 for a bool, 8 for an int or a number, its length for a text, and for a list the sum of its items' lengths each plus 1.
 
 They are counted after the change is applied, and include values that no schema declares any more. An administrator's `Set` counts them for the owner of each key it changes, and for the user layer only: a change to the system layer is not counted.
 
