@@ -7,7 +7,7 @@ description: The boot attempts service reads and writes the MikrosBoot firmware 
 
 `bootsvc` serves two protocols. `mikros.boot.Attempts` reports whether the booted system version is still being tried, how many boots it has left and whether the bootloader fell back to another version, marks the version good, and starts a new try of it. `mikros.boot.Version` gives the booted version to every process.
 
-It keeps no state of its own besides the booted version, which it takes from the kernel command line at start. Everything else is in the firmware variable `MikrosBoot`, which the bootloader counts down at each boot of an untried version ([Boot](../../../boot/index.md)). The service reads and writes that variable with the kernel's firmware variable calls, through a `FIRMWARE` resource that it makes from the root resource at start. It calls no other service. The boot attempts reference lists the cards of the four methods, the layout of the variable and the limits.
+It keeps no state of its own besides the booted version, which it takes from the kernel command line at start. Everything else is in the firmware variable `MikrosBoot`, which the bootloader counts down at each boot of an untried version ([Boot](../../../boot/index.md)). The service reads and writes that variable with the kernel's firmware variable calls, through a `FIRMWARE` resource that it makes from the root resource at start. It calls no other service. [The boot attempts reference](reference.md) lists the cards of the four methods, the layout of the variable and the limits.
 
 ## Model
 
@@ -122,7 +122,7 @@ Deliberately absent: counting boots down, choosing or switching a version, a che
 
 ## Failure modes
 
-The exact state after each call is in the error tables of the reference.
+The exact state after each call is in the error tables of the [reference](reference.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|

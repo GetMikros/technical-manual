@@ -105,7 +105,10 @@
   - [Volumes and removable disks](user/services/devicemgr/volumes.md)
 - [The time service](user/services/timesvc/index.md)
   - [Reference](user/services/timesvc/reference.md)
+- [Accounts service](user/services/accountsvc/index.md)
+  - [User home folders](user/services/accountsvc/homes.md)
 - [The boot attempts service](user/services/bootsvc/index.md)
+  - [Reference](user/services/bootsvc/reference.md)
 
 ---
 
