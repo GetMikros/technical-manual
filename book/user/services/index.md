@@ -26,7 +26,7 @@ This page depends on the [service manager](../servicemgr/index.md), which starts
 | [sessionmgr](sessionmgr/index.md) | boot, after `devicemgr` and `accountsvc` | system | `mikros.session.Authorization`, `Elevation`, `Desktop`, and the forwarded `wayland`, `mikros.desktop.Opener` and `FilePicker` | Login sessions, seats, the greeter, elevation and the desktop. |
 | [settingsvc](settingsvc/index.md) | boot, after `permbroker` and `logsvc`, restart `always` | system | `mikros.settings.Preferences`, `Registry`, `Admin` | Preferences and the registry of settings. |
 | [pkgsvc](pkgsvc/index.md) | on demand | system | `mikros.packages.Installer` | Installs, updates and removes packages. |
-| termsvc | on demand | system | `mikros.terminal.Factory`, `Terminal` | Terminals with line discipline and job control. |
+| [termsvc](termsvc/index.md) | on demand | system | `mikros.terminal.Factory`, `Terminal` | Terminals with line discipline and job control. |
 | [diagsvc](diagsvc/index.md) | boot | system, in diagnostic builds only | `mikros.diag.Overview` | A snapshot of processes and permissions for the console. |
 
 The package `splash` under `user/services` is not a service: it has no install metadata, so no image holds it.

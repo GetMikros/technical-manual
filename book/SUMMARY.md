@@ -136,6 +136,9 @@
   - [Install service public folders](user/services/pkgsvc/public-folders.md)
   - [Install service records and files](user/services/pkgsvc/records.md)
   - [Install service removals](user/services/pkgsvc/removing.md)
+- [Terminal service](user/services/termsvc/index.md)
+  - [Terminal job control](user/services/termsvc/job-control.md)
+  - [Terminal line discipline](user/services/termsvc/line-discipline.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 
