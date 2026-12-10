@@ -1,6 +1,6 @@
 ---
 title: Bootloader reference
-description: The files, formats, command-line words, kernel image checks, variable layout and limits of the bootloader mikrosboot.
+description: The bootloader reads files from two partitions and passes a command line to the kernel. This page lists its files, formats, command-line words, kernel image checks, variable layout and limits.
 ---
 
 ## Overview

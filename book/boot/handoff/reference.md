@@ -1,6 +1,6 @@
 ---
 title: Boot handoff reference
-description: The layout, constants and limits of BootInfo, the structure that the bootloader passes to the kernel entry point, and of the structures it points to.
+description: BootInfo is the structure that the bootloader passes to the kernel entry point. This page gives its layout, constants and limits, and those of the structures it points to.
 ---
 
 ## Overview

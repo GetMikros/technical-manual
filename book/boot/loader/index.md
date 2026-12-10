@@ -1,6 +1,6 @@
 ---
 title: Bootloader
-description: The bootloader mikrosboot, a UEFI application that loads the kernel and its boot modules from the system partition, builds the kernel's memory map and page tables, and enters the kernel.
+description: The bootloader is a UEFI application that loads the kernel and its boot modules from the system partition and enters the kernel. This page explains how it finds the system and checks the kernel.
 ---
 
 ## Overview

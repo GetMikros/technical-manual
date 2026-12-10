@@ -1,6 +1,6 @@
 ---
 title: Boot manager
-description: The boot manager bootmenu, a UEFI application that reads the boot entries, finds other systems, starts an EFI image and returns to its menu when the image exits.
+description: The boot manager is a UEFI application that reads the boot entries, finds other systems and starts an EFI image. This page explains entries, the default and the timeout, and how an image is started.
 ---
 
 ## Overview

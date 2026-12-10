@@ -1,6 +1,6 @@
 ---
 title: Boot
-description: How Mikros starts, from the firmware to the kernel entry point, the stages that run, what each reads and what it hands to the next, and what is verified on the way.
+description: Mikros boots on UEFI firmware in three stages, the boot manager, the bootloader and the kernel. This page follows what each stage reads, what it hands on and what is verified on the way.
 ---
 
 ## Overview

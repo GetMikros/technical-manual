@@ -1,6 +1,6 @@
 ---
 title: Boot handoff
-description: What the bootloader gives the kernel at its entry point, the BootInfo structure and the memory map, and the state of the processor and of memory when the kernel starts.
+description: The bootloader enters the kernel with a pointer to a BootInfo structure. This page explains what BootInfo holds, the memory map, and the state of the processor and memory at the entry point.
 ---
 
 ## Overview
