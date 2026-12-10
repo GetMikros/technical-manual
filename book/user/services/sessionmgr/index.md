@@ -9,7 +9,7 @@ The session manager, `sessionmgr`, turns the accounts of the system into running
 
 It depends on the accounts service for credentials, on the process manager for every process that it starts, describes or ends, on the permission broker for its permissions and as the broker's prompter, on the device manager's `device.gpu` and `device.input` instances for the seat, and on the boot attempts service to mark the boot good. It serves three protocols itself, serves four more on channels that it makes, and forwards three.
 
-The pages: [authorization and elevation](authorization.md), text login, the greeter, [seats](seats.md), desktops, and the [reference](reference.md) with the cards, the constants and the spawn requests.
+The pages: [authorization and elevation](authorization.md), [text login](text-login.md), [the greeter](greeter.md), [seats](seats.md), desktops, and the [reference](reference.md) with the cards, the constants and the spawn requests.
 
 ## Model
 
@@ -56,9 +56,9 @@ All state is in memory, in one executor with one thread, and nothing survives th
 | State | Holds | Page |
 |---|---|---|
 | `Requests` | The accounts and launcher connections, the `TextLogin` server, the `Elevations` channel, the login session of each console, the handovers, the seat, the desktops and the open questions. | [Authorization and elevation](authorization.md) |
-| Sessions of the text console | For each console 1 to 6 whether a session runs, and its leader's process ID, which is its login session. | Text login |
+| Sessions of the text console | For each console 1 to 6 whether a session runs, and its leader's process ID, which is its login session. | [Text login](text-login.md) |
 | `Seats` | Who owns the seat, the screen that is shown, the revocation events of the connections given out, and the instances given. | [Seats](seats.md) |
-| `Desktops` | The desktop that runs, the compositor in greeter mode, their channels, and the flags that decide whether the greeter runs. | The greeter and Desktops |
+| `Desktops` | The desktop that runs, the compositor in greeter mode, their channels, and the flags that decide whether the greeter runs. | [The greeter](greeter.md) and Desktops |
 
 A login session is named by the process ID of its leader. A user's text session is the shell that sessionmgr started; a desktop's is its compositor.
 
@@ -88,7 +88,7 @@ The permissions of the manifest are used for these calls.
 | `system.prompts.use` | `Broker.RegisterPrompter`. |
 | `system.boot_state.set` | `Attempts.MarkGood`. |
 
-The package also carries the file `session.yaml`, which the build installs as `/system/config/session.yaml`. The file in the package holds one key, `desktop: false`, which keeps the desktop off, as the greeter describes. A build of the desktop system leaves the file out when a stand-in program that enables the desktop is part of it.
+The package also carries the file `session.yaml`, which the build installs as `/system/config/session.yaml`. The file in the package holds one key, `desktop: false`, which keeps the desktop off, as [the greeter](greeter.md#when-a-desktop-is-installed) describes. A build of the desktop system leaves the file out when a stand-in program that enables the desktop is part of it.
 
 ## Behavior
 
@@ -197,7 +197,7 @@ Deliberately absent: a retry of the prompter registration after it failed or its
 | A device is not opened | The driver refuses `OpenDisplay` or `Open`, or its connection is held by another owner for more than 2 seconds | An error line, and the device is tried again at the next poll, one second later. | The next poll. |
 | A desktop does not start | The spawn fails, or the compositor exits before it settles | The link is removed, and the greeter is wanted again. | The user logs in again. |
 
-The exact states after each call are in the cards. The failures of the questions are in [authorization and elevation](authorization.md#failure-modes), of the sessions in text login, and of the seat in [seats](seats.md#failure-modes).
+The exact states after each call are in the cards. The failures of the questions are in [authorization and elevation](authorization.md#failure-modes), of the sessions in [text login](text-login.md#failure-modes), and of the seat in [seats](seats.md#failure-modes).
 
 ## Security considerations
 

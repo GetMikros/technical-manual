@@ -5,7 +5,7 @@ description: The cards of Authorization, Prompter, Elevation and Desktop, and th
 
 ## Overview
 
-This page has the cards of the protocols that the session manager serves to other services and commands: `mikros.session.Authorization`, the `Prompter` that it registers with the broker, `mikros.session.Elevation` and `mikros.session.Desktop`, each with one method. The other protocols that it serves have their cards beside their behavior: `TextLogin` in text login and [authorization and elevation](authorization.md), `Login` in the greeter, and `Session` in desktops and [authorization and elevation](authorization.md). [The session manager](index.md) describes the whole service.
+This page has the cards of the protocols that the session manager serves to other services and commands: `mikros.session.Authorization`, the `Prompter` that it registers with the broker, `mikros.session.Elevation` and `mikros.session.Desktop`, each with one method. The other protocols that it serves have their cards beside their behavior: `TextLogin` in [text login](text-login.md) and [authorization and elevation](authorization.md), `Login` in [the greeter](greeter.md), and `Session` in desktops and [authorization and elevation](authorization.md). [The session manager](index.md) describes the whole service.
 
 A method with an error clause returns a value of `mikros.base.Status`. The ordinal is the number after `@` in the MIDL file. The access of each method is the access policy file of its protocol, and sessionmgr decides it in code.
 
@@ -133,7 +133,7 @@ Success is reported once the compositor has the seat.
 | Seat poll | 1 s | How often the displays and input devices are looked for. |
 | Reopen | 2 s, every 50 ms | How long and how often a device is opened again while its previous connection is still being closed. |
 | User list retry | 1 s | How often a greeter's `ListUsers` is tried again while the accounts service gives no list. |
-| Settings files | 16 MiB | The largest file that it reads, for the compositor's program manifest and `session.yaml`. A larger file fails the read, as the greeter describes. |
+| Settings files | 16 MiB | The largest file that it reads, for the compositor's program manifest and `session.yaml`. A larger file fails the read, as [the greeter](greeter.md#when-a-desktop-is-installed) describes. |
 
 ### Startup handles
 

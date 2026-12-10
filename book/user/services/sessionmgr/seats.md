@@ -7,7 +7,7 @@ description: How the session manager opens the display and input devices and giv
 
 The seat is the set of displays and input devices that one process at a time may use. The session manager opens them through the instances of `device.gpu` and `device.input` that the device manager publishes, and gives them through the `Seat` channel to the owner of the screen that is shown: the text console, the compositor in greeter mode, or the compositor of a user's session. To change the owner it signals the revocation events of the connections that it gave out, which makes the drivers close them, and then opens and gives new ones to the new owner.
 
-The console and each compositor serve `Seat`, and the session manager holds its client end. It owns the screen numbers and which screen is shown. What the console and the compositors do with a device and with `SetScreen` is not described here. The device instances are described in [the device manager](../devicemgr/index.md). Text login, the greeter and desktops describe how the owners start.
+The console and each compositor serve `Seat`, and the session manager holds its client end. It owns the screen numbers and which screen is shown. What the console and the compositors do with a device and with `SetScreen` is not described here. The device instances are described in [the device manager](../devicemgr/index.md). [Text login](text-login.md), [the greeter](greeter.md) and desktops describe how the owners start.
 
 ## Model
 

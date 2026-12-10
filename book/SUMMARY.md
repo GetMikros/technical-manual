@@ -113,7 +113,9 @@
 - [Session manager](user/services/sessionmgr/index.md)
   - [Reference](user/services/sessionmgr/reference.md)
   - [Session manager authorization and elevation](user/services/sessionmgr/authorization.md)
+  - [Session manager greeter](user/services/sessionmgr/greeter.md)
   - [Session manager seats](user/services/sessionmgr/seats.md)
+  - [Session manager text login](user/services/sessionmgr/text-login.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 
