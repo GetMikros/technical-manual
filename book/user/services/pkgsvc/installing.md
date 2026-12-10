@@ -140,7 +140,7 @@ A library or a driver is made read-only before it takes its place, and an app st
 Once the files are in place, the service takes these steps for the package, in order:
 
 1. It sets the record of the package: its owner when it is a component, and whether it was installed as a dependency. The record is the one of this install: the `dependency` flag of the last `Install` is the one that stays.
-2. It records which package owns each command that another package of the scope has too (Install service commands). The commands that the call's `commands` names are taken over by this package. An update keeps a command only when `commands` names it again.
+2. It records which package owns each command that another package of the scope has too ([Install service commands](commands.md)). The commands that the call's `commands` names are taken over by this package. An update keeps a command only when `commands` names it again.
 3. For a driver, it writes the boot list and starts a new try of the boot ([Install service package parts](package-parts.md#drivers)).
 4. For a package for every user with services, or whose replaced version had services, it makes the folders `state/apps/<id>/data` and `state/apps/<id>/cache`, when the package has services, and tells the service manager.
 5. It hands the settings schema to the settings service, or takes the old one away ([Install service package parts](package-parts.md#settings)).

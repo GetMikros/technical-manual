@@ -5,7 +5,7 @@ description: Every method of mikros.packages.Installer with its access rule and 
 
 ## Overview
 
-The install service serves `mikros.packages.Installer`, 13 methods and no events, on every connection that the service manager forwards, and `mikros.fs.Node` on the folders that `Open` and `Commands` hand out, which Install service package folder and Install service commands list. [Install service](index.md) describes how it works. The ordinal of a method is the number after `@` in its MIDL file, and every method returns a value of `mikros.base.Status` as its error.
+The install service serves `mikros.packages.Installer`, 13 methods and no events, on every connection that the service manager forwards, and `mikros.fs.Node` on the folders that `Open` and `Commands` hand out, which [Install service package folder](package-folder.md) and [Install service commands](commands.md) list. [Install service](index.md) describes how it works. The ordinal of a method is the number after `@` in its MIDL file, and every method returns a value of `mikros.base.Status` as its error.
 
 In the rows `Access`, `Request` is a call of the broker's `Request` for the identity of the caller, with the reason given, which allows only the decision `ALLOWED`: a broker that cannot be reached, an error and any other decision count as not allowed, and a reason of more than 256 bytes cannot be sent and counts so too ([Permission broker](../permbroker/reference.md)). The caller's `app_id` and `user` are those of the identity that the service manager forwarded. A status named `the status of a file system error` is one of the table under Types. Every error of a call that reads the root file system can also be `OUT_OF_RANGE`, for a file of more than 1 MiB, `INTERNAL`, for a lock of the service that a failed thread poisoned, and `NO_RESOURCES`, for a channel that cannot be made.
 
@@ -113,7 +113,7 @@ Ordinal 5.
 | Parameters | None. The folder is that of the caller's own app ID. |
 | Access | Data-dependent: the caller's own app, not a portable one, not an ID that starts with `system.`, installed as an app for every user or for the caller's user. Policy file: `data-dependent:pkgsvc::service::public::create`. |
 | Blocks | On the root file system, the accounts service, the app numbers of the broker and the subvolume management. |
-| Effects | A subvolume `public/<id>` owned by user 0, with the access list and the default list of Install service public folders. |
+| Effects | A subvolume `public/<id>` owned by user 0, with the access list and the default list of [Install service public folders](public-folders.md). |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -136,7 +136,7 @@ Ordinal 6.
 | Parameters | `name`, a command. `user`, the user whose view of the commands is meant. |
 | Access | The caller's app ID is `system.processmgr`. Policy file: `data-dependent:pkgsvc::service::commands::command_owner`. |
 | Blocks | On the root file system and the accounts service. |
-| Effects | None. The reply is the ID of the package that owns `name` for `user` (Install service commands). |
+| Effects | None. The reply is the ID of the package that owns `name` for `user` ([Install service commands](commands.md#commandowner)). |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -157,7 +157,7 @@ Ordinal 7.
 | Parameters | `server`, the end on which the folder is served. |
 | Access | The caller's app ID is `system.processmgr`. Policy file: `data-dependent:pkgsvc::service::commands::commands`. |
 | Blocks | No. |
-| Effects | A thread serves the folder of commands on `server` with the rights `READ` and `EXECUTE`, until the client closes it (Install service commands). The root file system is not used by the call. |
+| Effects | A thread serves the folder of commands on `server` with the rights `READ` and `EXECUTE`, until the client closes it ([Install service commands](commands.md#the-commands-folder)). The root file system is not used by the call. |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -176,7 +176,7 @@ Ordinal 8.
 | Parameters | `package`, the `Node` of a package file, read by the service for as long as the folder lives. `server`, the end on which the files of the package are served. |
 | Access | The caller's app ID is `system.processmgr`. Policy file: `data-dependent:pkgsvc::service::open_package`. |
 | Blocks | On the reads of the package file, with no time limit. |
-| Effects | A thread serves the root of the package on `server`, read and execute (Install service package folder). The root file system is not used. The reply is the package's `manifest.yaml`. |
+| Effects | A thread serves the root of the package on `server`, read and execute ([Install service package folder](package-folder.md)). The root file system is not used. The reply is the package's `manifest.yaml`. |
 
 | Error | Returned when | State after |
 |---|---|---|

@@ -5,9 +5,9 @@ description: The install service installs, updates and removes packages on the r
 
 ## Overview
 
-The install service, `pkgsvc`, installs, updates and removes packages, the `.mika` files, on the root file system, and tells the rest of the system what is installed: the packages, the commands they have, the services they run and the files of a package that is run from its file. It serves `mikros.packages.Installer`, 13 methods, on every connection that the service manager forwards, and `mikros.fs.Node` on the two kinds of folder that it hands out, which Install service commands and Install service package folder describe. It is an on-demand service: the first connection starts it.
+The install service, `pkgsvc`, installs, updates and removes packages, the `.mika` files, on the root file system, and tells the rest of the system what is installed: the packages, the commands they have, the services they run and the files of a package that is run from its file. It serves `mikros.packages.Installer`, 13 methods, on every connection that the service manager forwards, and `mikros.fs.Node` on the two kinds of folder that it hands out, which [Install service commands](commands.md) and [Install service package folder](package-folder.md) describe. It is an on-demand service: the first connection starts it.
 
-It keeps no copy of what is installed. Every answer is read from the root file system, from the subvolumes of the packages and from a few files of its own (Install service records and files). It depends on the root file system and its subvolume management, the accounts service, the [permission broker](../permbroker/index.md), the boot attempts service ([bootsvc](../bootsvc/index.md)), the service manager and the settings service. The methods are in the [reference](reference.md).
+It keeps no copy of what is installed. Every answer is read from the root file system, from the subvolumes of the packages and from a few files of its own ([Install service records and files](records.md)). It depends on the root file system and its subvolume management, the accounts service, the [permission broker](../permbroker/index.md), the boot attempts service ([bootsvc](../bootsvc/index.md)), the service manager and the settings service. The methods are in the [reference](reference.md).
 
 ## Model
 
@@ -20,10 +20,10 @@ It keeps no copy of what is installed. Every answer is read from the root file s
 | Removing | `Remove`, the questions, the packages that were there only for others | [Install service removals](removing.md) |
 | Places | Where each kind of package lives, the kept versions of libraries | [Install service places and kept libraries](places-and-kept-versions.md) |
 | Package parts | The services, the driver and the boot list, the grant list and the settings schema of a package | [Install service package parts](package-parts.md) |
-| Commands | Which package owns a command, the folder of commands | Install service commands |
-| Package folder | `Open`: the files of a package, served as a folder | Install service package folder |
-| Public folders | `CreatePublic`, `OpenPublic` | Install service public folders |
-| Records and files | The files in `state/pkgsvc`, the lock for changes, the connection to the root file system | Install service records and files |
+| Commands | Which package owns a command, the folder of commands | [Install service commands](commands.md) |
+| Package folder | `Open`: the files of a package, served as a folder | [Install service package folder](package-folder.md) |
+| Public folders | `CreatePublic`, `OpenPublic` | [Install service public folders](public-folders.md) |
+| Records and files | The files in `state/pkgsvc`, the lock for changes, the connection to the root file system | [Install service records and files](records.md) |
 
 ### Who calls it
 
@@ -41,7 +41,7 @@ The connections of the first eight rows go through the service directory, as `Di
 
 | To | Protocol and instance | Calls | Needs the permission |
 |---|---|---|---|
-| The root file system | `device.filesystem`, instance `root`: `Filesystem` and then the `Node` of its root, with `READ`, `WRITE` and `EXECUTE` | `GetRoot`, then the node calls of Install service records and files | `system.filesystems.mount` |
+| The root file system | `device.filesystem`, instance `root`: `Filesystem` and then the `Node` of its root, with `READ`, `WRITE` and `EXECUTE` | `GetRoot`, then the node calls of [Install service records and files](records.md#the-root-file-system) | `system.filesystems.mount` |
 | Its subvolume management | `device.subvolumes`, instance `root`: `mikros.fs.btrfs.Subvolumes` | `Create`, `Snapshot`, `Delete`, `SetReadOnly` | `system.subvolumes.manage` |
 | The accounts service | `mikros.session.Accounts` | `ListUsers` | None |
 | The permission broker | `mikros.permissions.Broker` | `Request` | `system.permissions.request` |
@@ -85,11 +85,11 @@ The service has no code for `TERM` or for a shutdown. It runs until the service 
 
 The service connects to nothing at start. The root file system and its subvolume management are connected to when a request first needs them, and kept. A failed connection is tried again by the next request that needs it, but a connection that was made and later broke is never made again ([Failure modes](#failure-modes)). `Inspect`, `Open` and `Commands`, when they are called, use neither.
 
-Each connection has a thread of its own, which reads a request, serves it and replies, one request after the other. A connection never serves two requests at once, and a client that waits for a long call, such as a question to the broker, holds only its own thread. There is no limit on the connections or the threads: any process can connect, and each `Open`, `Clone` or `Restrict` on a handed-out folder starts another thread (Install service package folder).
+Each connection has a thread of its own, which reads a request, serves it and replies, one request after the other. A connection never serves two requests at once, and a client that waits for a long call, such as a question to the broker, holds only its own thread. There is no limit on the connections or the threads: any process can connect, and each `Open`, `Clone` or `Restrict` on a handed-out folder starts another thread ([Install service package folder](package-folder.md)).
 
 ### One change at a time
 
-Every change of what is installed runs while one lock is held: `Install`, `Remove`, `AddComponent` and `InstallComponent`. `Install`, `AddComponent` and `InstallComponent` take it after their checks and their question and release it when the call ends, and `Remove` takes it for each plan and releases it before each question. Reads, such as `List`, `Services` and the folder of commands, do not take it, so they can see a change half done. Install service records and files has the rule for what is written under it.
+Every change of what is installed runs while one lock is held: `Install`, `Remove`, `AddComponent` and `InstallComponent`. `Install`, `AddComponent` and `InstallComponent` take it after their checks and their question and release it when the call ends, and `Remove` takes it for each plan and releases it before each question. Reads, such as `List`, `Services` and the folder of commands, do not take it, so they can see a change half done. [Install service records and files](records.md#the-lock-for-changes) has the rule for what is written under it.
 
 ### Asking the broker
 
@@ -143,7 +143,7 @@ A call that lists or looks up installed packages reads their manifests from the 
 - Installing or removing for the caller's own user asks no one: any process of a user can install any package for that user, and remove one of its user's. A global install, removal or component asks the broker for `admin.packages.install`.
 - `Open`, `Commands` and `CommandOwner` accept only the process manager, and `Services` and `ServiceManifest` only the service manager.
 - `Inspect` and `List` are open to every process. `List` shows a caller the global packages and those of its own user, and no other user's.
-- A package is untrusted. Its format and manifest are checked, its service manifests may not ask for a `system`, `admin` or `user` permission, a driver may ask for only two `system` permissions and no `admin` one, a grant list is refused, and a command may not take the name of a program in `/system/bin`. The content checksum covers the index of the package. A file is checked against its own `sha256` when the service reads it as a whole, as the write of an install does, and the package folder returns an uncompressed file as stored (Install service package folder).
+- A package is untrusted. Its format and manifest are checked, its service manifests may not ask for a `system`, `admin` or `user` permission, a driver may ask for only two `system` permissions and no `admin` one, a grant list is refused, and a command may not take the name of a program in `/system/bin`. The content checksum covers the index of the package. A file is checked against its own `sha256` when the service reads it as a whole, as the write of an install does, and the package folder returns an uncompressed file as stored ([Install service package folder](package-folder.md#reading-files)).
 - The `id` of `Remove`, `AddComponent` and `InstallComponent` is not checked to be a package ID. The paths it makes are checked by the root file system, which refuses `..` and an empty component.
 - A package's `name` and `id` are in the text of the question that the broker shows, as the package author wrote them.
 - `AddComponent` and `InstallComponent` take the app ID `id` as an argument and do not compare it with the caller's. The broker's decision about the caller is the only check: `user.components.install` for a component of the caller's user, `admin.packages.install` for every user.

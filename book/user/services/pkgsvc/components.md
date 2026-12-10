@@ -5,13 +5,13 @@ description: How a package holds other packages as components, which an install 
 
 ## Overview
 
-A package can hold other packages, its components: `.mika` files that its manifest lists under `components`. A component is installed as a package of its own, in the place its own manifest names, and is recorded as owned by the package that holds it. A component that the manifest marks optional is installed only when the caller asks, or when it is installed already. This page covers which components an install takes, where the files of the others are kept, and `AddComponent` and `InstallComponent`, which install one later. The cards are in the [reference](reference.md), and the records in Install service records and files.
+A package can hold other packages, its components: `.mika` files that its manifest lists under `components`. A component is installed as a package of its own, in the place its own manifest names, and is recorded as owned by the package that holds it. A component that the manifest marks optional is installed only when the caller asks, or when it is installed already. This page covers which components an install takes, where the files of the others are kept, and `AddComponent` and `InstallComponent`, which install one later. The cards are in the [reference](reference.md), and the records in [Install service records and files](records.md).
 
 ## Model
 
 A component is a package. Its ID is its owner's ID, a dot and more, and a component whose ID does not start so makes the install fail with `INVALID_ARGS`. Its own manifest decides its kind, its scope (`install`) and what it needs, and every check of a package applies to it ([Install service installing and updating](installing.md#checks-of-one-package)). A component's own `components` are not installed.
 
-A record of a component has the owner's ID and, when the owner is installed in another scope than the component, the owner's scope (Install service records and files). That is how a global package finds a component that was installed for the caller's user, and how a removal finds the components of a package.
+A record of a component has the owner's ID and, when the owner is installed in another scope than the component, the owner's scope ([Install service records and files](records.md#the-records-file)). That is how a global package finds a component that was installed for the caller's user, and how a removal finds the components of a package.
 
 | Kind of component | Installed |
 |---|---|
