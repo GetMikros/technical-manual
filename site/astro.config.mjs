@@ -36,6 +36,7 @@ export default defineConfig({
 			title: summary.title ?? 'Technical manual',
 			description: 'How Mikros works: systems, interfaces, behavior and failure modes.',
 			lastUpdated: false,
+			customCss: ['./src/styles/custom.css'],
 			sidebar: [
 				...summary.front.map(entry),
 				...summary.parts.map((part) => ({ label: part.title, items: part.items.map(entry) })),
