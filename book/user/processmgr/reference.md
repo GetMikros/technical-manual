@@ -38,7 +38,7 @@ The interfaces that the process manager serves, the ones it calls, the startup t
 | Interface | Ordinal | Operation | Used for |
 |---|---|---|---|
 | `ProcessDirectory` | 1 | [`Bind`](#bind) | Binding the `Directory` of each process, and the process manager's own, to an identity, on the control endpoint. |
-| | 2 | `RootAvailable` | `usr`, `etc`, `drivers`, `state` as `client_end<Node>` to nothing, error `Status`. It announces the root file system, as Namespaces of a process describes. |
+| | 2 | `RootAvailable` | `usr`, `etc`, `drivers`, `state` as `client_end<Node>` to nothing, error `Status`. It announces the root file system, as [Namespaces of a process](namespaces.md) describes. |
 | `Bootstrap` | 1 | [`Begin`](#begin) | The first message of the startup transfer to a process. |
 | | 2 | [`Handles`](#handles) | A batch of the process's startup handles. |
 | | 3 | [`Namespace`](#namespace) | The entries of the process's namespace. |
@@ -256,7 +256,7 @@ The types of the wire are in the MIDL files. `SpawnRequest` has `path: string<10
 
 ## Log lines
 
-The process manager writes its own lines to the kernel log through the handle that init gave it. The lines of the namespace, volume and permission code are in the pages of Namespaces of a process and Permissions in the process manager.
+The process manager writes its own lines to the kernel log through the handle that init gave it. The lines of the namespace, volume and permission code are in the pages of [Namespaces of a process](namespaces.md) and Permissions in the process manager.
 
 | Severity | Line | When |
 |---|---|---|

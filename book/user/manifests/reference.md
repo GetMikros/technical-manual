@@ -339,7 +339,7 @@ The service manager hands a duplicate of each as a startup handle with the role 
 
 ### Namespace entries
 
-The process manager reads the `namespace` of a manifest when it makes the namespace of a process of a system service, a program or a driver, and only once the root file system is available. Before that a process has the root of the boot image and `/dev`, and no entry is read. How the namespace is made is in Namespaces of a process. An entry that fails a check stops the process from starting, with the status below, and the entries are checked in file order and each in the order of the table.
+The process manager reads the `namespace` of a manifest when it makes the namespace of a process of a system service, a program or a driver, and only once the root file system is available. Before that a process has the root of the boot image and `/dev`, and no entry is read. How the namespace is made is in [Namespaces of a process](../processmgr/namespaces.md). An entry that fails a check stops the process from starting, with the status below, and the entries are checked in file order and each in the order of the table.
 
 | Status | When |
 |---|---|
@@ -370,7 +370,7 @@ A process also gets entries that no manifest lists, by the kind of its manifest.
 | Driver, a system one or an installed one | `/system/tmp/<app ID>`, a folder of temporary files of the driver in tmpfs, with `r` and `w`, charged to its budget. `/system/state/<app ID>`, with `r` and `w`, made when it is missing. |
 | Service | None. |
 
-The `namespace` of a manifest applies to the processes of system services, programs, system drivers and installed drivers. The process manager does not read the `namespace` of a package's service: its keys are parsed and unused. Namespaces of a process describes the namespaces of apps and packages.
+The `namespace` of a manifest applies to the processes of system services, programs, system drivers and installed drivers. The process manager does not read the `namespace` of a package's service: its keys are parsed and unused. [Namespaces of a process](../processmgr/namespaces.md) describes the namespaces of apps and packages.
 
 ### The program manifest
 

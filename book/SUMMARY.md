@@ -64,6 +64,7 @@
 - [Process manager](user/processmgr/index.md)
   - [Reference](user/processmgr/reference.md)
   - [Launching and ending processes](user/processmgr/launcher.md)
+  - [Namespaces of a process](user/processmgr/namespaces.md)
 
 ---
 
