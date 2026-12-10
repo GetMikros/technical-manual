@@ -7,7 +7,7 @@ description: The terminal service makes pseudo-terminals whose master side is a 
 
 The terminal service, `termsvc`, makes terminals. A terminal has a master side, which the creator holds as a stream, and a slave side, which any holder of the terminal's token reaches through `mikros.terminal.Terminal`. Between them a line discipline turns what is typed on the master into lines, echo and signals, and turns what is written on the slave into output for the master. The service also keeps, for each terminal, the session that it controls and that session's foreground process group, and sends the signals that job control needs.
 
-It is started on demand by the first connection, and depends on the [service manager](../../servicemgr/index.md) for that, on the process manager's `Launcher` to look at callers and to signal process groups, and on the log service for its log connection. The creator is the text console. [Terminal line discipline](line-discipline.md) describes the termios attributes and the discipline, [Terminal job control](job-control.md) sessions, foreground groups and signals, and the reference every method, type and limit.
+It is started on demand by the first connection, and depends on the [service manager](../../servicemgr/index.md) for that, on the process manager's `Launcher` to look at callers and to signal process groups, and on the log service for its log connection. The creator is the text console. [Terminal line discipline](line-discipline.md) describes the termios attributes and the discipline, [Terminal job control](job-control.md) sessions, foreground groups and signals, and the [reference](reference.md) every method, type and limit.
 
 ## Model
 
@@ -86,7 +86,7 @@ When the stream's other end is closed and the bytes that were queued in it are r
 
 ### Reading and writing on the slave side
 
-A call of `Read` or `Write` names the terminal by its token, and waits for a change of the terminal until its deadline. Reference has the conditions of each. A connection serves one request at a time, so a `Read`, a `Write` or a `Drain` that waits holds up every other request of that connection. The C library connects once for each terminal description, at its first call, and calls with no deadline unless the description is non-blocking, when it passes a deadline of 0.
+A call of `Read` or `Write` names the terminal by its token, and waits for a change of the terminal until its deadline. [Reference](reference.md#terminalread) has the conditions of each. A connection serves one request at a time, so a `Read`, a `Write` or a `Drain` that waits holds up every other request of that connection. The C library connects once for each terminal description, at its first call, and calls with no deadline unless the description is non-blocking, when it passes a deadline of 0.
 
 After a hang-up, a `Read` returns the input that is queued, and then an empty reply, which reads as end of input. A partial line of canonical input that has no delimiter is not returned. A `Write` fails with `PEER_CLOSED`.
 

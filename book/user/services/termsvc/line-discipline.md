@@ -5,7 +5,7 @@ description: The termios attributes of a terminal with their flags, control char
 
 ## Overview
 
-Each terminal has a set of attributes in the layout of the C library's `termios` and a line discipline that acts on them. The discipline takes the bytes typed on the master side one at a time and decides what they do: edit a line, echo, stop or start output, ask for a signal, or queue as input. It also changes the bytes that are written on the slave side on their way to the master. The code is the module `terminal` of the package and builds on the host. [Terminal service](index.md) describes the service that uses it, [Terminal job control](job-control.md) the signals, and the reference `GetAttributes`, `SetAttributes` and the layout on the wire.
+Each terminal has a set of attributes in the layout of the C library's `termios` and a line discipline that acts on them. The discipline takes the bytes typed on the master side one at a time and decides what they do: edit a line, echo, stop or start output, ask for a signal, or queue as input. It also changes the bytes that are written on the slave side on their way to the master. The code is the module `terminal` of the package and builds on the host. [Terminal service](index.md) describes the service that uses it, [Terminal job control](job-control.md) the signals, and the [reference](reference.md) `GetAttributes`, `SetAttributes` and the layout on the wire.
 
 ## Model
 

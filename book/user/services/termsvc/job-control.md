@@ -5,7 +5,7 @@ description: How the terminal service ties a terminal to a session and a foregro
 
 ## Overview
 
-A terminal can be the controlling terminal of one session, which has one foreground process group on it. The terminal service keeps that pair, asks the process manager which group and session a caller is in, makes a background caller of the session wait for a signal instead of reading, and sends the signals that the typed characters, a window change and a hang-up cause. [Terminal service](index.md) describes the service, [Terminal line discipline](line-discipline.md) the characters, and the reference the methods. The process manager's groups and sessions are in [Process manager](../../processmgr/index.md#groups-sessions-and-login-sessions).
+A terminal can be the controlling terminal of one session, which has one foreground process group on it. The terminal service keeps that pair, asks the process manager which group and session a caller is in, makes a background caller of the session wait for a signal instead of reading, and sends the signals that the typed characters, a window change and a hang-up cause. [Terminal service](index.md) describes the service, [Terminal line discipline](line-discipline.md) the characters, and the [reference](reference.md) the methods. The process manager's groups and sessions are in [Process manager](../../processmgr/index.md#groups-sessions-and-login-sessions).
 
 ## Model
 
