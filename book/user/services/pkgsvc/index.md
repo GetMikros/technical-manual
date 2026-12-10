@@ -15,10 +15,10 @@ It keeps no copy of what is installed. Every answer is read from the root file s
 
 | Part | Holds | Page |
 |---|---|---|
-| Installing | `Inspect`, `Install`, the checks, the write into a new subvolume and its replacement, the questions to the broker | Install service installing and updating |
-| Components | Packages inside a package, the optional ones that an install leaves out, `AddComponent`, `InstallComponent` | Install service components |
-| Removing | `Remove`, the questions, the packages that were there only for others | Install service removals |
-| Places | Where each kind of package lives, the kept versions of libraries | Install service places and kept libraries |
+| Installing | `Inspect`, `Install`, the checks, the write into a new subvolume and its replacement, the questions to the broker | [Install service installing and updating](installing.md) |
+| Components | Packages inside a package, the optional ones that an install leaves out, `AddComponent`, `InstallComponent` | [Install service components](components.md) |
+| Removing | `Remove`, the questions, the packages that were there only for others | [Install service removals](removing.md) |
+| Places | Where each kind of package lives, the kept versions of libraries | [Install service places and kept libraries](places-and-kept-versions.md) |
 | Package parts | The services, the driver and the boot list, the grant list and the settings schema of a package | Install service package parts |
 | Commands | Which package owns a command, the folder of commands | Install service commands |
 | Package folder | `Open`: the files of a package, served as a folder | Install service package folder |
@@ -93,7 +93,7 @@ Every change of what is installed runs while one lock is held: `Install`, `Remov
 
 ### Asking the broker
 
-The service asks the broker's `Request` for the identity of the caller, which the service manager forwarded with the connection, and not for its own. A permission is allowed only when the answer is `ALLOWED`. A broker that cannot be connected to, an error, a call that fails, and any other decision all count as not allowed, and the method returns `ACCESS_DENIED`. `Request` has no time limit: while an administrator or a user is asked, the call waits and so does the thread of the connection. The lock for changes is never held during a question, and `Install`, `Remove`, `AddComponent` and `InstallComponent` check again after the answer, as Install service installing and updating and Install service removals describe.
+The service asks the broker's `Request` for the identity of the caller, which the service manager forwarded with the connection, and not for its own. A permission is allowed only when the answer is `ALLOWED`. A broker that cannot be connected to, an error, a call that fails, and any other decision all count as not allowed, and the method returns `ACCESS_DENIED`. `Request` has no time limit: while an administrator or a user is asked, the call waits and so does the thread of the connection. The lock for changes is never held during a question, and `Install`, `Remove`, `AddComponent` and `InstallComponent` check again after the answer, as [Install service installing and updating](installing.md#asking-and-checking-again) and [Install service removals](removing.md#questions-and-plans) describe.
 
 The text of a question is `install <packages> for every user` or `remove <name> (<id>) for every user`, with the `name` and `id` of the manifest of each package, or `write to the public folder of <id>`, or `install the component <name> (<id>)`. The reason of `Request` is a string of at most 256 bytes. A longer text cannot be sent, the call fails, and that counts as not allowed.
 
@@ -135,7 +135,7 @@ Deliberately absent: a check that an `Install` brings a newer version than the i
 
 ## Performance
 
-A call that lists or looks up installed packages reads their manifests from the root file system each time: `List` reads one for each package and the folder of commands reads one for each package of the scope at each `Open` and `ReadDirectory`. `Remove` reads the manifest of every package of every user. The update of a global library, and each change while a kept version exists, read every file of every installed package up to 64 MiB, to find the libraries that programs name (Install service places and kept libraries). A package is read through the client's node in pieces of 32768 bytes, a round trip each, and written through `Write` calls of the same size. The `Open` calls on the root node go one at a time.
+A call that lists or looks up installed packages reads their manifests from the root file system each time: `List` reads one for each package and the folder of commands reads one for each package of the scope at each `Open` and `ReadDirectory`. `Remove` reads the manifest of every package of every user. The update of a global library, and each change while a kept version exists, read every file of every installed package up to 64 MiB, to find the libraries that programs name ([Install service places and kept libraries](places-and-kept-versions.md#cleaning)). A package is read through the client's node in pieces of 32768 bytes, a round trip each, and written through `Write` calls of the same size. The `Open` calls on the root node go one at a time.
 
 ## Security considerations
 

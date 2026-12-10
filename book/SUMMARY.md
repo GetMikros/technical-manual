@@ -126,6 +126,10 @@
   - [Settings service values](user/services/settingsvc/values.md)
   - [Settings service watches](user/services/settingsvc/watches.md)
 - [Install service](user/services/pkgsvc/index.md)
+  - [Install service components](user/services/pkgsvc/components.md)
+  - [Install service installing and updating](user/services/pkgsvc/installing.md)
+  - [Install service places and kept libraries](user/services/pkgsvc/places-and-kept-versions.md)
+  - [Install service removals](user/services/pkgsvc/removing.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 
