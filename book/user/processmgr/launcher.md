@@ -7,7 +7,7 @@ description: A program starts through the Launcher interface of the process mana
 
 Every process that the process manager starts gets a `Launcher` endpoint, and asks through it for other processes: `Spawn` starts a child, `Exec` replaces the caller's program and keeps its process ID. The process manager loads the program from the namespace of the caller, builds the namespace and the arguments of the new process, sends them in a startup transfer, binds the new process's service directory, and only then lets the process run. It watches the process until it ends, keeps how it ended for its parent, and tells the parent with the signal `CHLD`.
 
-This page follows a start from the request to the record, then the end of a process and what `Wait` reports, and lists the 14 operations of the endpoint as cards. The records and the model are in [Process manager](index.md), the namespace that a process gets is in [Namespaces of a process](namespaces.md), the questions to the permission broker are in Permissions in the process manager, and the ordinals and the access policy are in the [reference](reference.md). The child's side of the transfer is in [Program start and the runtime](../runtime/index.md).
+This page follows a start from the request to the record, then the end of a process and what `Wait` reports, and lists the 14 operations of the endpoint as cards. The records and the model are in [Process manager](index.md), the namespace that a process gets is in [Namespaces of a process](namespaces.md), the questions to the permission broker are in [Permissions in the process manager](permissions.md), and the ordinals and the access policy are in the [reference](reference.md). The child's side of the transfer is in [Program start and the runtime](../runtime/index.md).
 
 ## Model
 
@@ -71,7 +71,7 @@ When the caller's app ID is `system.devicemgr` and namespaces come from the root
 
 ### The check of a named app ID
 
-`named_app` accepts `app_id` in one of these cases, and otherwise returns `ACCESS_DENIED`. The caller's record must exist, else `BAD_STATE`. Each question to the broker is asked for the caller's identity, and until the broker has answered the service manager that init asked for holds only `system.identity.set`, as Permissions in the process manager says.
+`named_app` accepts `app_id` in one of these cases, and otherwise returns `ACCESS_DENIED`. The caller's record must exist, else `BAD_STATE`. Each question to the broker is asked for the caller's identity, and until the broker has answered the service manager that init asked for holds only `system.identity.set`, as [Permissions in the process manager](permissions.md) says.
 
 - The app ID is `system.cli`, the program lies in `system/bin` of the boot image, and the caller holds `user.full_disk.access`.
 - Otherwise the caller must hold `system.identity.set`, and then:
@@ -385,7 +385,7 @@ Ordinal 12.
 | Parameters | `server` the server end of an `Elevations` channel. |
 | Rights | The caller's app ID is `system.sessionmgr`. |
 | Blocks | No. |
-| Effects | A task serves `Elevations` on `server`, as Permissions in the process manager describes. |
+| Effects | A task serves `Elevations` on `server`, as [Permissions in the process manager](permissions.md) describes. |
 
 | Error | Returned when | State after |
 |---|---|---|

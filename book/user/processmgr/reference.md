@@ -5,7 +5,7 @@ description: The process manager serves a few interfaces to init and to every pr
 
 ## Overview
 
-The interfaces that the process manager serves, the ones it calls, the startup transfer that it sends to every process, and its constants, limits and log lines. It serves `Launcher` to each process it starts, `InitBootstrap` and `ManagerBootstrap` to init, and `Elevations` to the session manager. The 14 operations of `Launcher` are cards in [Launching and ending processes](launcher.md#operations), and the cards of `Elevations` are in Permissions in the process manager. The cards below are the operations of `InitBootstrap` and `ManagerBootstrap`, the messages of `Bootstrap` that the process manager sends, and its `Bind` call. How the process manager works is in [Process manager](index.md). The ordinals and types come from the MIDL files in `midl/mikros.process` and `midl/mikros.service`, and the errors are the values of `mikros.base.Status`.
+The interfaces that the process manager serves, the ones it calls, the startup transfer that it sends to every process, and its constants, limits and log lines. It serves `Launcher` to each process it starts, `InitBootstrap` and `ManagerBootstrap` to init, and `Elevations` to the session manager. The 14 operations of `Launcher` are cards in [Launching and ending processes](launcher.md#operations), and the cards of `Elevations` are in [Permissions in the process manager](permissions.md). The cards below are the operations of `InitBootstrap` and `ManagerBootstrap`, the messages of `Bootstrap` that the process manager sends, and its `Bind` call. How the process manager works is in [Process manager](index.md). The ordinals and types come from the MIDL files in `midl/mikros.process` and `midl/mikros.service`, and the errors are the values of `mikros.base.Status`.
 
 ## Interfaces
 
@@ -53,7 +53,7 @@ The interfaces that the process manager serves, the ones it calls, the startup t
 
 The file `launcher.policy` declares one access for each operation, and xtask checks that each operation has one entry of a valid form. The process manager does not read the file, and the checks are in its code. The table says what the entry names, what the code checks, and which statuses those checks give besides the errors of a start. The exact conditions and the state after each error are in the cards of [Launching and ending processes](launcher.md#operations).
 
-A caller's identity for the broker is built from its record: its process ID, user, app ID, elevation, kernel object ID and portable checksum. A broker question is a call to the permission broker for that identity, and only the answer `Allowed` counts. It has two exceptions. Without a connection to the broker, or when the call fails, which also drops the connection, the answer is no. Until the broker has answered once, and again after a call to it failed, the service manager that init asked for holds `system.identity.set` and no other permission, and every other caller gets no. Permissions in the process manager has the connection.
+A caller's identity for the broker is built from its record: its process ID, user, app ID, elevation, kernel object ID and portable checksum. A broker question is a call to the permission broker for that identity, and only the answer `Allowed` counts. It has two exceptions. Without a connection to the broker, or when the call fails, which also drops the connection, the answer is no. Until the broker has answered once, and again after a call to it failed, the service manager that init asked for holds `system.identity.set` and no other permission, and every other caller gets no. [Permissions in the process manager](permissions.md) has the connection.
 
 | Operation | Declared | What the code checks | Statuses |
 |---|---|---|---|
@@ -256,7 +256,7 @@ The types of the wire are in the MIDL files. `SpawnRequest` has `path: string<10
 
 ## Log lines
 
-The process manager writes its own lines to the kernel log through the handle that init gave it. The lines of the namespace, volume and permission code are in the pages of [Namespaces of a process](namespaces.md) and Permissions in the process manager.
+The process manager writes its own lines to the kernel log through the handle that init gave it. The lines of the namespace, volume and permission code are in the pages of [Namespaces of a process](namespaces.md) and [Permissions in the process manager](permissions.md).
 
 | Severity | Line | When |
 |---|---|---|

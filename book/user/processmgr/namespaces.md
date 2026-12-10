@@ -9,7 +9,7 @@ The process manager builds the namespace of every process it starts: a list of e
 
 Until the root file system is published, every namespace is the boot file system as `/`, and `/dev`. From then on a namespace is built from a table of folders of the root file system, from tmpfs, and from the union, install and accounts services, and each entry is bound to the identity of the process with `Restrict`. The kind of process decides which entries it gets.
 
-The folder grants and prompts that some entries carry are in Permissions in the process manager. Starting a process, the startup transfer and the arguments are in [Launching and ending processes](launcher.md). The manifests that list entries are in [Manifests](../manifests/index.md).
+The folder grants and prompts that some entries carry are in [Permissions in the process manager](permissions.md). Starting a process, the startup transfer and the arguments are in [Launching and ending processes](launcher.md). The manifests that list entries are in [Manifests](../manifests/index.md).
 
 ## Model
 
@@ -96,7 +96,7 @@ The kind comes from the app ID the namespace is built for and the user. For a co
 - `/apps/<id>` (`READ` `WRITE` `EXECUTE`), a view with the app's `data` folder first, writable, over the installed package, read only. The `data` and `cache` folders are below the app's folder: `/users/<name>/apps/<id>` for a user, `/system/state/apps/<id>` for user 0. They are made when missing, and the three folders are owned by the user. For a user other than 0 on a system that is not live, a missing app folder is made as a subvolume of the root file system when it has subvolumes, and as a plain folder otherwise.
 - `/apps/<id>/cache` (`READ` `WRITE` `EXECUTE`), `/apps/<id>/package` (the installed package, `READ` `EXECUTE`, and `WRITE` for a local install or when the app holds `admin.apps.write`, never for a system app's base copy).
 - `/public` (`READ`), `/public/<id>` (`READ` `WRITE`, only when it exists) and `/tmp`.
-- Then the folder grants and `/volumes` (Permissions in the process manager).
+- Then the folder grants and `/volumes` ([Permissions in the process manager](permissions.md#folder-grants)).
 
 The package is the selected copy of a system app: the global package when its version is higher than the base copy's, else the base copy. Otherwise it is the global package of the ID, and when there is none, the user's own.
 
@@ -104,7 +104,7 @@ The package is the selected copy of a system app: the global package when its ve
 
 **Added to every namespace built from the root file system.**
 
-- An elevated process (admin flag not 0) gets, unless an entry has the path already, the home folder `/users/<name>` (`READ` `WRITE`, for a user other than 0) with `/users/<name>/apps` (`READ` `EXECUTE`) over it, and `/apps` (`READ`), with no check of a permission (Permissions in the process manager). An entry has the path already when the process holds full disk and `grant_entries` ran.
+- An elevated process (admin flag not 0) gets, unless an entry has the path already, the home folder `/users/<name>` (`READ` `WRITE`, for a user other than 0) with `/users/<name>/apps` (`READ` `EXECUTE`) over it, and `/apps` (`READ`), with no check of a permission ([Permissions in the process manager](permissions.md#folder-grants)). An entry has the path already when the process holds full disk and `grant_entries` ran.
 - `/volumes` (see [`/volumes`](#volumes)).
 - When the namespace has `/libraries`, for each library with kept versions an entry `/libraries/<id>`: the current version over the kept ones, newest first, `READ` `EXECUTE`. A library that cannot be merged is left out.
 - `/system/drivers` (`READ` `EXECUTE`), the union of the version's `drivers/` over the root's `drivers` subvolume, when the namespace has `/system`, no entry has that path and the union service made the view.
@@ -315,7 +315,7 @@ The app's own folder is the folder next to the file with the name without `.mika
 
 ### `/volumes`
 
-A namespace has `/volumes` in one of three ways. `system.cli` gets the directory itself (`READ` `WRITE`), with no check. Any other namespace gets a revocable view (`READ` `WRITE`) when the broker says that its process holds `user.volumes.access`, whatever the kind of process and the user. Otherwise a namespace that is built for an installed app, a portable app or a build, or a system app that has a base copy, of a user other than 0 and the greeter, gets a pending entry that asks on first use, and every other namespace has none. When the broker allows it but the view cannot be made (the union service cannot make it, or the grant was revoked meanwhile), the namespace has no `/volumes` and no pending entry. The view and the pending entry are in Permissions in the process manager.
+A namespace has `/volumes` in one of three ways. `system.cli` gets the directory itself (`READ` `WRITE`), with no check. Any other namespace gets a revocable view (`READ` `WRITE`) when the broker says that its process holds `user.volumes.access`, whatever the kind of process and the user. Otherwise a namespace that is built for an installed app, a portable app or a build, or a system app that has a base copy, of a user other than 0 and the greeter, gets a pending entry that asks on first use, and every other namespace has none. When the broker allows it but the view cannot be made (the union service cannot make it, or the grant was revoked meanwhile), the namespace has no `/volumes` and no pending entry. The view and the pending entry are in [Permissions in the process manager](permissions.md).
 
 The volumes are the instances of `device.filesystem` whose names start with `volume-`. The task that watches the process manager's directory sets the watch, lists the instances, adds each, and follows `OnInstanceAdded` and `OnInstanceRemoved`. It adds an instance by connecting to its file system with `READ` and `WRITE` and reading its label. When the connection fails it logs an error and does not try again. When the watch cannot be set the task ends and no volume is listed.
 
