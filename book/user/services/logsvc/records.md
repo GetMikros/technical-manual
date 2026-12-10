@@ -59,7 +59,7 @@ The task ends, with nothing sent to the client, when the send of an event fails:
 
 `OwnReader.Read(after, max)` is `Reader.Read` with a filter. For each call the service does these steps.
 
-1. It connects to `mikros.packages.Installer` through the duplicate of its directory handle and calls `List` page after page, from the empty name, 64 packages to a page, until a page is empty or a call fails. It keeps the `id` of each package whose `owner` is the app ID of the client. A connection to the install service starts it when it is not running (Install service). When it cannot connect, no package counts, and when a call fails, the packages read so far count.
+1. It connects to `mikros.packages.Installer` through the duplicate of its directory handle and calls `List` page after page, from the empty name, 64 packages to a page, until a page is empty or a call fails. It keeps the `id` of each package whose `owner` is the app ID of the client. A connection to the install service starts it when it is not running ([Install service](../pkgsvc/index.md)). When it cannot connect, no package counts, and when a call fails, the packages read so far count.
 2. It takes the window: at most `max` records, with `max` cut to 32, after `after`, as `Reader.Read` does.
 3. It keeps the records of the window whose app ID is the client's app ID or the `id` of a package that it kept, and replies with them.
 

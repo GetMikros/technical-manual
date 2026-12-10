@@ -5,7 +5,7 @@ description: The administrator protocol of the settings service, mikros.settings
 
 ## Overview
 
-`mikros.settings.Admin` lets a holder of `system.settings.manage` read the keys of every owner, change the values of the system layers, change the system defaults, read schemas and translations, and get the catalog. The service manager checks the permission once, when it connects a client, and the service does not check it again. A change of a protected key or of the defaults also asks the permission broker for `admin.settings.write`, once for each call and before anything is written. The service is [Settings service](index.md), the errors are the `SettingsError` values that [its reference](reference.md#errors) lists, and the other pages say how [values](values.md), schemas, [the catalog](catalog.md) and [watches](watches.md) work.
+`mikros.settings.Admin` lets a holder of `system.settings.manage` read the keys of every owner, change the values of the system layers, change the system defaults, read schemas and translations, and get the catalog. The service manager checks the permission once, when it connects a client, and the service does not check it again. A change of a protected key or of the defaults also asks the permission broker for `admin.settings.write`, once for each call and before anything is written. The service is [Settings service](index.md), the errors are the `SettingsError` values that [its reference](reference.md#errors) lists, and the other pages say how [values](values.md), [schemas](schemas.md), [the catalog](catalog.md) and [watches](watches.md) work.
 
 ## Model
 
@@ -268,7 +268,7 @@ Ordinal 9.
 
 | Field | Value |
 |---|---|
-| Parameters | `owner` and a language `tag`. The reply is a memory object with the translation of that language for the ids of the owner, as Settings service schemas says. |
+| Parameters | `owner` and a language `tag`. The reply is a memory object with the translation of that language for the ids of the owner, as [Settings service schemas](schemas.md#translations-and-getl10n) says. |
 | Access | As `Get`. |
 | Effects | A memory object for each call. |
 

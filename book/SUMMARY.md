@@ -121,8 +121,11 @@
   - [Reference](user/services/settingsvc/reference.md)
   - [Settings service administrator protocol](user/services/settingsvc/admin.md)
   - [Settings service catalog](user/services/settingsvc/catalog.md)
+  - [Settings service generations](user/services/settingsvc/generations.md)
+  - [Settings service schemas](user/services/settingsvc/schemas.md)
   - [Settings service values](user/services/settingsvc/values.md)
   - [Settings service watches](user/services/settingsvc/watches.md)
+- [Install service](user/services/pkgsvc/index.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 

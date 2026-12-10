@@ -5,7 +5,7 @@ description: How the settings service layers, resolves, changes and limits the v
 
 ## Overview
 
-The settings service keeps values in layers and answers each `Get` with the first layer that holds a valid value. An app reaches only its own keys, through `mikros.settings.Preferences`. The rules here are those of the `engine` module of the `mikros-prefs` package, which the service links, and of the checks of `mikros-schema`. [Settings service](index.md) describes the service, Settings service schemas where the schema of a key comes from, [Settings service watches](watches.md) how a change is told, and the [reference](reference.md) the methods with their errors. An administrator reads and changes the same layers through [the administrator protocol](admin.md).
+The settings service keeps values in layers and answers each `Get` with the first layer that holds a valid value. An app reaches only its own keys, through `mikros.settings.Preferences`. The rules here are those of the `engine` module of the `mikros-prefs` package, which the service links, and of the checks of `mikros-schema`. [Settings service](index.md) describes the service, [Settings service schemas](schemas.md) where the schema of a key comes from, [Settings service watches](watches.md) how a change is told, and the [reference](reference.md) the methods with their errors. An administrator reads and changes the same layers through [the administrator protocol](admin.md).
 
 ## Model
 
@@ -23,7 +23,7 @@ A full key is an owner, `/` and a path. The owner of the keys that a client sees
 | System value | The `system` part of the store | `SYSTEM` | `Admin.Set` for a key of scope system |
 | Schema default | The schema | `DEFAULT` | Nothing |
 
-A key of scope user resolves in the order transient, user value, system default, schema default. A key of scope system resolves to its system value, else its schema default. A stored value that does not pass the check of its setting, for example after a schema changed its bounds, counts as absent and the lookup goes on. The engine logs `the stored value of KEY is not valid: ignored` once for each user and key. The checks of a value are in Settings service schemas.
+A key of scope user resolves in the order transient, user value, system default, schema default. A key of scope system resolves to its system value, else its schema default. A stored value that does not pass the check of its setting, for example after a schema changed its bounds, counts as absent and the lookup goes on. The engine logs `the stored value of KEY is not valid: ignored` once for each user and key. The checks of a value are in [Settings service schemas](schemas.md#value-checks).
 
 ### Apps without a schema
 

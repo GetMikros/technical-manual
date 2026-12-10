@@ -5,7 +5,7 @@ description: How the settings service tracks watches and tells watchers of chang
 
 ## Overview
 
-A connection on `Preferences` or `Admin` opens watches on key prefixes. The service sends each watcher an `OnChanged` event when the value of a key under its prefix changes, when a transient value ends, when a default changes, and when a schema is registered or removed. The state is the `State` of the `service` module of the `settingsvc` package, which keeps the connections, the lost events and the catalog announcements, and the `Watches` of the `watch` module of `mikros-prefs`, which keeps who watches what. [Settings service values](values.md) describes how a change is made, Settings service schemas how a schema changes, and [Settings service catalog](catalog.md) the other event, `OnCatalogChanged`. The reference has the cards of [`Preferences.Watch`](reference.md#preferenceswatch) and of `OnChanged`.
+A connection on `Preferences` or `Admin` opens watches on key prefixes. The service sends each watcher an `OnChanged` event when the value of a key under its prefix changes, when a transient value ends, when a default changes, and when a schema is registered or removed. The state is the `State` of the `service` module of the `settingsvc` package, which keeps the connections, the lost events and the catalog announcements, and the `Watches` of the `watch` module of `mikros-prefs`, which keeps who watches what. [Settings service values](values.md) describes how a change is made, [Settings service schemas](schemas.md) how a schema changes, and [Settings service catalog](catalog.md) the other event, `OnCatalogChanged`. The reference has the cards of [`Preferences.Watch`](reference.md#preferenceswatch) and of `OnChanged`.
 
 ## Model
 

@@ -5,7 +5,7 @@ description: Every method and event of mikros.settings.Preferences and Registry 
 
 ## Overview
 
-The settings service serves `mikros.settings.Preferences` (7 methods and 1 event) and `mikros.settings.Registry` (3 methods) on the connections that the service manager forwards, and `mikros.settings.Admin` (13 methods and 2 events), whose cards are on [the administrator page](admin.md). [Settings service](index.md) describes the service. The pages on [values](values.md), schemas, [the catalog](catalog.md), [watches](watches.md) and generations describe how it works. The ordinal of a method is the number after `@` in its MIDL file.
+The settings service serves `mikros.settings.Preferences` (7 methods and 1 event) and `mikros.settings.Registry` (3 methods) on the connections that the service manager forwards, and `mikros.settings.Admin` (13 methods and 2 events), whose cards are on [the administrator page](admin.md). [Settings service](index.md) describes the service. The pages on [values](values.md), [schemas](schemas.md), [the catalog](catalog.md), [watches](watches.md) and [generations](generations.md) describe how it works. The ordinal of a method is the number after `@` in its MIDL file.
 
 The methods return the value of `SettingsError` that this page lists under Errors, not a `mikros.base.Status`. A connection that the service manager cannot make fails before the service sees it, as [the service directory](../../servicemgr/directory.md) says. In the rows `Access`, `public` is the policy of the method: any process that connects may call it, and the service looks at the app ID and the user of the identity that the service manager forwarded with the connection. A `Value` that holds a member that this version does not know is refused with `INVALID_VALUE` wherever a request carries one. A write that fails returns `NO_SPACE` or `UNAVAILABLE`, and the stored values are then as before.
 
@@ -176,7 +176,7 @@ Ordinal 1.
 |---|---|
 | Parameters | `owner`, the app ID or package ID. `user`, a user ID, or `ALL_USERS` for every user. `files`, at most 64 files that each have a `name` of at most 64 bytes, a memory object `data` and its `size`. The file `settings.yaml` is the schema, and each `l10n/TAG.yaml` is a translation. `name` and `icon`, those of the package's manifest. |
 | Access | The app ID of the caller is `system.pkgsvc`. Policy file: `data-dependent:settingsvc::service::registry::caller`. A caller whose app ID is neither that nor `system.accountsvc` has its connection closed with no reply. |
-| Effects | The schema for `owner` and `user` is replaced in one durable change, as Settings service schemas says. For every user the version of the catalog grows by 1. The watchers and the administrators are told. |
+| Effects | The schema for `owner` and `user` is replaced in one durable change, as [Settings service schemas](schemas.md#registering-a-schema) says. For every user the version of the catalog grows by 1. The watchers and the administrators are told. |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -196,7 +196,7 @@ Ordinal 2.
 |---|---|
 | Parameters | `owner` and `user` as for `RegisterSchema`. `keep_values`, to keep the user values of the owner. |
 | Access | The app ID of the caller is `system.pkgsvc`. The policy file and the closing of other connections are as for `RegisterSchema`. |
-| Effects | The registration is removed, and unless `keep_values` is true so are the user values under `OWNER/`, of every user for `ALL_USERS` and else of that user. A generation is written even when nothing was registered. For every user, the version of the catalog grows by 1 and the base copy of the owner is read again, as Settings service schemas says. |
+| Effects | The registration is removed, and unless `keep_values` is true so are the user values under `OWNER/`, of every user for `ALL_USERS` and else of that user. A generation is written even when nothing was registered. For every user, the version of the catalog grows by 1 and the base copy of the owner is read again, as [Settings service schemas](schemas.md#removing-a-schema-and-a-user) says. |
 
 | Error | Returned when | State after |
 |---|---|---|
@@ -266,13 +266,13 @@ Ordinal 3.
 | Maintenance tick | 1 s, never below 50 ms | Expiry, resend of lost events, announcements | |
 | Stop poll | 100 ms | `TERM` | |
 
-The limits of a schema file and of the root pages are in Settings service schemas, those of the catalog in [Settings service catalog](catalog.md#what-the-catalog-holds).
+The limits of a schema file and of the root pages are in [Settings service schemas](schemas.md#limits-of-a-file), those of the catalog in [Settings service catalog](catalog.md#what-the-catalog-holds).
 
 ### Files
 
 | Path | Rights | Holds |
 |---|---|---|
-| `/system/state/settingsvc` | read and write | The generations and the version file (Settings service generations). |
+| `/system/state/settingsvc` | read and write | The generations and the version file ([Settings service generations](generations.md)). |
 | `/system/share/settings` | read | `pages.yaml`, `OWNER.yaml` for each first-party owner, and `l10n/TAG.yaml`. |
 | `/system/apps/APP` | read | `settings.yaml`, `l10n/TAG.yaml` and `manifest.yaml` of the base copy of a system app. |
 

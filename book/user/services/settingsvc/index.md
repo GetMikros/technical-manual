@@ -7,7 +7,7 @@ description: The settings service keeps the preferences of apps and the system s
 
 The settings service, `settingsvc`, keeps the values that apps and the system settings hold, in layers, in the state folder `/system/state/settingsvc`, and serves them. It serves `mikros.settings.Preferences` to every app, `mikros.settings.Registry` to the install service and the accounts service only, and `mikros.settings.Admin` to holders of `system.settings.manage`. It takes the schemas that declare the settings from the system image, from the registry and from the base copies of system apps, builds the catalog of them for the Settings app, and tells watchers of changes.
 
-It depends on the [service manager](../../servicemgr/index.md), which starts it and forwards each connection with the identity of the client, on the [permission broker](../permbroker/index.md), which it asks before it applies a protected change, and on the [log service](../logsvc/index.md). The install service registers the schemas of packages. Generations describes the files, [values](values.md) the layers and limits, schemas the schema files and the registry, [the catalog](catalog.md) its build and version, [watches](watches.md) the events, [the administrator protocol](admin.md) the changes that ask the broker, and the [reference](reference.md) the methods of `Preferences` and `Registry` with the types, limits and log lines.
+It depends on the [service manager](../../servicemgr/index.md), which starts it and forwards each connection with the identity of the client, on the [permission broker](../permbroker/index.md), which it asks before it applies a protected change, and on the [log service](../logsvc/index.md). The [install service](../pkgsvc/index.md) registers the schemas of packages. [Generations](generations.md) describes the files, [values](values.md) the layers and limits, [schemas](schemas.md) the schema files and the registry, [the catalog](catalog.md) its build and version, [watches](watches.md) the events, [the administrator protocol](admin.md) the changes that ask the broker, and the [reference](reference.md) the methods of `Preferences` and `Registry` with the types, limits and log lines.
 
 ## Model
 
@@ -15,8 +15,8 @@ It depends on the [service manager](../../servicemgr/index.md), which starts it 
 
 | State | Where | Page |
 |---|---|---|
-| The values of the layers: the defaults, the system values and the values of each user | The store in memory, and a generation of it on disk | [Values](values.md), Generations |
-| The schemas, their translations, and the root pages | The engine's table of owners, from files and from the store | Schemas |
+| The values of the layers: the defaults, the system values and the values of each user | The store in memory, and a generation of it on disk | [Values](values.md), [Generations](generations.md) |
+| The schemas, their translations, and the root pages | The engine's table of owners, from files and from the store | [Schemas](schemas.md) |
 | The catalog, its version and its message | The engine and `State`, with the file `catalog.version` | [Catalog](catalog.md) |
 | Transient values | The engine, until they expire | [Values](values.md#transient-values) |
 | Connections, watches, lost events, the versions told to administrators | `State` | [Watches](watches.md) |
@@ -68,7 +68,7 @@ flowchart TD
     J -- "the Provider channel closes" --> K["Exit with success"]
 ```
 
-The service holds `TERM` as its first act, so the signal stays pending for the stop task and does not end the process wherever it is. The file loads are in Settings service schemas, the choice of the version in [Settings service catalog](catalog.md#the-version) and the recovery in Settings service generations. The start reads no clock, waits for no other service, and connects to the broker only for the first protected change. It serves requests only after the whole start has finished, because one thread does both.
+The service holds `TERM` as its first act, so the signal stays pending for the stop task and does not end the process wherever it is. The file loads are in [Settings service schemas](schemas.md#loading-at-start), the choice of the version in [Settings service catalog](catalog.md#the-version) and the recovery in [Settings service generations](generations.md#opening-the-folder). The start reads no clock, waits for no other service, and connects to the broker only for the first protected change. It serves requests only after the whole start has finished, because one thread does both.
 
 For each `Provider.Connect` the service starts one task that serves the connection until it closes. A `Registry` task ends at once for a caller that is not allowed, which drops the connection.
 
@@ -114,14 +114,14 @@ Deliberately absent: a time limit on the broker's answer, a limit on the number 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
 | The state folder cannot be opened | It cannot be made, or listing it fails | The service logs an error and runs with an empty store that cannot be written. Every durable change fails with `UNAVAILABLE`. No schema, page or translation is loaded, so no app has a declared key and each holds text only, as an app without a schema does. A random version is used. | Restart the service. |
-| No generation verifies | Damaged files, or none | The store is empty, and the registered schemas are gone (Generations). | Install the packages again. |
+| No generation verifies | Damaged files, or none | The store is empty, and the registered schemas are gone ([Generations](generations.md#failure-modes)). | Install the packages again. |
 | A write fails | Disk full, read-only, or an I/O error | The change returns `NO_SPACE` or `UNAVAILABLE`. | Repeat later. |
 | The broker cannot be reached | It is not running, or its channel failed | A protected change returns `UNAVAILABLE`, and the next call tries to connect again. | Start the broker. |
 | The broker does not allow | The administrator or the session manager refused | The change returns `DENIED`. | Ask again. |
 | The broker does not answer | A question stays open | The `Admin` connection that asked serves nothing else. Other connections work. | Close the connection. |
 | The process ends | A panic, `TERM`, or a crash | Every connection closes, and the manager starts it again, up to five times in 60 seconds. After that the state is `FAILED`, and `ServiceControl.Start` starts it. | The client library connects again. |
 | An event is not queued | A client's channel refuses it | The watch is marked lost and resent at the next tick ([Watches](watches.md#lost-events)). | Automatic. |
-| A schema file is not valid | A package or the image has an error in it | The file is ignored and logged, at start, and refused at registration (Schemas). | Correct it. |
+| A schema file is not valid | A package or the image has an error in it | The file is ignored and logged, at start, and refused at registration ([Schemas](schemas.md#what-is-checked)). | Correct it. |
 | A memory object cannot be made | The kernel has no memory for the reply | `GetSchema`, `GetL10n` and `GetCatalog` return `NO_RESOURCES`. | Repeat. |
 
 ## Performance
