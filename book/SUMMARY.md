@@ -104,6 +104,8 @@
   - [Supervising drivers](user/services/devicemgr/supervision.md)
   - [Volumes and removable disks](user/services/devicemgr/volumes.md)
 - [The time service](user/services/timesvc/index.md)
+  - [Reference](user/services/timesvc/reference.md)
+- [The boot attempts service](user/services/bootsvc/index.md)
 
 ---
 

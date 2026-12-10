@@ -9,13 +9,13 @@ description: The time service keeps UTC as the monotonic clock plus an offset in
 
 At start the offset makes UTC at monotonic time 0 the boot time of the platform information. When a real-time clock driver publishes `device.rtc`, UTC comes from it, unless `SetUtc` set the time first, and setting the time writes it back. When the root file system is published, the service reads there whether the clock keeps local time and which time zone the system has.
 
-It depends on the service directory, on the permission broker for the permission to set the time, on the instance `root` of `device.filesystem` and the first instance of `device.rtc`, which [the device manager](../devicemgr/index.md) registers for drivers, and on the log service. The time reference lists the cards, the layout of the page, the files and the limits. Its callers in the tree are the process manager, which fetches the page for the startup of every process, the C library, `tmpfs`, the FAT file system library and the `date` program.
+It depends on the service directory, on the permission broker for the permission to set the time, on the instance `root` of `device.filesystem` and the first instance of `device.rtc`, which [the device manager](../devicemgr/index.md) registers for drivers, and on the log service. [The time reference](reference.md) lists the cards, the layout of the page, the files and the limits. Its callers in the tree are the process manager, which fetches the page for the startup of every process, the C library, `tmpfs`, the FAT file system library and the `date` program.
 
 ## Model
 
 ### The time page
 
-The page is a memory object of 4096 bytes that the service maps read and write into itself. It holds a sequence number, a version, and the offset of UTC from the monotonic clock in nanoseconds. UTC is the monotonic time plus the offset, with a saturating sum. A writer makes the sequence odd while it changes the offset, so a reader that sees an odd sequence, or a different one before and after, reads again. The handles that `GetTimePage` gives have `DUPLICATE`, `TRANSFER`, `READ`, `MAP` and `INSPECT`, and no `WRITE`. The time reference has the layout.
+The page is a memory object of 4096 bytes that the service maps read and write into itself. It holds a sequence number, a version, and the offset of UTC from the monotonic clock in nanoseconds. UTC is the monotonic time plus the offset, with a saturating sum. A writer makes the sequence odd while it changes the offset, so a reader that sees an odd sequence, or a different one before and after, reads again. The handles that `GetTimePage` gives have `DUPLICATE`, `TRANSFER`, `READ`, `MAP` and `INSPECT`, and no `WRITE`. [The time reference](reference.md#the-time-page) has the layout.
 
 ### Where the offset comes from
 
@@ -162,7 +162,7 @@ Deliberately absent: slewing and leap seconds, a network time source, a second c
 
 ## Failure modes
 
-The exact state after each call is in the error tables of the reference.
+The exact state after each call is in the error tables of the [reference](reference.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
