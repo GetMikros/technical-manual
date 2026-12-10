@@ -98,7 +98,10 @@
   - [Devices and binding](user/services/devicemgr/devices.md)
   - [The driver channel](user/services/devicemgr/driver-channel.md)
   - [Published services and device names](user/services/devicemgr/publishing.md)
+  - [Removing devices and shutting down](user/services/devicemgr/shutdown.md)
+  - [The root partition and storage profiles](user/services/devicemgr/storage.md)
   - [Supervising drivers](user/services/devicemgr/supervision.md)
+  - [Volumes and removable disks](user/services/devicemgr/volumes.md)
 
 ---
 

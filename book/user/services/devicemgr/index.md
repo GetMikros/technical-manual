@@ -7,7 +7,7 @@ description: The device manager keeps the tree of devices, binds and supervises 
 
 `devicemgr` keeps the tree of the devices of the machine. It adds the root devices that the platform information and the ACPI tables name, binds a driver from the driver manifests to each device that one matches, starts each driver as a process through the process manager, and supervises it. A driver adds the devices below its own, asks for the resources of its hardware, and publishes services, which the device manager registers in the service directory under the names of the devices.
 
-It serves `mikros.driver.Removal`, `mikros.driver.Shutdown`, `mikros.driver.RootDrivers`, `mikros.driver.Devices` and the volumes protocol to the processes that connect through the directory, and `mikros.driver.DeviceManager` to each driver on a channel of its own. It depends on the [process manager](../../processmgr/launcher.md) to spawn and end the drivers, on the permission broker, on the registrar of the [service manager](../../servicemgr/directory.md#registering-instances), and on the root resource that init gave the service manager. [Devices and binding](devices.md), [The boot framebuffer](boot-framebuffer.md), [Supervising drivers](supervision.md), [The driver channel](driver-channel.md), [Published services and device names](publishing.md), The root partition and storage profiles, Volumes and removable disks and Removing devices and shutting down describe the parts, and the reference lists the cards of the protocols that it serves for other processes and its limits.
+It serves `mikros.driver.Removal`, `mikros.driver.Shutdown`, `mikros.driver.RootDrivers`, `mikros.driver.Devices` and the volumes protocol to the processes that connect through the directory, and `mikros.driver.DeviceManager` to each driver on a channel of its own. It depends on the [process manager](../../processmgr/launcher.md) to spawn and end the drivers, on the permission broker, on the registrar of the [service manager](../../servicemgr/directory.md#registering-instances), and on the root resource that init gave the service manager. [Devices and binding](devices.md), [The boot framebuffer](boot-framebuffer.md), [Supervising drivers](supervision.md), [The driver channel](driver-channel.md), [Published services and device names](publishing.md), [The root partition and storage profiles](storage.md), [Volumes and removable disks](volumes.md) and [Removing devices and shutting down](shutdown.md) describe the parts, and the reference lists the cards of the protocols that it serves for other processes and its limits.
 
 ## Model
 
@@ -23,9 +23,9 @@ A device has an ID, a name, hardware IDs, properties, a parent, resources and th
 | The drivers of the valid manifests | `Manager.drivers` | [Devices and binding](devices.md#binding-a-driver) |
 | The supervisor of each bound device | One task for each | [Supervising drivers](supervision.md) |
 | The service IDs and device names given in this boot | `ServiceIds`, `Names` | [Published services and device names](publishing.md) |
-| The choice of the root partition, and the profiles | `Profiles` | The root partition and storage profiles |
-| Which volumes are mounted, and the volumes that an eject removed | `volumes::State` | Volumes and ejecting |
-| The kind of the next shutdown | `power_off` | Removing devices and shutting down |
+| The choice of the root partition, and the profiles | `Profiles` | [The root partition and storage profiles](storage.md) |
+| Which volumes are mounted, and the volumes that an eject removed | `volumes::State` | [Volumes and ejecting](volumes.md) |
+| The kind of the next shutdown | `power_off` | [Removing devices and shutting down](shutdown.md) |
 | Memory ranges: firmware, reserved, ACPI and device memory | `Manager` | [Devices and binding](devices.md#what-a-driver-may-map) |
 
 ### The protocols it serves
@@ -153,8 +153,8 @@ The exact state after each call is in the error tables of the reference and of [
 | No broker | The connection at start was refused | Every driver start fails with "there is no permission broker". `Eject` and `Mount` reply `ACCESS_DENIED`. | The next boot. |
 | No registrar | The connection at start was refused | `PublishService` replies `BAD_STATE`, and `Unregister` is skipped. | The next boot. |
 | A driver does not start, ends, or declines its device | The causes are in [Supervising drivers](supervision.md#failure-modes) | The device keeps its driver, restarts it, or fails | As that page says |
-| The root partition is not chosen | See The root partition and storage profiles | The partition drivers that waited start, and no partition is the root | As that page says |
-| A shutdown is slow | See Removing devices and shutting down | The service manager may end the device manager before it prepares the ACPI server | As that page says |
+| The root partition is not chosen | See [The root partition and storage profiles](storage.md#failure-modes) | The partition drivers that waited start, and no partition is the root | As that page says |
+| A shutdown is slow | See [Removing devices and shutting down](shutdown.md#failure-modes) | The service manager may end the device manager before it prepares the ACPI server | As that page says |
 
 ## Security considerations
 

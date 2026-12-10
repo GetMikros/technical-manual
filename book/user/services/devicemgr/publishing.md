@@ -7,7 +7,7 @@ description: How the device manager registers the services that drivers publish 
 
 A driver offers a service by publishing a `Provider` channel and a class. The device manager registers that provider with the service manager's registrar as instances of the protocol `device.<class>`, so that a client reaches the driver through the directory with an instance name. One publication gives an instance under a number, one under a device name such as `storage0`, and for a file system partition more under the names of the partition. The device manager also serves `mikros.driver.Devices`, which lists the named instances.
 
-It registers as a privileged caller of the [registrar](../../servicemgr/directory.md#registering-instances) and keeps what each start of a driver registered, to remove it when the driver ends. [The driver channel](driver-channel.md#devicemanagerpublishservice) has the card of `PublishService`, The root partition and storage profiles the choice of the root partition, and Volumes and removable disks what the `volume-` names mean.
+It registers as a privileged caller of the [registrar](../../servicemgr/directory.md#registering-instances) and keeps what each start of a driver registered, to remove it when the driver ends. [The driver channel](driver-channel.md#devicemanagerpublishservice) has the card of `PublishService`, [The root partition and storage profiles](storage.md) the choice of the root partition, and [Volumes and removable disks](volumes.md) what the `volume-` names mean.
 
 ## Model
 
@@ -47,7 +47,7 @@ For a `filesystem` service of a device that has the property `partition_guid`, t
 | `esp` | The device is the boot's EFI system partition. |
 | `volume-<guid>` | The device is not the root partition, and either it is not the boot's EFI system partition and has no property `no_automount` with the value `true`, or a mount asked for this volume. |
 
-A `subvolumes` service gets the aliases that start with `partuuid-` and `root`, as instances of `device.subvolumes`. A file system without the property gets no alias. The storage page decides which device is the root partition and the EFI system partition.
+A `subvolumes` service gets the aliases that start with `partuuid-` and `root`, as instances of `device.subvolumes`. A file system without the property gets no alias. [The storage page](storage.md#the-boot-disk-and-the-partitions-it-has) decides which device is the root partition and the EFI system partition.
 
 ## Behavior
 
@@ -59,7 +59,7 @@ A `subvolumes` service gets the aliases that start with `partuuid-` and `root`, 
 2. The device name. A failure is logged: "naming {protocol} {name} for device {id} failed". The name is recorded only when it succeeds.
 3. Each alias, in the order of the table. A failure is logged: "publishing {protocol} {alias} for device {id} failed". A `volume-` alias that succeeds is noted as mounted.
 
-Each success is logged, as "published {protocol} {instance} for device {id}" or "named ... " for the device name, and kept in the list of this start of the driver. When a `filesystem` service of the root partition was published, the device manager starts a task that connects to it by its service ID and reads the storage profiles, as the storage page describes.
+Each success is logged, as "published {protocol} {instance} for device {id}" or "named ... " for the device name, and kept in the list of this start of the driver. When a `filesystem` service of the root partition was published, the device manager starts a task that connects to it by its service ID and reads the storage profiles, as [the storage page](storage.md#the-cache-property) describes.
 
 ```mermaid
 flowchart TD

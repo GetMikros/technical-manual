@@ -18,7 +18,7 @@ A device that a driver adds is described in [The driver channel](driver-channel.
 | `id` | A number from 1, given in the order of addition and never reused in a boot. |
 | `name` | At most 64 bytes. A root device has the name that the device manager gives it. Any other device has the name that its parent's driver gave. |
 | `hardware_ids` | At most 16 strings of at most 128 bytes, from the most specific to the least. A driver is chosen by them. |
-| `properties` | At most 32 pairs of strings, a key of at most 64 bytes and a value of at most 256. The device manager adds some of its own: `cache`, `boot_esp`, `system` and `live`, which the storage page describes, and the framebuffer's. |
+| `properties` | At most 32 pairs of strings, a key of at most 64 bytes and a value of at most 256. The device manager adds some of its own: `cache`, `boot_esp`, `system` and `live`, which [the storage page](storage.md) describes, and the framebuffer's. |
 | `parent` | The ID of the device whose driver added it. None for a root device. |
 | `resources` | At most 16 resource handles that the adder gave. The device manager keeps them for the life of the device. |
 | `driver` | The name of the bound driver, from `Manager.drivers`. |

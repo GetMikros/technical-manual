@@ -64,7 +64,7 @@ The check runs when `Start` replied with success or with an error, and not when 
 
 ### Taking the framebuffer from the root device
 
-Before a driver of the kind `normal` starts for a device, the device manager looks at the device's `MMIO` resources. When one resource covers the whole framebuffer, from its base for its size, and a device with the hardware ID `platform:boot-framebuffer` that is not the device itself and is not being removed exists, the device manager removes that device first. Removing it stops its driver, as Removing devices and shutting down describes, so the framebuffer's memory is free for the new driver. A `fallback` driver starts without this step.
+Before a driver of the kind `normal` starts for a device, the device manager looks at the device's `MMIO` resources. When one resource covers the whole framebuffer, from its base for its size, and a device with the hardware ID `platform:boot-framebuffer` that is not the device itself and is not being removed exists, the device manager removes that device first. Removing it stops its driver, as [Removing devices and shutting down](shutdown.md#removing-a-device) describes, so the framebuffer's memory is free for the new driver. A `fallback` driver starts without this step.
 
 ### Releasing the console
 

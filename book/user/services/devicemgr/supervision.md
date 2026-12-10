@@ -7,13 +7,13 @@ description: How the device manager starts the driver bound to a device through 
 
 One task, the supervisor, runs for each device that has a bound driver. It registers the driver's permissions with the broker, spawns the driver as a process, calls `Start` on its `Driver` channel, waits for the process to end, and starts it again when it ended without being stopped. It stops after a limit of restarts, when the driver declines its device, and when the device is removed, ejected or taken over.
 
-It uses the [process manager's launcher](../../processmgr/launcher.md) to spawn and signal drivers, the permission broker for the permissions of a driver, and the driver of the parent device for the bus channel of a child. [Devices and binding](devices.md) describes the device and its binding, [The driver channel](driver-channel.md) the channel that the driver talks back on, and Removing devices and shutting down the removal.
+It uses the [process manager's launcher](../../processmgr/launcher.md) to spawn and signal drivers, the permission broker for the permissions of a driver, and the driver of the parent device for the bus channel of a child. [Devices and binding](devices.md) describes the device and its binding, [The driver channel](driver-channel.md) the channel that the driver talks back on, and [Removing devices and shutting down](shutdown.md) the removal.
 
 ## Model
 
 ### What a supervisor keeps
 
-A supervisor task has the device ID and a list of the times of its restarts. Everything else is in the record of the device in the `Manager`: the process ID, the `Driver` client, `starts`, `removing`, `stopped`, `taken_over` and `failed`. The supervisors start with the device manager for the root devices that are bound, for each device that a driver adds and binds, for the devices that the root drivers bind, for the device that the boot framebuffer's fallback adds, after a mount that restarts a stopped driver, and for the root candidates that waited for the root partition, as the storage page says.
+A supervisor task has the device ID and a list of the times of its restarts. Everything else is in the record of the device in the `Manager`: the process ID, the `Driver` client, `starts`, `removing`, `stopped`, `taken_over` and `failed`. The supervisors start with the device manager for the root devices that are bound, for each device that a driver adds and binds, for the devices that the root drivers bind, for the device that the boot framebuffer's fallback adds, after a mount that restarts a stopped driver, and for the root candidates that waited for the root partition, as [the storage page](storage.md) says.
 
 ### The process of a driver
 
@@ -61,7 +61,7 @@ The steps, in order. A failure before the spawn is logged as "driver {name} for 
 6. `spawn` fails with a reason before it spawns when the driver is installed and lists `dma` while no IOMMU isolates DMA, when there is no broker, when `GrantSystem` fails, when the priority is above 31 or there is no `PRIORITY` resource to make it from, when the framebuffer is missing, and when the arguments cannot be made. `Spawn` failing gives "Spawn failed" with its status.
 7. The process ID and the client are kept in the device. When the device is removed meanwhile, the process is killed and the supervisor ends.
 8. The `DeviceManager` channel is made and a task serves it from now until the driver's side closes. `starts` is incremented, and the task `forget_kept` is spawned with a deadline `READD_LIMIT` (10 s) ahead.
-9. `Start` is called and waited for, without a time limit. When it returns, the choice of the root partition is told that this driver replied, as the storage page says, and the boot framebuffer's fallback runs for a success or an error.
+9. `Start` is called and waited for, without a time limit. When it returns, the choice of the root partition is told that this driver replied, as [the storage page](storage.md#when-the-root-partition-is-chosen) says, and the boot framebuffer's fallback runs for a success or an error.
 
 ### What `Start` gives
 
@@ -81,7 +81,7 @@ The supervisor waits for the signal `TERMINATED` on the process, reads its exit 
 
 | Flag | Effect |
 |---|---|
-| `stopped` and not `removing` | "stopped driver {name} for device {id}, whose volume is ejected". The supervisor ends. The driver is not started again until a mount asks, as Volumes and removable disks says. |
+| `stopped` and not `removing` | "stopped driver {name} for device {id}, whose volume is ejected". The supervisor ends. The driver is not started again until a mount asks, as [Volumes and removable disks](volumes.md#mounting) says. |
 | `removing` | "stopped driver {name} for device {id}". The supervisor ends. |
 | `taken_over` | The flag is cleared, the restart history is cleared, and the loop starts again with the driver that is bound now. |
 | None | The end is logged as an error with the code and the signal, or without them when they cannot be read, and the restart rules below apply. |
@@ -116,7 +116,7 @@ A kept child that the new driver has not added `READD_LIMIT` after its `Start` b
 
 When the root file system's drivers arrive, `RootAvailable` finds the devices whose running driver is a `fallback` driver and for which `choose` now gives a `normal` one. The reply does not wait for this. For each such device a task does these steps.
 
-1. Remove the devices below it, each with the removal of Removing devices and shutting down, with the limit of 5 s for each driver.
+1. Remove the devices below it, each with the removal of [Removing devices and shutting down](shutdown.md#removing-a-device), with the limit of 5 s for each driver.
 2. Bind the normal driver, set `taken_over`, and log "driver {normal} takes over device {id}, {name}, from driver {old}".
 3. Stop the old driver: `Stop`, waited for up to 5 s, then a kill.
 
@@ -153,7 +153,7 @@ Deliberately absent: a pause or a growing delay between restarts, a time limit o
 | `ConnectChild` fails | The parent has no driver client, the parent's driver returns an error or its channel closes | The device fails. | None until the next boot. |
 | The driver declines | `Start` replied with an error | The process is killed, the device fails, its children are removed. | None. |
 | The driver ends again and again | Five ends within 60 s | The device fails and its children are removed. | None. |
-| `Start` never replies | The driver does not answer and does not end | The supervisor waits for ever. The root partition's choice may wait for it, as the storage page says. | The removal of the device kills it. |
+| `Start` never replies | The driver does not answer and does not end | The supervisor waits for ever. The root partition's choice may wait for it, as [the storage page](storage.md#failure-modes) says. | The removal of the device kills it. |
 | A kill fails | The launcher refuses | A line, and the process stays. A removal goes on and drops the device. | None. |
 | The child is not added again | The restarted driver does not add it within 10 s | The child and its devices are removed. | None. |
 

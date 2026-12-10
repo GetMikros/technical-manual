@@ -44,7 +44,7 @@ Ordinal 1.
 | Parameters | `name`, the hardware IDs, the properties and the resources of a new device below the caller. A `Property` has a `key` and a `value`. |
 | Access | None beyond the channel. The new device's parent is the caller. Policy file: `public`. |
 | Blocks | While the storage profiles are read, for a device with the hardware ID `storage:disk` or `storage:partition`: one read of `config/storage/profiles.yaml` of the root file system. |
-| Effects | A new device with the next ID is added, A disk or a partition gets the property `cache`, and the boot's EFI system partition the property `boot_esp`, as the storage page describes. The function of the boot framebuffer gets an extra hardware ID and properties, as [The boot framebuffer](boot-framebuffer.md#giving-the-framebuffer-to-a-device) says. A driver is bound to the device when one matches. The reply goes first, and then the driver of the new device is started, by a new supervisor, or waits for the choice of the root partition when the device is a candidate for it. |
+| Effects | A new device with the next ID is added, A disk or a partition gets the property `cache`, and the boot's EFI system partition the property `boot_esp`, as [the storage page](storage.md#the-cache-property) describes. The function of the boot framebuffer gets an extra hardware ID and properties, as [The boot framebuffer](boot-framebuffer.md#giving-the-framebuffer-to-a-device) says. A driver is bound to the device when one matches. The reply goes first, and then the driver of the new device is started, by a new supervisor, or waits for the choice of the root partition when the device is a candidate for it. |
 
 A device that the caller's earlier start added, and that is kept for it, is given back instead: when a kept child of the caller has the same name and the same hardware IDs, as the extra one included, the reply is its ID, and the new request's properties and resources are dropped. The child's driver is reconnected after the reply, as [Supervising drivers](supervision.md#children-of-a-restarted-driver) says.
 
@@ -69,7 +69,7 @@ Ordinal 2.
 | Parameters | The ID of a device. |
 | Access | The device must be a child of the caller. Policy file: `public`. |
 | Blocks | Until the device and the devices below it are gone. Each driver gets 5 s after `Stop` before it is killed, and the removals run one after the other. |
-| Effects | The removal of Removing devices and shutting down: the devices below it, deepest first, then the device. Its driver is stopped and not started again. |
+| Effects | The removal of [Removing devices and shutting down](shutdown.md#removing-a-device): the devices below it, deepest first, then the device. Its driver is stopped and not started again. |
 
 | Error | Returned when | State after |
 |---|---|---|
