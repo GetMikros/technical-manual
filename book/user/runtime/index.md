@@ -1,0 +1,289 @@
+---
+title: Program start and the runtime
+description: A program starts with a startup message that gives it its first handles. This page explains how init and every other program receive it, what mikros-rt does before main, and how a start is refused.
+---
+
+## Overview
+
+A program starts with one handle, the bootstrap channel, in the first argument of its first thread, and 0 in the second. Everything else that it needs arrives as messages on that channel. `init` gets one message, which the kernel writes. Every other program gets a transfer from the process manager, four kinds of messages of the protocol `Bootstrap`: the header, the startup handles, the namespace and the end.
+
+`mikros-rt` is the runtime of programs that do not use the C library. It defines the entry point `_start`, relocates the image, receives the startup state and runs the function of the program. While the program runs it provides the global allocator, the panic handler, an executor on a port, logging and safe forms of system calls. A program that uses the C library or the Rust standard library starts in the C library, which receives the same transfer with the receiver of `mikros-rt`.
+
+The runtime depends on [channels](../../kernel/channel/index.md), [memory objects](../../kernel/memory-objects/index.md) and [ports](../../kernel/waiting/index.md) of the kernel, and on [MIDL](../midl/index.md) for the bindings that it generates. The [reference](reference.md) has the layouts, limits and entry points.
+
+## Model
+
+### Entry forms
+
+A program names its function with one of three macros. Each defines the symbol `__mikros_entry`, which `_start` calls through `start`.
+
+| Macro | The function | What the runtime does first | Used by |
+|---|---|---|---|
+| `main!` | `fn(&Startup) -> i64` | Reads and decodes the kernel's message (`Startup`). | `init` and the test init |
+| `managed_main!` | `fn(&Managed) -> i64` | Receives the whole transfer of the process manager (`Managed`). | 17 test programs |
+| `raw_main!` | `fn(Handle, u64) -> i64` | Nothing. The function owns the bootstrap handle and gets the second argument. | The process manager, the service manager, the services and drivers, and 22 test programs, which call `managed::receive_async` or read the channel themselves |
+
+The value that the function returns is the exit code of the process. The second argument is 0 when the kernel starts `init`, when `init` starts the process manager and when the process manager starts a program. The test init passes a value of its own to the test program `debuggee`. `main!` and `managed_main!` ignore the argument.
+
+### The two startup messages
+
+| | The kernel's message | The `Bootstrap` transfer |
+|---|---|---|
+| Sent by | The kernel, before the first instruction of `init`. | The process manager, after `process_start`. |
+| Received by | `init`, with `startup::receive` that `main!` calls. | Every program that the process manager starts, with `managed::receive` or `managed::receive_async`, or in the C library. |
+| Encoding | Raw little-endian bytes, laid out in the [kernel reference](../../kernel/startup/reference.md#the-startup-message). | Messages of the protocol `mikros.process.Bootstrap`, in the wire format of [MIDL](../midl/index.md). |
+| Handles | By position, in the order of [the startup handles](../../kernel/startup/reference.md#the-startup-handles). | In the messages, each with a role and an `id`. |
+| Ends with | The message is complete in one read. | The message `Complete`. |
+
+The process manager is started by `init`, and gets neither. `init` sends it one message of the protocol `ManagerBootstrap`, which its `raw_main!` function reads itself, as [Init](../init/index.md) and [Process manager](../processmgr/index.md) describe. The service manager is started by the process manager and gets the `Bootstrap` transfer.
+
+### The modules of the runtime
+
+| Module | Provides |
+|---|---|
+| `startup` | `Startup`, `Framebuffer` and `MemoryRange`: the kernel's message, decoded and checked. |
+| `managed` | `Managed`, `Refused`, `receive`, `receive_async` and `take_entry`: the transfer of the process manager. |
+| `heap` | The global allocator, on memory objects, and `set_process`. |
+| `exec` | `Executor`, `Spawner`, `Reactor` and its futures: a single-threaded executor that waits on one port. |
+| `log` | `write`, the macros `log!` and `diag!`, `Severity`, and the choice between the kernel log and the log service. |
+| `objects` | Safe forms of calls on clocks, handles, events, memory objects and random bytes. |
+| `hardware` | Safe forms of the calls that drivers make, and the checked accessors `Mapping` and `IoPorts`. |
+| `files` | `list`, `read` and `join`: directories and files over the `Node` protocol. |
+| `midl` | The system calls that the generated bindings make, in the form their runtime expects. |
+| `sys` | The bindings of the system calls, generated from `kernel/syscalls.yaml`. |
+| `interfaces` | The bindings of every MIDL library, generated by the MIDL compiler. |
+
+The crate root also has `OK` (0), `PANIC_EXIT_CODE` (-1) and `exit`. The module `relocate` is private.
+
+### The functions of the modules
+
+`Status` is the `i64` that a system call returns, and `Handle` is `u32`.
+
+| Module | Function | What it does |
+|---|---|---|
+| `log` | `write(severity, args)` | Writes to the `Log` handle, or to the writer, or nowhere. |
+| | `set_handle(log)` | Makes the `Log` handle the destination. 0 means none. |
+| | `set_writer(writer)` | Makes a `Writer` channel the destination when there is no `Log` handle, and closes the one it had. |
+| | `connect(directory) -> bool` | Connects to `mikros.log.Writer` through the `Directory` channel `directory`, which it calls on itself without a deadline, and calls `set_writer`. False when it cannot make the channel, or the call fails or is refused. |
+| `objects` | `now()` | The monotonic clock, in nanoseconds. |
+| | `duplicate`, `event`, `memory` | `handle_duplicate`, `event_create`, `mem_create`, returning an `OwnedHandle`. |
+| | `signal(handle, clear, set)` | `object_signal`, returning `Result<(), Status>`. |
+| | `read_memory`, `write_memory`, `info`, `random` | `mem_read`, `mem_write`, `object_get_info`, `system_get_random`, on slices. |
+| | `system_memory()` | The bytes of frames that the frame allocator manages. |
+| | `mappable_size(memory)` | The size of a memory object that is anonymous, contiguous or pinned and, when it is resizable, sealed against shrinking. `None` otherwise or when it cannot be inspected. |
+| | `wipe(bytes)` | Writes zeros that the compiler keeps. |
+| `hardware` | `resource`, `interrupt`, `msi_interrupts`, `interrupt_ack` | The resource record, and the interrupt calls. `msi_interrupts` panics when `messages` has room for fewer than `count` records of 16 bytes. |
+| | `physical_memory`, `pinned_memory`, `physical_pages` | The memory object calls of drivers. |
+| | `bti`, `pin`, `unpin`, `release_quarantine` | The calls of bus transaction initiators. `unpin` takes the handle of the pin. |
+| | `Mapping` | A mapping that unmaps when dropped. `read8` to `read64` and `write8` to `write64` are volatile, and need an offset that is a multiple of their size and lies in the mapping, or they panic. `read`, `write` go byte by byte. `copy_from` copies between mappings with `core::ptr::copy`. |
+| | `IoPorts` | `enable` makes the ports usable and keeps the resource. `read8` to `read32` and `write8` to `write32` panic when the offset and the size pass the count. |
+| `files` | `list(root, reactor, path, kind, suffix)` | The names of the nodes of type `kind` in a directory whose names end in `suffix`, read in batches until an empty one. |
+| | `read(root, reactor, path, max)` | The contents of a file, in reads of `READ_MAX`. `Failure::TooLarge` when more than `max` bytes have been read. |
+| | `join(dir, name)` | `name`, or `dir/name` when `dir` is not `.`. |
+| `midl` | `channel_create`, `channel_write`, `channel_read`, `channel_call` | The calls of the bindings, with kept reply buffers. A write or a call consumes the handles it is given, even when it fails. |
+| | `handle_info`, `koid`, `handle_replace`, `handle_close` | The object type and rights, the object ID, a handle with other rights, and the close. |
+| | `wait_readable`, `readable` | Wait until a channel is readable or its peer closed, blocking or on a reactor. |
+| `exec` | `Executor::new`, `reactor`, `spawner`, `block_on` | An executor with its own port, which fails with the status of `port_create`. |
+| | `Spawner::spawn` | Adds a task to the executor, from inside a task too. |
+| | `Reactor::port`, `signals`, `readable`, `timeline`, `sleep_until`, `packets` | The port, and the futures that wait on it. |
+
+### Features
+
+The crate has three features. `entry` and `runtime` are on by default. `entry` defines `_start` and the ABI note. `runtime` makes `heap` the global allocator, defines the panic handler, and makes the bindings of the calls of every build execute `syscall`. A Rust program with the standard library depends on the crate with both off: it has its own entry, allocator and panic handler, and the bindings of the calls of every build go through the C library, as [the generated code](../../kernel/syscalls/index.md#the-generated-code) says. The bindings of the calls that exist only in fuzz or diagnostic builds execute `syscall` whatever the feature. The C library itself turns on `runtime` only. `fuzz` adds the bindings of the calls that exist only in fuzz builds. A diagnostic build sets the cfg `mikros_diag`, which adds the bindings of the calls that exist only in diagnostic builds, and the macro `diag!` writes a message of severity debug only then.
+
+## Behavior
+
+### From the first instruction to the function
+
+The entry of a process is `_start`, from the entry point of the image. A process starts when its creator calls `process_start`: the kernel for `init`, `init` for the process manager, and the process manager for every other process. The first thread starts with the stack pointer at the top of a page-aligned stack, the bootstrap handle in `RDI` and the second argument in `RSI`. `_start` clears `RBP`, keeps both arguments in `R12` and `R13` and calls `__mikros_relocate`, in assembly, because compiled code can call through entries of the global offset table that only the relocations make valid. It then restores the arguments and calls `start`, which calls `__mikros_entry` and passes its result to `exit`. A `ud2` after the call traps if `start` ever returned.
+
+```mermaid
+sequenceDiagram
+    participant K as Kernel, init or process manager
+    participant S as _start
+    participant R as __mikros_relocate
+    participant E as start
+    participant P as Program function
+    K->>S: process_start with RDI = bootstrap handle and RSI = 0
+    S->>R: call, arguments kept in R12 and R13
+    alt not ET_DYN, or no PT_DYNAMIC, or no PT_LOAD at file offset 0
+        R-->>S: return, nothing applied
+    else only RELATIVE entries of DT_RELA
+        R-->>S: every entry applied, return
+    else DT_REL, DT_RELR, an entry size other than 24, or another type
+        R-->>S: ud2, the thread takes an undefined-instruction exception
+    end
+    S->>E: call start with the bootstrap handle and the second argument
+    E->>P: __mikros_entry
+    P-->>E: exit code
+    E->>E: process_exit with the exit code
+```
+
+`__mikros_relocate` finds the load bias from `__ehdr_start` and the `p_vaddr` of the `PT_LOAD` segment at file offset 0. It reads `DT_RELA`, `DT_RELASZ` and `DT_RELAENT` from the `PT_DYNAMIC` segment, and stores the bias plus the addend at the bias plus the offset of each entry. It uses only registers that a call may change. Every process that `init` or the process manager starts is `ET_DYN`, because the user-space loader that both use refuses any other type, so its image is relocated. `init` is loaded by the kernel, which takes only an `ET_EXEC` image with no `PT_INTERP`, `PT_DYNAMIC` or `PT_TLS` segment. `init` is linked as a static executable at a fixed address, so `__mikros_relocate` returns for it at once.
+
+A program with the feature `entry` carries a note in the section `.note.mikros.abi`, with the name `Mikros`, the type 1 and two `u32` values, both 0: the minimum ABI level that the image needs and the level that it was built for. The user-space loader, with which `init` loads the process manager and the process manager loads every other program, refuses an image with no such note, and one whose minimum level is above its own. The kernel reads no note when it loads `init`.
+
+### The start of init
+
+The kernel writes the message on the bootstrap channel, drops its end, and starts `init` with the other end, as [Kernel start-up](../../kernel/startup/index.md#loading-and-starting-init) says. `main!` calls `startup::receive`, which reads into static buffers of 65536 bytes and 64 handles and not into allocated memory.
+
+```mermaid
+sequenceDiagram
+    participant K as Kernel
+    participant I as init
+    K->>I: process_start, RDI = bootstrap handle
+    I->>K: channel_read into the static buffers
+    I->>K: handle_close of the bootstrap handle
+    alt the read failed
+        I->>I: no state, exit with -1
+    else the message does not decode
+        I->>K: handle_close of every handle that came with it
+        I->>I: exit with -1
+    else decoded
+        I->>I: log::set_handle with the log, heap::set_process with the process
+        I->>I: main with the Startup
+    end
+```
+
+The bootstrap handle is closed right after the read, whether or not it succeeded. The decoder checks the length, the version, the number of handles, that the command line and the memory map lie inside the message, and that the memory map starts at a multiple of 8, and takes the handles by position without checking their types or rights. It refuses any other message, with no message to a log. The checks, and what the decoder leaves unchecked, are in the [reference](reference.md#the-startup-message-as-the-runtime-decodes-it). The flags `FRAMEBUFFER_PCI_VALID` and `DMA_ISOLATED` and the PCI function of the framebuffer have no field in `Startup`: a program that needs them reads them from `Startup::message`, the bytes of the message. `init` passes these bytes to the service manager in a memory object.
+
+A refused message ends `init` with the exit code -1, and the kernel panics when `init` ends, as [Kernel start-up](../../kernel/startup/index.md#the-initial-process) says.
+
+### The start of any other program
+
+The process manager makes the process, maps the program, and with it the dynamic linker when the program names one, maps the stack of 8 MiB, creates the thread and a channel of the protocol `Bootstrap`, and calls `process_start` with one end, at the entry of the dynamic linker when there is one and at the entry of the program otherwise. It then sends the transfer. How it chooses the program, the namespace and the handles is in [Launcher](../processmgr/launcher.md) and [Namespaces](../processmgr/namespaces.md).
+
+```mermaid
+sequenceDiagram
+    participant M as Process manager
+    participant P as New program
+    M->>P: process_start with the bootstrap end
+    M->>P: Begin with the StartupHeader
+    M->>P: Handles with offset 0, when there are handles
+    M->>P: Namespace with offset 0 and every entry
+    M->>M: bind the process directory with the service manager
+    M->>P: Complete
+    P->>P: the function runs
+    Note over M,P: a refused message closes the channel, the next write of the process manager fails with PEER_CLOSED, and a refusal of Complete is not seen by it
+```
+
+The messages are one-way: none has a reply, so the sender learns of a refusal only from the failure of a later write. The process manager sends `Begin`, then the handles in batches of at most 32, then one `Namespace` message with all entries, which it sends also when there is none, binds the process's `Directory` with the service manager, and sends `Complete` only after the bind has succeeded. If a step fails, the process manager kills the process. A closed peer does not leave the receiver waiting: the read returns `PEER_CLOSED`, which the generated runtime maps to `Error::Closed`, and the receiver returns `Refused::Channel(Closed)`. The receiver has no deadline, so it waits for as long as the process manager keeps its end open and sends nothing. The receiver refuses an empty `Namespace` batch, so a namespace with no entry would not start; that does not happen, because every namespace that the process manager builds has the entry `/dev`.
+
+The receiver accepts at most 32 startup handles and at most 32 namespace entries in all, the limits of the counts in the header. The sender does not check the counts. It puts the lengths of its lists in the header, so a transfer with more than 32 of either announces a count that the receiver refuses; and a `Namespace` message with more than 32 entries does not encode, which the sender reports as `PEER_CLOSED`. In both cases the process manager kills the process like any other failed start. The handles of a start come from a `SpawnRequest`, which carries at most 32, or, for the start of the service manager, from `InitBootstrap.StartServiceManager`, which carries at most 32 and has the process manager's control endpoint put before them, so that this start can carry 33 and the receiver refuses it at `Begin`; `init` passes 4 or 5. The process manager adds the standard streams only while it holds fewer than 32. The entries of a namespace are not counted before the send, and the vector of the `Namespace` message holds 32 at most, so a longer list fails there.
+
+The receiver is a state machine that keeps the partial state, which owns every handle received so far.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Start
+    Start --> Handles: Begin accepted
+    Start --> Refused: another message, a version other than 4, or a count over 32
+    Handles --> Handles: Handles batch at the next offset
+    Handles --> Entries: Namespace batch, once every handle has arrived
+    Handles --> Done: Complete, when both counts are met
+    Handles --> Refused: Begin again, an empty or misplaced batch, too many handles, Namespace too early, Complete too early
+    Entries --> Entries: Namespace batch at the next offset
+    Entries --> Done: Complete, when both counts are met
+    Entries --> Refused: Handles after an entry, an empty or misplaced batch, too many entries, Complete too early
+    Done --> [*]
+    Refused --> [*]
+```
+
+A refusal, a message that does not decode, or a closed channel ends the receiver with a `Refused` value. The reference lists which fields of the header the receiver uses. The partial state and the message that caused the refusal are dropped, which closes every handle in them, and the channel closes with the server. The cases are in the cards of the messages in the [reference](reference.md#operations). Once `Begin` is decoded, and before it checks the version, the receiver gives the allocator the process handle of the header, because the batches that follow can be larger than the static arena. The `Begin` message itself is copied into a vector before the allocator has the handle, so a `Begin` of more than 2048 bytes fails that allocation before any `Refused` is decided; it has more than 2048 bytes when the four strings of the header take more than 1872 bytes together.
+
+A message with an ordinal that `Bootstrap` does not declare and the flexible flag is discarded by the generated reader, with its handles, and does not count as a message of the transfer. `managed::receive` blocks on the channel without a deadline. `managed::receive_async` does the same on an executor, so that other tasks run meanwhile. It also calls a function once every startup handle has arrived and before the first entry, with the vector of handles, so that a task can take a handle, such as an endpoint that it serves for the rest of the transfer. The function is called at once after `Begin` when the header counts no handles. `take_entry` takes the namespace entry whose path is the longest prefix, by whole components, of an absolute path.
+
+`managed_main!` ends the process with -1, without running the function, when the transfer is refused. A `raw_main!` function gets the `Refused` value and decides.
+
+### Starting through the C library
+
+A C program, and a Rust program with the standard library, which Clang links with the C library through the sysroot configuration, starts in `_start` of `crt1.o`, which calls `__mikros_start` with the bootstrap handle and the address of `main`. In a static program `__mikros_start` aligns the stack, calls `__mikros_relocate` and only then receives the transfer, so the relocation does not depend on the transfer. A program that names the dynamic linker starts in the linker, which saves the bootstrap handle from `RDI`, calls `__mikros_dynamic_start`, and jumps to the entry of the program with `EDI` = 0.
+
+The C library calls `managed::receive` and ends the process with the exit code 127 when the transfer is refused, and when the `arguments` object cannot be read or is malformed. It installs the parts of the header in its own modules: `process` and `thread`, `pid`, `parent` and `launcher`, `directory`, `clock_page` and `time_page`, `app_id`, `user`, `umask`, `working_directory` and the namespace, `bundle` and `program`. The handles with the roles `STDIN`, `STDOUT` and `STDERR`, and the `USER` handles whose `id` names a descriptor, become file descriptors. It builds the arguments, the environment and the auxiliary vector that musl expects from `arguments`, `program_phdr`, `program_phnum`, `program_base` and `interpreter_base`, and it keeps the remaining startup handles for the program, which takes each once with `mikros_take_startup_handle`. It never frees the transfer, so the handles in it stay open. Then it runs `__libc_start_main`, which runs the initializers and `main`; the exit code of `main`, when `__libc_start_main` returns it, goes to `process_exit`. The C library reads at most 1 MiB of the `arguments` object and silently drops the rest, so an object that is longer than that, and that counts more strings than the first 1 MiB holds, makes it refuse the process.
+
+### The allocator
+
+`heap::Heap` is the global allocator when the feature `runtime` is on. Until the program tells it the process handle, with `set_process`, it cannot map memory. It serves blocks of at most 2048 bytes from a static arena of 64 KiB, which it uses once. `startup::receive` and the receivers of `managed` set the handle; a `raw_main!` program that reads its own bootstrap channel calls `set_process` itself. The allocator keeps only the number of the handle and never owns it, so the handle must stay open while the program runs, and a program that drops the `Managed` value, or the header in it, leaves the allocator with a closed handle. `managed_main!` keeps the value for the whole function, and the C library never drops it.
+
+| Request | Where it comes from |
+|---|---|
+| A size and an alignment of at most 2048 bytes | A free list of one of the 8 classes, 16 to 2048 bytes in powers of two. A block of a class is aligned to its size. When the list is empty, the block is cut from the current region of 64 KiB, a memory object of its own. A region that has no room is replaced and its rest is not used again. |
+| A size or an alignment above 2048 bytes, a size of at most 64 KiB and an alignment of at most a page | A mapping of 1, 2, 4, 8 or 16 pages, which is the whole block. A freed mapping stays mapped, up to 256 KiB of them in all, for the next block of its size. A mapping that fails is tried again after the kept ones are unmapped. |
+| More than 64 KiB, aligned to at most a page | A mapping of its own, a whole number of pages, which freeing unmaps. |
+| Aligned to more than a page | Null. |
+
+Memory of small blocks is never returned. The static arena is used once, as a region: the first time a region is needed while no process handle is known, or the first time the mapping of a region fails. Every other region, and every mapping, is a new memory object that `vm_map` maps readable and writable into the process, with its handle closed at once because the mapping keeps the object. A request that cannot be met returns null. So does any request over 2048 bytes before the process handle is known, and so does a small request when the arena is spent before the process handle is known: the arena is not used again once its region has no room, and no other memory exists. A spin lock guards the state.
+
+### The executor
+
+`Executor` runs futures on the current thread and waits on one port that it creates. A future that waits registers the wait on the port with a key of its own, and the packet with that key wakes its task. `Reactor` is the handle that futures use, and it belongs to the thread of the executor. Its futures are `signals`, which completes with the signals of an object once one of a set is set, `readable` for a channel, `timeline`, which completes with the value of a timeline, `sleep_until`, which sets a timer to an absolute time on the monotonic clock, and `packets`, a stream of the packets that another party queues on the port of the reactor with the key of `Packets::key`. A future that is dropped before its packet arrives cancels its wait, and a packet for a key that nobody waits for is discarded. The packet layout is in the [kernel reference](../../kernel/waiting/reference.md#ports-and-packets).
+
+`block_on` runs a future and the spawned tasks until the future completes. Each round polls the tasks that were ready when it began, and, when tasks are ready again, only takes the packets already queued before the next round, so that a task that wakes itself does not starve the others. With no task ready it waits on the port without a deadline. A waker used on another thread adds the task to a list under a spin lock and, when the executor sleeps, queues a packet with the key 0 to end the wait. A packet with the key 0, and an interrupted wait, wake the loop without a task. Any other failure of the wait is a panic.
+
+### Logging
+
+`log::write` formats a message and writes it to the kernel log through the `Log` handle that `log::set_handle` gave, in at most 256 bytes cut at a character boundary. Without a handle it writes to a channel of the log service's `mikros.log.Writer` that `log::set_writer` or `log::connect` installed, in at most 1024 bytes. With neither, the message is dropped. `log::connect` calls the directory of the process once, without a deadline, to connect to the writer, and returns false when it cannot make the channel or the call fails or is refused. `managed::receive` sets no destination, so a program that the process manager starts writes nothing until it calls `set_handle`, `set_writer` or `connect`. `init` takes its `Log` handle from the kernel's message, the process manager from its `ManagerStartup` message, and the service manager from the `USER` handle with the `id` 2 of its transfer, after the transfer is complete.
+
+### Exit and panic
+
+`exit` calls `process_exit` directly. The runtime has no destructors at exit and runs no constructors before the function. The build of xtask sets `panic = abort` in every profile for programs without the standard library, and the panic handler of the feature `runtime` writes `panic: ` and the panic information with the severity error and ends the process with `PANIC_EXIT_CODE`, -1. The same code is used when a transfer is refused under `main!` and `managed_main!`, and it is the exit code that `task_kill` gives a process or a budget, so a parent cannot tell a panic or a refusal from a kill of the process by the code. The [exit codes](../../kernel/processes/reference.md#exit-codes) are in the kernel reference.
+
+## Implementation
+
+The static state of the runtime is small. `startup` has one set of buffers: 65536 bytes for the message, 64 handles and the `Startup`, used once by the first thread. `heap` has the arena, which serves one region of 64 KiB, and the spin lock. `midl` has a first set of reply buffers of 65792 bytes: 65536 for the bytes and 64 handles of 4 bytes, which is a static of the program's image: zero-filled memory that the loader maps with the image, so that calls made before the allocator can map memory have buffers.
+
+`midl` serves the generated bindings. `channel_call` and `channel_read` read into the reply buffers of a slot, 8 slots in all, so that each call needs one system call and no mapping, and copy the message into vectors of its size. The first slot is static, so that calls made before the allocator can map memory have buffers. The others are allocated when first needed, and given up by the next release of a slot after they have been unused for 3,000,000,000 time stamp counter ticks. A call that finds every slot in use allocates buffers of its own for the call, and a read in that case asks the kernel for the size of the message first. A failed `channel_write` closes the handles that it was given. So does a `channel_call` that fails with `INVALID_ARGS` or `ACCESS_DENIED`, or that finds no memory for buffers. After any other failure of a call, the kernel has written the handles or closed them.
+
+`build.rs` generates two files into the output directory. It reads `kernel/syscalls.yaml` with `syscall-table` and writes `syscalls.rs`, which becomes `sys`. It compiles the `.midl` files of every MIDL library with `midlc`, with the kernel module named `crate::midl`, and writes `interfaces.rs`, which becomes `interfaces`. The language and the generated code are described in [MIDL](../midl/index.md).
+
+## Invariants
+
+- `_start` does not return, and Rust code runs only after the relocation.
+- The kernel's message is read once, by the first thread, and the bootstrap handle is closed after that read.
+- Every handle that a refused transfer or message carried is closed, and so is the bootstrap channel.
+- The allocator never owns the process handle.
+- A `Reactor` and its executor belong to one thread, and a waker on another thread only queues the task and a packet.
+
+Deliberately absent: constructors and destructors at exit, unwinding, an auxiliary vector and `argc` and `argv` for a program on `mikros-rt`, a deadline on the transfer, a retry of a refused transfer, and a check of who wrote the messages beyond what the two ends of the channel guarantee.
+
+## Failure modes
+
+The exact conditions of each refusal are in the cards of the [reference](reference.md#operations).
+
+| Failure | Cause | Effect | Recovery |
+|---|---|---|---|
+| The relocation traps | The image has `DT_REL`, `DT_RELR`, an entry size other than 24 or a relocation of another type than `R_X86_64_RELATIVE` | The thread takes an undefined-instruction exception before any Rust code runs. It becomes the signal `ILL`, which the process has no action for, so the process terminates, as [Signals and exceptions](../../kernel/processes/signals.md) says. | Link the image with relative relocations only. |
+| The relocation does nothing | An `ET_DYN` image has a `PT_DYNAMIC` segment but no `PT_LOAD` segment at file offset 0 | `__mikros_relocate` returns without a trap and without a message, and the program runs with its pointers unrelocated. | Link the image with the first loadable segment at file offset 0. |
+| `init` refuses the kernel's message | The version, length, handle count or a range is wrong | `init` ends with -1, and the kernel panics. | Boot a kernel and an `init` of the same version. |
+| A transfer is refused | An out-of-order message, a version other than 4, a count over 32, a bad offset or batch, a message that does not decode, or a closed channel | The partial state drops, which closes its handles, and the channel closes. Nothing is logged. `managed_main!` ends with -1, the C library with 127, and a `raw_main!` program gets the `Refused` value. | The process manager's next write fails with `PEER_CLOSED`, and it kills the process. The refusal of `Complete` is not seen, because no write follows it. |
+| `Complete` never comes | The bind of the process's directory with the service manager does not answer, and the process manager keeps its end open and sends nothing | The program waits in the receiver without a deadline. When the process manager drops its end or ends, the read returns `PEER_CLOSED` and the receiver returns `Refused::Channel(Closed)`. | None in the program. The process manager kills the process when the bind fails. |
+| An allocation fails | The kernel refuses a mapping or an object, or, before the process handle is known, more than 2048 bytes are asked or the 64 KiB arena is spent | The allocator returns null. | Free memory, or give the allocator the process handle earlier. |
+| The executor's wait fails | `port_wait` returns a status other than success, interrupted or timed out | The executor panics, and the panic handler ends the process. | None. |
+| A message is lost | The program has no `Log` handle and no writer | `log::write` returns without writing. | Call `log::connect` or `log::set_handle` early. |
+| A checked access fails | An offset past a `Mapping` or `IoPorts` range, or, for a sized accessor of a `Mapping`, an offset that is not a multiple of the size | The accessor panics before it touches memory or a port. | Use offsets inside the range, aligned for a `Mapping`. |
+
+## Performance
+
+A small allocation takes a spin lock, pops a free list or cuts the current region, and makes no system call except once per region of 64 KiB, which costs `mem_create`, `vm_map` and `handle_close`. A freed mapping of up to 64 KiB is kept for reuse so that the next large block costs no call. The spin lock does not yield, so a thread that holds it while the kernel preempts it makes the others spin.
+
+A call on a channel is one `channel_call` and a copy of the reply into two vectors. A read of the next message is one `channel_read` and a copy. A task woken on its own thread costs no system call. A task woken on another thread costs a `port_queue` when the executor sleeps. A round of the executor with ready tasks takes the queued packets with `port_wait` and the deadline 0 until the port is empty, so each such round ends with one call that returns `TIMED_OUT`.
+
+## Security considerations
+
+- The transfer is trusted for its content. The header gives the process its `pid`, `user` and `app_id`, and nothing in the runtime checks them. What makes the content come from the process manager is the channel: it has two ends, the process manager keeps one and the new process has the other.
+- The decoder of the header checks the object type of `arguments`, `process`, `thread`, `time_page` and `clock_page`, and that of the two endpoints and of each namespace directory, which are channels. A wrong type refuses the transfer. The rights of `process`, `thread` and `arguments` are as the sender gave them. `clock_page` and `time_page` are replaced with handles that have exactly `READ` and `MAP`, so the program can only read and map them. The handles of `Handles` are not checked.
+- A program that receives the kernel's message trusts the kernel: the decoder checks the structure, and not the types or rights of the handles.
+- `Mapping` checks every access against its range, and the sized accessors also check the alignment of the offset. `IoPorts` checks the range only. Both panic when a check fails, so a driver's bug does not become an access outside what was mapped or enabled. `objects::mappable_size` gives the size of a memory object that another process sent only when no access through a mapping of it can fault: the object is anonymous, contiguous or pinned and, when it was created resizable, sealed against shrinking.
+- `objects::wipe` overwrites bytes with volatile writes that the compiler keeps, for secrets.
+
+## Considerations
+
+**Relocation in assembly.** The relocation is not Rust, because compiled code, even the checks that debug builds add to pointer reads, may call through entries of the global offset table, which only the relocations make valid.
+
+**A static arena.** The allocator has 64 KiB of memory before it has a process handle, so that receiving the startup state can allocate. Batches can be larger than the arena, and so the receiver gives the allocator the process handle as soon as `Begin` arrives.
+
+**Kept mappings and kept buffers.** A freed block of up to 64 KiB keeps its mapping, up to 256 KiB of mappings in all, because mapping and unmapping cost far more than a call to a service. The reply buffers of a call stay with its slot, because mapping and faulting in 64 KiB for each call costs more than the call, and the slots after the first are given up when idle, so that threads that called once do not hold memory for good.
+
+**One partial state.** A transfer owns everything it received in one value, so that refusing it is dropping it, which closes every handle received so far.
+
+**Rounds in the executor.** Each round polls only the tasks that were ready when it began, so that tasks that wake themselves do not keep packets from the others.

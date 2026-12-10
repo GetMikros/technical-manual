@@ -50,6 +50,27 @@
 - [Channel](kernel/channel/index.md)
   - [Reference](kernel/channel/reference.md)
 
+## User space
+
+- [User space](user/index.md)
+- [Program start and the runtime](user/runtime/index.md)
+  - [Reference](user/runtime/reference.md)
+- [MIDL and the wire format](user/midl/index.md)
+  - [Reference](user/midl/reference.md)
+- [Manifests](user/manifests/index.md)
+  - [Reference](user/manifests/reference.md)
+- [Init](user/init/index.md)
+  - [Reference](user/init/reference.md)
+- [Process manager](user/processmgr/index.md)
+  - [Reference](user/processmgr/reference.md)
+  - [Launching and ending processes](user/processmgr/launcher.md)
+  - [Namespaces of a process](user/processmgr/namespaces.md)
+  - [Permissions in the process manager](user/processmgr/permissions.md)
+- [Service manager](user/servicemgr/index.md)
+  - [Reference](user/servicemgr/reference.md)
+  - [The service directory](user/servicemgr/directory.md)
+  - [Running and restarting services](user/servicemgr/supervisor.md)
+
 ---
 
 [Roadmap](roadmap/index.md)
