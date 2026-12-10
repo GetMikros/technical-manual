@@ -9,7 +9,7 @@ A program starts with one handle, the bootstrap channel, in the first argument o
 
 `mikros-rt` is the runtime of programs that do not use the C library. It defines the entry point `_start`, relocates the image, receives the startup state and runs the function of the program. While the program runs it provides the global allocator, the panic handler, an executor on a port, logging and safe forms of system calls. A program that uses the C library or the Rust standard library starts in the C library, which receives the same transfer with the receiver of `mikros-rt`.
 
-The runtime depends on [channels](../../kernel/channel/index.md), [memory objects](../../kernel/memory-objects/index.md) and [ports](../../kernel/waiting/index.md) of the kernel, and on MIDL for the bindings that it generates. The reference has the layouts, limits and entry points.
+The runtime depends on [channels](../../kernel/channel/index.md), [memory objects](../../kernel/memory-objects/index.md) and [ports](../../kernel/waiting/index.md) of the kernel, and on MIDL for the bindings that it generates. The [reference](reference.md) has the layouts, limits and entry points.
 
 ## Model
 
@@ -145,7 +145,7 @@ sequenceDiagram
     end
 ```
 
-The bootstrap handle is closed right after the read, whether or not it succeeded. The decoder checks the length, the version, the number of handles, that the command line and the memory map lie inside the message, and that the memory map starts at a multiple of 8, and takes the handles by position without checking their types or rights. It refuses any other message, with no message to a log. The checks, and what the decoder leaves unchecked, are in the reference. The flags `FRAMEBUFFER_PCI_VALID` and `DMA_ISOLATED` and the PCI function of the framebuffer have no field in `Startup`: a program that needs them reads them from `Startup::message`, the bytes of the message. `init` passes these bytes to the service manager in a memory object.
+The bootstrap handle is closed right after the read, whether or not it succeeded. The decoder checks the length, the version, the number of handles, that the command line and the memory map lie inside the message, and that the memory map starts at a multiple of 8, and takes the handles by position without checking their types or rights. It refuses any other message, with no message to a log. The checks, and what the decoder leaves unchecked, are in the [reference](reference.md#the-startup-message-as-the-runtime-decodes-it). The flags `FRAMEBUFFER_PCI_VALID` and `DMA_ISOLATED` and the PCI function of the framebuffer have no field in `Startup`: a program that needs them reads them from `Startup::message`, the bytes of the message. `init` passes these bytes to the service manager in a memory object.
 
 A refused message ends `init` with the exit code -1, and the kernel panics when `init` ends, as [Kernel start-up](../../kernel/startup/index.md#the-initial-process) says.
 
@@ -189,7 +189,7 @@ stateDiagram-v2
     Refused --> [*]
 ```
 
-A refusal, a message that does not decode, or a closed channel ends the receiver with a `Refused` value. The reference lists which fields of the header the receiver uses. The partial state and the message that caused the refusal are dropped, which closes every handle in them, and the channel closes with the server. The cases are in the cards of the messages in the reference. Once `Begin` is decoded, and before it checks the version, the receiver gives the allocator the process handle of the header, because the batches that follow can be larger than the static arena. The `Begin` message itself is copied into a vector before the allocator has the handle, so a `Begin` of more than 2048 bytes fails that allocation before any `Refused` is decided; it has more than 2048 bytes when the four strings of the header take more than 1872 bytes together.
+A refusal, a message that does not decode, or a closed channel ends the receiver with a `Refused` value. The reference lists which fields of the header the receiver uses. The partial state and the message that caused the refusal are dropped, which closes every handle in them, and the channel closes with the server. The cases are in the cards of the messages in the [reference](reference.md#operations). Once `Begin` is decoded, and before it checks the version, the receiver gives the allocator the process handle of the header, because the batches that follow can be larger than the static arena. The `Begin` message itself is copied into a vector before the allocator has the handle, so a `Begin` of more than 2048 bytes fails that allocation before any `Refused` is decided; it has more than 2048 bytes when the four strings of the header take more than 1872 bytes together.
 
 A message with an ordinal that `Bootstrap` does not declare and the flexible flag is discarded by the generated reader, with its handles, and does not count as a message of the transfer. `managed::receive` blocks on the channel without a deadline. `managed::receive_async` does the same on an executor, so that other tasks run meanwhile. It also calls a function once every startup handle has arrived and before the first entry, with the vector of handles, so that a task can take a handle, such as an endpoint that it serves for the rest of the transfer. The function is called at once after `Begin` when the header counts no handles. `take_entry` takes the namespace entry whose path is the longest prefix, by whole components, of an absolute path.
 
@@ -248,7 +248,7 @@ Deliberately absent: constructors and destructors at exit, unwinding, an auxilia
 
 ## Failure modes
 
-The exact conditions of each refusal are in the cards of the reference.
+The exact conditions of each refusal are in the cards of the [reference](reference.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
