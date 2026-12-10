@@ -1,6 +1,6 @@
 ---
 title: Manuals
-description: How the Mikros technical manual is organized, how its pages are laid out and how it is changed.
+description: How the manual is organized, how a page is laid out and written, and how a change gets in.
 ---
 
 ## Overview
@@ -41,11 +41,13 @@ A page is one Markdown file whose frontmatter is these two lines and nothing els
 ```markdown
 ---
 title: Channel
-description: One sentence of at most 200 characters, shown in search results.
+description: What the page covers, in one or two sentences of at most 200 characters.
 ---
 ```
 
-- `title` is unique in the book. A value that contains `: ` or ` #`, or starts with a backtick, a bracket or a quote, is wrapped in double quotes.
+- `title` is unique in the book.
+- `description` is the intro of the page: one or two sentences that say what the page covers without repeating the title, as a statement of fact. It is also the meta description of the page.
+- A frontmatter value is wrapped in double quotes when it contains `: ` or ` #`, when it starts with a character that YAML reads as syntax (a backtick, a bracket, a brace, `&`, `*`, `!`, `|`, `>`, `%`, `@` or `#`, or `-`, `?` or `:` followed by a space), or when it is a number or `true`, `false`, `yes`, `no`, `on`, `off` or `null`. A quoted value ends on its line. The check reports each case.
 - Headings start at `##`, do not skip a level and go no deeper than `####`. File and folder names are lowercase kebab-case, and a page has at most 800 lines.
 - A link to another page is a relative path: `[Channel](../kernel/channel/index.md#model)`.
 - `book/SUMMARY.md` lists every page once and builds the sidebar. Pages before the first `##` part are front pages, a `##` heading is a part, a list item is a chapter, and an item two spaces deeper is a section page. Pages after a `---` line are back pages. A page with section pages is the `index.md` of its own folder. A section page is in the folder of its parent page, or is the `index.md` of a folder directly under it, so a chapter can have groups of section pages, each in its own folder.

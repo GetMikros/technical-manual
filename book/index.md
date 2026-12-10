@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: What the Mikros technical manual covers, how its parts are organized and where to start.
+description: How each system of Mikros is built, how it behaves and how it fails, in detail. This page shows how the book is organized and where to start.
 ---
 
 ## Overview
