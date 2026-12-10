@@ -23,7 +23,7 @@ This page depends on the [service manager](../servicemgr/index.md), which starts
 | [timesvc](timesvc/index.md) | boot | boot | `mikros.time.Clock` | The system clock and the setting of the time. |
 | [accountsvc](accountsvc/index.md) | boot, after `tmpfs` | system | `mikros.session.Accounts` | User accounts and their home folders. |
 | [bootsvc](bootsvc/index.md) | boot | system | `mikros.boot.Attempts`, `mikros.boot.Version` | The record of boot attempts and the system version. |
-| sessionmgr | boot, after `devicemgr` and `accountsvc` | system | `mikros.session.Authorization`, `Elevation`, `Desktop`, and the forwarded `wayland`, `mikros.desktop.Opener` and `FilePicker` | Login sessions, seats, the greeter, elevation and the desktop. |
+| [sessionmgr](sessionmgr/index.md) | boot, after `devicemgr` and `accountsvc` | system | `mikros.session.Authorization`, `Elevation`, `Desktop`, and the forwarded `wayland`, `mikros.desktop.Opener` and `FilePicker` | Login sessions, seats, the greeter, elevation and the desktop. |
 | settingsvc | boot, after `permbroker` and `logsvc`, restart `always` | system | `mikros.settings.Preferences`, `Registry`, `Admin` | Preferences and the registry of settings. |
 | pkgsvc | on demand | system | `mikros.packages.Installer` | Installs, updates and removes packages. |
 | termsvc | on demand | system | `mikros.terminal.Factory`, `Terminal` | Terminals with line discipline and job control. |

@@ -7,7 +7,7 @@ description: The accounts service keeps the users, checks passwords with delays 
 
 The accounts service, `accountsvc`, keeps the list of users: each one's ID, name, full name, kind, login mode and password hash. It serves `mikros.session.Accounts`, through which other components list the users, check a password, and create, change and delete a user. It makes the home folder of each new user, a subvolume of the root file system, and completes the folders of the users it finds at its start.
 
-It depends on the permission broker for the permissions of its callers, on the file system for its data folder `/system/state/accounts` and for `/users`, and on the subvolume management of the root file system through the service directory. The session manager checks logins with it (the session manager). The calls are in the [reference](reference.md), and the folders in [User home folders](homes.md).
+It depends on the permission broker for the permissions of its callers, on the file system for its data folder `/system/state/accounts` and for `/users`, and on the subvolume management of the root file system through the service directory. The session manager checks logins with it ([the session manager](../sessionmgr/index.md)). The calls are in the [reference](reference.md), and the folders in [User home folders](homes.md).
 
 ## Model
 

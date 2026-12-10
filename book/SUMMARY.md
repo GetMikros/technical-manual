@@ -110,6 +110,8 @@
   - [User home folders](user/services/accountsvc/homes.md)
 - [The boot attempts service](user/services/bootsvc/index.md)
   - [Reference](user/services/bootsvc/reference.md)
+- [Session manager](user/services/sessionmgr/index.md)
+  - [Reference](user/services/sessionmgr/reference.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 
