@@ -7,7 +7,7 @@ description: The temporary file system keeps files, folders, links and sockets i
 
 tmpfs is a boot service that keeps a file system in memory: files, directories, symbolic links and sockets, with their names, modes, owners, access lists and times. It serves the root of that tree as `mikros.fs.Filesystem` and every node as `mikros.fs.Node`, sets the memory budgets of its directories through `mikros.fs.TemporaryFilesystem`, and sends events to the `Watcher` and `SocketListener` endpoints that clients give it. Nothing is stored anywhere else: when tmpfs ends, every file is gone.
 
-It depends on the service manager, which starts it and connects clients to it, on the permission broker for `SetAcl`, and on the time service for the time page. Its callers include the process manager, which builds the folders of `/tmp` and of the services' and drivers' temporary files on it and sets their budgets, the permission broker and the log service. Directory operations, File operations, Access control, Watchers and Memory and budgets describe the parts, and [The tmpfs reference](reference.md) lists the operations and limits.
+It depends on the service manager, which starts it and connects clients to it, on the permission broker for `SetAcl`, and on the time service for the time page. Its callers include the process manager, which builds the folders of `/tmp` and of the services' and drivers' temporary files on it and sets their budgets, the permission broker and the log service. Directory operations, [File operations](file-operations.md), [Access control](access.md), Watchers and Memory and budgets describe the parts, and [The tmpfs reference](reference.md) lists the operations and limits.
 
 ## Model
 
@@ -18,7 +18,7 @@ It depends on the service manager, which starts it and connects clients to it, o
 | The tree of nodes, with their names, modes, owners, lists and times | `Fs.tree`, a `Tree` of the module `memfs` | Directory operations |
 | The connections to nodes, and how many each node has | One task per connection, and `Fs.refs` | This page |
 | The memory of files, their paged objects and the budgets of directories | `File`, `Paged` and `Fs.budgets` | Memory and budgets |
-| The byte-range locks of files | `Fs.locks` | File operations |
+| The byte-range locks of files | `Fs.locks` | [File operations](file-operations.md#locks) |
 | The watches | `Fs.watches` | Watchers |
 | The tokens that name directories | `Fs.tokens` | Directory operations |
 | The time page, mapped from the time service | `TIME_PAGE` | This page |
@@ -32,7 +32,7 @@ It depends on the service manager, which starts it and connects clients to it, o
 | `mikros.fs.Node` | Serves it on every connection that `GetRoot`, `Open`, `Clone` and `Restrict` make. | The pages of the operations |
 | `mikros.fs.Watcher` | Is the client: sends `OnEvents` to the endpoint of `Node.Watch`. | Watchers |
 | `mikros.fs.SocketListener` | Is the client: sends `Accept` to the endpoint of `Node.BindSocket`. | Directory operations |
-| `mikros.fs.MemoryRevocation` | Neither serves nor calls it. `Node.GetRevocableMemoryObject` returns `NOT_SUPPORTED`. | File operations |
+| `mikros.fs.MemoryRevocation` | Neither serves nor calls it. `Node.GetRevocableMemoryObject` returns `NOT_SUPPORTED`. | [File operations](file-operations.md#getrevocablememoryobject) |
 
 ### The manifest
 
@@ -150,7 +150,7 @@ A connection costs a channel and a task, and `Open` and `Clone` make one each. A
 ## Security considerations
 
 - The service directory decides who may connect, with the permission `system.filesystems.mount`. `GetRoot` then gives any rights that are asked for, without a subject: whoever may connect holds the whole tree.
-- A node without an extended access list is open to every connection that has the right, and the mode bits are never checked. Access control describes the check and the broker question.
+- A node without an extended access list is open to every connection that has the right, and the mode bits are never checked. [Access control](access.md) describes the check and the broker question.
 - `Restrict` accepts any user, app, process and `admin` value from a connection that has no subject. tmpfs trusts such a connection to bind the right subject.
 - A path cannot leave the directory it starts from, and a link that would leave it comes back as a redirect that the client follows.
 - A client with `WRITE` can make nodes, names, links and watches without bound, and only the memory of files has a budget to charge.

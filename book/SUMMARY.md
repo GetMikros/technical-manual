@@ -73,6 +73,8 @@
 - [Services](user/services/index.md)
 - [tmpfs](user/services/tmpfs/index.md)
   - [Reference](user/services/tmpfs/reference.md)
+  - [tmpfs access control](user/services/tmpfs/access.md)
+  - [tmpfs file operations](user/services/tmpfs/file-operations.md)
 
 ---
 
