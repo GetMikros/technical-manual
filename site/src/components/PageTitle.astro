@@ -1,0 +1,114 @@
+---
+// The title of a page, with a breadcrumb above it and the description below it.
+//
+// The breadcrumb is read from the sidebar that Starlight builds from book/SUMMARY.md: the groups that
+// contain the current page, from the part down to the chapter. A part has no page, so it is text. A
+// chapter links to its own page. On the first page of a chapter or a part the last group is the page
+// itself, so it is left out and the title is not repeated above itself. A last crumb with the text of the
+// title is left out too.
+//
+// A group is a chapter, with a page of its own, when its first entry carries `data-chapter-page`, which
+// site/astro.config.mjs sets on the "Overview" link of every chapter with section pages. A group without
+// it is a part.
+
+type Link = { type: 'link'; label: string; href: string; isCurrent: boolean; attrs?: Record<string, unknown> };
+type Group = { type: 'group'; label: string; entries: Entry[] };
+type Entry = Link | Group;
+
+const { sidebar, entry } = Astro.locals.starlightRoute;
+
+function findCurrent(entries: Entry[], trail: Group[] = []): { trail: Group[]; link: Link } | undefined {
+	for (const item of entries) {
+		if (item.type === 'link') {
+			if (item.isCurrent) return { trail, link: item };
+		} else {
+			const hit = findCurrent(item.entries, [...trail, item]);
+			if (hit) return hit;
+		}
+	}
+	return undefined;
+}
+
+function chapterPage(group: Group): Link | undefined {
+	const first = group.entries[0];
+	return first?.type === 'link' && first.attrs && 'data-chapter-page' in first.attrs ? first : undefined;
+}
+
+const found = findCurrent(sidebar as Entry[]);
+let trail = found?.trail ?? [];
+const last = trail[trail.length - 1];
+if (found && last && chapterPage(last) === found.link) trail = trail.slice(0, -1);
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const all = trail.map((group) => ({ label: group.label, href: chapterPage(group)?.href }));
+// A part can hold a flat page named like the part, such as "Boot" in the part Boot. Its last crumb would
+// repeat the title, so it is left out.
+const title = entry.data.title.trim().toLowerCase();
+const crumbs = all.length > 0 && all[all.length - 1].label.trim().toLowerCase() === title ? all.slice(0, -1) : all;
+const description = entry.data.description;
+---
+
+{
+	crumbs.length > 0 && (
+		<nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+			<ol>
+				<li>
+					<a href={base}>Home</a>
+				</li>
+				{crumbs.map((crumb) => (
+					<li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}</li>
+				))}
+			</ol>
+		</nav>
+	)
+}
+<!-- Starlight's own id for the title: the contents list and the skip link refer to it. -->
+<h1 id="_top" class:list={{ 'after-breadcrumb': crumbs.length > 0 }}>{entry.data.title}</h1>
+{description && <p class="lead">{description}</p>}
+
+<style>
+	.breadcrumb {
+		margin-top: 0.5rem;
+		font-size: var(--sl-text-sm);
+	}
+	.breadcrumb ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.breadcrumb li {
+		display: flex;
+		gap: 0.25rem;
+		color: var(--sl-color-gray-3);
+	}
+	.breadcrumb li + li::before {
+		content: '/';
+		color: var(--sl-color-gray-3);
+	}
+	.breadcrumb a {
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+	}
+	.breadcrumb a:hover {
+		color: var(--sl-color-white);
+	}
+	h1 {
+		margin-top: 1rem;
+		font-size: var(--sl-text-h1);
+		line-height: var(--sl-line-height-headings);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	h1.after-breadcrumb {
+		margin-top: 0.75rem;
+	}
+	.lead {
+		margin-top: 0.75rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-lg);
+		line-height: 1.5;
+	}
+</style>

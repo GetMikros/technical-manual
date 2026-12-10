@@ -21,7 +21,7 @@ const summary = readSummary();
 function entry(item) {
 	const slug = slugOf(item.path);
 	if (item.children.length === 0) return { label: item.title, slug };
-	return { label: item.title, collapsed: true, items: [{ label: 'Overview', slug }, ...item.children.map(entry)] };
+	return { label: item.title, collapsed: true, items: [{ label: 'Overview', slug, attrs: { 'data-chapter-page': '' } }, ...item.children.map(entry)] };
 }
 
 export default defineConfig({
@@ -37,6 +37,7 @@ export default defineConfig({
 			description: 'How Mikros works: systems, interfaces, behavior and failure modes.',
 			lastUpdated: false,
 			customCss: ['./src/styles/custom.css'],
+			components: { PageTitle: './src/components/PageTitle.astro' },
 			sidebar: [
 				...summary.front.map(entry),
 				...summary.parts.map((part) => ({ label: part.title, items: part.items.map(entry) })),
