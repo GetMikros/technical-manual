@@ -67,6 +67,7 @@
   - [Namespaces of a process](user/processmgr/namespaces.md)
   - [Permissions in the process manager](user/processmgr/permissions.md)
 - [Service manager](user/servicemgr/index.md)
+  - [Reference](user/servicemgr/reference.md)
   - [The service directory](user/servicemgr/directory.md)
   - [Running and restarting services](user/servicemgr/supervisor.md)
 

@@ -7,7 +7,7 @@ description: The service manager launches each service, watches it, and restarts
 
 The supervisor starts each service through the process manager's `Launcher`, watches its process, and restarts it as its manifest says, up to a limit. It starts on-demand services when a connection asks for them, stops services with `TERM` and `KILL`, shuts the machine down through the ACPI service, and starts the permission broker before everything else. The function `order` of the manifest library decides the order of the boot services.
 
-It depends on the `Launcher` of the [process manager](../processmgr/launcher.md) for every spawn and kill, on the permission broker for the permissions of each service, on the log service for the output of services, and on [the directory](directory.md), whose provider states it changes. [Service manager](index.md) describes the whole program, and the reference lists the calls that the supervisor makes and the log lines that it writes.
+It depends on the `Launcher` of the [process manager](../processmgr/launcher.md) for every spawn and kill, on the permission broker for the permissions of each service, on the log service for the output of services, and on [the directory](directory.md), whose provider states it changes. [Service manager](index.md) describes the whole program, and the [reference](reference.md) lists the calls that the supervisor makes and the log lines that it writes.
 
 ## Model
 
@@ -82,7 +82,7 @@ flowchart TD
     J -- "no" --> L["State EXITED, protocols Never"]
 ```
 
-A restart is wanted with `restart: always`, and with `on-failure` when the exit code is not 0 or the signal is not 0. A manifest without `restart` says `never`. The supervisor keeps the times of the restarts of each service. When a restart is wanted, it drops the times that are 60 seconds or more old; with five left it gives up, and logs "service {name} failed after 5 restarts within 60 s; it is not restarted again". Otherwise it records the time and starts the service again at once with `start`, with no delay and without looking at `after`. `ServiceControl.Start` and `Restart` clear the times of the service, so that a manual start allows five more restarts. What `Services.List` shows of restarts and exit status is in the reference.
+A restart is wanted with `restart: always`, and with `on-failure` when the exit code is not 0 or the signal is not 0. A manifest without `restart` says `never`. The supervisor keeps the times of the restarts of each service. When a restart is wanted, it drops the times that are 60 seconds or more old; with five left it gives up, and logs "service {name} failed after 5 restarts within 60 s; it is not restarted again". Otherwise it records the time and starts the service again at once with `start`, with no delay and without looking at `after`. `ServiceControl.Start` and `Restart` clear the times of the service, so that a manual start allows five more restarts. What `Services.List` shows of restarts and exit status is in the [reference](reference.md#serviceslist).
 
 ### Demand starts
 
@@ -96,7 +96,7 @@ A connection to the protocol of an `Idle` service that is not disabled calls `de
 
 ### ServiceControl
 
-`ServiceControl` calls the supervisor with the name of a service, after the check of access that the reference describes. The supervisor then checks, in this order:
+`ServiceControl` calls the supervisor with the name of a service, after the check of access that the [reference](reference.md#servicecontrolstart) describes. The supervisor then checks, in this order:
 
 1. For `Enable` and `Disable`, `BAD_STATE` while the root file system is not available.
 2. `NOT_FOUND` for a name without a valid manifest, and for a service of a removed package.
@@ -216,7 +216,7 @@ Deliberately absent: a delay between restarts, a readiness check, the restart of
 
 - The permissions of a service are registered with the broker for its app ID before the service is spawned, so a service does not run with its permissions unregistered. The broker alone has no such step: its manifest is given to it as the sealed `USER` handle 0.
 - The `PRIORITY` resource of a service is a new resource limited to 17 up to its priority, and the service never gets the root resource unless its manifest lists `root_resource`.
-- `ServiceControl` needs `admin.services.control`, which the broker may ask a user for, except that the owner of a service may `Start`, `Stop` and `Restart` it, as the reference says.
+- `ServiceControl` needs `admin.services.control`, which the broker may ask a user for, except that the owner of a service may `Start`, `Stop` and `Restart` it, as the [reference](reference.md#servicecontrolstart) says.
 - The power button and `Control` both call the same shutdown, and the first one wins.
 
 ## Considerations

@@ -150,7 +150,7 @@ Message 1.
 | `BAD_STATE` | The record is elevated already. | Unchanged. |
 | `BAD_STATE` | There is no control endpoint. | The admin flag is written, no binding is kept. |
 | `NO_RESOURCES` | The endpoints for the new `Directory` cannot be made. | The admin flag is written, no binding is kept. |
-| `PEER_CLOSED` | The call to the service manager does not complete. A status in the reply of `Bind` is returned as it is, and the service manager replies `OK` to every `Bind` (the reference). | The admin flag is written, no binding is kept. |
+| `PEER_CLOSED` | The call to the service manager does not complete. A status in the reply of `Bind` is returned as it is, and the service manager replies `OK` to every `Bind` ([the reference](../servicemgr/reference.md)). | The admin flag is written, no binding is kept. |
 
 After one of the last three, a new `SetAdmin` for the process fails with `BAD_STATE`.
 

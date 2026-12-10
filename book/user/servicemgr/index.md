@@ -7,7 +7,7 @@ description: The service manager reads service manifests, starts services in ord
 
 The service manager, `servicemgr`, starts the services of the system, keeps them running as their manifests say, stops them at shutdown, and serves the service directory through which every process finds a service. It is the program `/system/servicemgr` of the boot image. It reads the service manifests of the boot image, then those of the root file system and of installed packages. It starts the permission broker first, then the services whose manifest says `start: boot` in an order that honors `after`, and a service that says `on-demand` when the first connection to one of its protocols arrives.
 
-It depends on the [process manager](../processmgr/index.md), which starts it at the request of [init](../init/index.md), binds a directory connection for every process over the control endpoint that it gives the service manager, and runs every spawn and kill that the service manager asks for. It depends on the permission broker for every permission check, on the log service for the output of services, and on the device manager and the ACPI driver at shutdown. [The service directory](directory.md) describes how connections are routed, [Running and restarting services](supervisor.md) how services are started, restarted and stopped, and the reference lists every interface, limit and log line.
+It depends on the [process manager](../processmgr/index.md), which starts it at the request of [init](../init/index.md), binds a directory connection for every process over the control endpoint that it gives the service manager, and runs every spawn and kill that the service manager asks for. It depends on the permission broker for every permission check, on the log service for the output of services, and on the device manager and the ACPI driver at shutdown. [The service directory](directory.md) describes how connections are routed, [Running and restarting services](supervisor.md) how services are started, restarted and stopped, and the [reference](reference.md) lists every interface, limit and log line.
 
 ## Model
 
@@ -177,7 +177,7 @@ Deliberately absent: a wait for a service to be ready before the next one starts
 
 ## Failure modes
 
-The exact state after each call is in the error tables of the reference.
+The exact state after each call is in the error tables of the [reference](reference.md#operations).
 
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|

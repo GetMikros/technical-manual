@@ -7,7 +7,7 @@ description: Clients find services through a directory that the service manager 
 
 The service directory is the interface `mikros.service.Directory`, which the service manager serves to every process on a connection that the process manager bound to the identity of that process. A client asks for a protocol by name with `Connect` and gives a channel end. The directory forwards that end to the service that provides the protocol, with the identity of the caller, and the client then talks to the service directly. `List` and `Watch` tell the named instances of a protocol that processes register through the `Registrar`.
 
-The directory depends on the permission broker for every permission check, on the supervisor to start on-demand services, and on the process manager for the connections that it serves and for the identity of each. [Service manager](index.md) describes the whole program, [Running and restarting services](supervisor.md) the start and restart of the services that the directory waits for, and the reference the operations with their errors.
+The directory depends on the permission broker for every permission check, on the supervisor to start on-demand services, and on the process manager for the connections that it serves and for the identity of each. [Service manager](index.md) describes the whole program, [Running and restarting services](supervisor.md) the start and restart of the services that the directory waits for, and the [reference](reference.md#operations) the operations with their errors.
 
 ## Model
 
@@ -90,7 +90,7 @@ flowchart TD
 
 The reply `OK` means that the end was queued, forwarded with `Provider.Connect` or served by the service manager. It does not say that the connection is made. A queued end is closed when the service does not start, and when its package is withdrawn: the directory drops the queue. A forward to a provider whose channel closed fails without any message. The directory ignores the result of every `Provider.Connect` that it sends, and in these cases the client sees `PEER_CLOSED` on its end after it had the reply `OK`. A refused `Connect` closes the end too. The caller's identity goes to the provider in `Provider.Connect`, so that the service knows who connects.
 
-A protocol with the manager's own provider is served on the end, without the provider states, in the third stage. `Control` has the permission check above. `Registrar`, `Services` and `ServiceControl` have no permission at `Connect`, and their calls decide what each caller may do. `PackageServices` has no permission either: its only check is the app ID, and a caller other than `system.pkgsvc` gets `ACCESS_DENIED`. What `Control.Shutdown` does is in [Running and restarting services](supervisor.md#shutdown), and the access rules of `ServiceControl` are in the reference.
+A protocol with the manager's own provider is served on the end, without the provider states, in the third stage. `Control` has the permission check above. `Registrar`, `Services` and `ServiceControl` have no permission at `Connect`, and their calls decide what each caller may do. `PackageServices` has no permission either: its only check is the app ID, and a caller other than `system.pkgsvc` gets `ACCESS_DENIED`. What `Control.Shutdown` does is in [Running and restarting services](supervisor.md#shutdown), and the access rules of `ServiceControl` are in the [reference](reference.md#servicecontrolstart).
 
 ### The permission check
 
