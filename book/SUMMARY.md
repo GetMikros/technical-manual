@@ -89,6 +89,10 @@
   - [Grants, revocation and confirmation](user/services/permbroker/grants.md)
   - [Registered permissions and system grants](user/services/permbroker/registrations.md)
 - [Log service](user/services/logsvc/index.md)
+  - [Reference](user/services/logsvc/reference.md)
+  - [Log service files](user/services/logsvc/files.md)
+  - [Log service records](user/services/logsvc/records.md)
+  - [Log service sources](user/services/logsvc/sources.md)
 
 ---
 

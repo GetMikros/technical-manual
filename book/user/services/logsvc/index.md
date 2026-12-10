@@ -7,7 +7,7 @@ description: The log service collects the kernel log, client records and process
 
 The log service, `logsvc`, is a boot service that keeps one log of records in memory. Four sources add to it: the kernel log, the clients of `mikros.log.Writer`, the output and error streams that the service manager adds for services through `mikros.log.Sources`, and those that the process manager adds for other processes through `mikros.log.ProcessSources`. Readers take the records through `mikros.log.Reader`, which needs the permission `admin.logs.read`, and through `mikros.log.OwnReader`, which gives each app its own records. The service also appends every record to files on the root file system and the EFI system partition, or to the temporary file system on a live system.
 
-It depends on the [service manager](../../servicemgr/index.md), which starts it, gives it the `log_manage` and `platform_info` boot handles, and forwards each connection with the identity of the caller. Log service records describes the store and the line format of the files, Log service sources how records get in, Log service files the files, and the reference every method, type and limit. How the kernel keeps its own log is in [Diagnostics](../../../kernel/diagnostics/index.md).
+It depends on the [service manager](../../servicemgr/index.md), which starts it, gives it the `log_manage` and `platform_info` boot handles, and forwards each connection with the identity of the caller. [Log service records](records.md) describes the store and the line format of the files, [Log service sources](sources.md) how records get in, [Log service files](files.md) the files, and the [reference](reference.md) every method, type and limit. How the kernel keeps its own log is in [Diagnostics](../../../kernel/diagnostics/index.md).
 
 ## Model
 
@@ -15,10 +15,10 @@ It depends on the [service manager](../../servicemgr/index.md), which starts it,
 
 | State | Owner | Page |
 |---|---|---|
-| The records, with their sequence numbers | `Log.store`, a `Store` | Log service records |
-| The kernel log handle that records of clients are copied into | `Log.kernel` | Log service sources |
-| The tasks that wait for a newer record or for the stop | `Log.waiting` | Log service records |
-| The count of files that have not been written out for the last time, and the stop flag | `Log.open_files`, `Log.stopping` | Log service files |
+| The records, with their sequence numbers | `Log.store`, a `Store` | [Log service records](records.md#the-store) |
+| The kernel log handle that records of clients are copied into | `Log.kernel` | [Log service sources](sources.md#the-kernel-copy) |
+| The tasks that wait for a newer record or for the stop | `Log.waiting` | [Log service records](records.md#waiting-for-records) |
+| The count of files that have not been written out for the last time, and the stop flag | `Log.open_files`, `Log.stopping` | [Log service files](files.md#the-stop) |
 
 Nothing is kept in a file that the service reads again: the records of an earlier boot are not loaded.
 
@@ -26,11 +26,11 @@ Nothing is kept in a file that the service reads again: the records of an earlie
 
 | Protocol | Permission in the manifest | Callers in the tree | Page |
 |---|---|---|---|
-| `mikros.log.Writer` | None. | The runtime's `log` module for a process without a kernel log handle ([the runtime](../../runtime/index.md)), among them the permission broker, the diagnostic service and the terminal service. | Reference |
-| `mikros.log.Reader` | `admin.logs.read`. | The command `logs`, the console's log pane and the `gpudev` library. | Reference |
-| `mikros.log.OwnReader` | None. | The C library, in `mikros_own_log_read`. | Reference |
-| `mikros.log.Sources` | `system.log_sources.create`. | The service manager, through the log service's `Provider` channel. | Reference |
-| `mikros.log.ProcessSources` | None. | The process manager. | Reference |
+| `mikros.log.Writer` | None. | The runtime's `log` module for a process without a kernel log handle ([the runtime](../../runtime/index.md)), among them the permission broker, the diagnostic service and the terminal service. | [Reference](reference.md#writerwrite) |
+| `mikros.log.Reader` | `admin.logs.read`. | The command `logs`, the console's log pane and the `gpudev` library. | [Reference](reference.md#readerread) |
+| `mikros.log.OwnReader` | None. | The C library, in `mikros_own_log_read`. | [Reference](reference.md#ownreaderread) |
+| `mikros.log.Sources` | `system.log_sources.create`. | The service manager, through the log service's `Provider` channel. | [Reference](reference.md#sourcesadd) |
+| `mikros.log.ProcessSources` | None. | The process manager. | [Reference](reference.md#processsourcesadd) |
 
 The service itself checks no permission. [The service directory](../../servicemgr/directory.md#the-permission-check) checks the permission that the manifest names, when a client connects, and the service checks one thing besides: `ProcessSources` is served only to the app ID `system.processmgr`. The service manager connects to `Sources` through the `Provider` channel and so passes no directory check, as [Running and restarting services](../../servicemgr/supervisor.md#launching-a-service) describes. A connection that names an instance, or a protocol that is not one of the five, is not served and its channel is closed.
 
@@ -80,11 +80,11 @@ The service keeps two clients of the service directory: the handle that the star
 
 | Protocol | Served by | Page |
 |---|---|---|
-| `Writer` | `writer::serve`: each `Write` becomes a record with the pid and app ID of the connection's identity. | Log service sources |
-| `Reader` | `reader::serve`: `Read`, and `Follow`, which starts a task that sends `OnRecords` events. | Log service records |
-| `OwnReader` | `own::serve`: `Read` filtered to the app's records. A connection is dropped when the directory duplicate could not be made. | Log service records |
-| `Sources` | `sources::serve`: `Add` starts one task for each stream. | Log service sources |
-| `ProcessSources` | `sources::serve_process`: as `Sources`, for the process manager only. | Log service sources |
+| `Writer` | `writer::serve`: each `Write` becomes a record with the pid and app ID of the connection's identity. | [Log service sources](sources.md#writer) |
+| `Reader` | `reader::serve`: `Read`, and `Follow`, which starts a task that sends `OnRecords` events. | [Log service records](records.md#readers) |
+| `OwnReader` | `own::serve`: `Read` filtered to the app's records. A connection is dropped when the directory duplicate could not be made. | [Log service records](records.md#the-own-reader) |
+| `Sources` | `sources::serve`: `Add` starts one task for each stream. | [Log service sources](sources.md#the-streams) |
+| `ProcessSources` | `sources::serve_process`: as `Sources`, for the process manager only. | [Log service sources](sources.md#the-streams) |
 
 ### The stop
 
@@ -129,7 +129,7 @@ Deliberately absent: a count of the records that were dropped, a way for a reade
 | A follower is too slow | The channel queue to the client is full when an event is sent | The task that sends `OnRecords` ends. The client gets no more events and no error. A second `Follow` does not start another task. | Connect again. |
 | Files cannot be written | The root or the EFI partition does not publish, a connect, `GetRoot` or `Open` fails, or an `Append` fails | An error line, and no more writes to that file. A failed connect or `GetRoot` is not tried again. | None. |
 | The install service is missing | `OwnReader` cannot connect to `mikros.packages.Installer` or its list fails | The reply holds only the records of the client's own app ID. | None. |
-| The directory handles interfere | An `OwnReader` read overlaps a call of the files task during boot | See Log service files. | None. |
+| The directory handles interfere | An `OwnReader` read overlaps a call of the files task during boot | See [Log service files](files.md#waiting-for-the-partitions). | None. |
 
 ## Performance
 
