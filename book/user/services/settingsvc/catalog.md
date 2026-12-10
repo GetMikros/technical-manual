@@ -5,7 +5,7 @@ description: What the catalog of settings holds, how the settings service builds
 
 ## Overview
 
-The catalog is one message that lists the root pages, the sections, the expanders, the notes, the links, every setting of every schema for every user, and the languages, with a version number. The service builds it from the installed schemas, gives it to administrators with `Admin.GetCatalog`, and tells them with `OnCatalogChanged` that the version changed. The build is the `catalog` and `catalog_build` modules of the `mikros-prefs` package, and the message is made by the `catalog` module of the service. Settings service schemas describes where the schemas come from, Settings service generations the version file, and the administrator protocol the two methods.
+The catalog is one message that lists the root pages, the sections, the expanders, the notes, the links, every setting of every schema for every user, and the languages, with a version number. The service builds it from the installed schemas, gives it to administrators with `Admin.GetCatalog`, and tells them with `OnCatalogChanged` that the version changed. The build is the `catalog` and `catalog_build` modules of the `mikros-prefs` package, and the message is made by the `catalog` module of the service. Settings service schemas describes where the schemas come from, Settings service generations the version file, and [the administrator protocol](admin.md) the two methods.
 
 ## Model
 

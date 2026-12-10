@@ -119,8 +119,10 @@
   - [Session manager text login](user/services/sessionmgr/text-login.md)
 - [Settings service](user/services/settingsvc/index.md)
   - [Reference](user/services/settingsvc/reference.md)
+  - [Settings service administrator protocol](user/services/settingsvc/admin.md)
   - [Settings service catalog](user/services/settingsvc/catalog.md)
   - [Settings service values](user/services/settingsvc/values.md)
+  - [Settings service watches](user/services/settingsvc/watches.md)
 - [Diagnostic service](user/services/diagsvc/index.md)
   - [Reference](user/services/diagsvc/reference.md)
 

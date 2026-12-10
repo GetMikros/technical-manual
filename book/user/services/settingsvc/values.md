@@ -5,7 +5,7 @@ description: How the settings service layers, resolves, changes and limits the v
 
 ## Overview
 
-The settings service keeps values in layers and answers each `Get` with the first layer that holds a valid value. An app reaches only its own keys, through `mikros.settings.Preferences`. The rules here are those of the `engine` module of the `mikros-prefs` package, which the service links, and of the checks of `mikros-schema`. [Settings service](index.md) describes the service, Settings service schemas where the schema of a key comes from, Settings service watches how a change is told, and the [reference](reference.md) the methods with their errors. An administrator reads and changes the same layers through the administrator protocol.
+The settings service keeps values in layers and answers each `Get` with the first layer that holds a valid value. An app reaches only its own keys, through `mikros.settings.Preferences`. The rules here are those of the `engine` module of the `mikros-prefs` package, which the service links, and of the checks of `mikros-schema`. [Settings service](index.md) describes the service, Settings service schemas where the schema of a key comes from, [Settings service watches](watches.md) how a change is told, and the [reference](reference.md) the methods with their errors. An administrator reads and changes the same layers through [the administrator protocol](admin.md).
 
 ## Model
 

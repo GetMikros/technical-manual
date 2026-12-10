@@ -7,7 +7,7 @@ description: The settings service keeps the preferences of apps and the system s
 
 The settings service, `settingsvc`, keeps the values that apps and the system settings hold, in layers, in the state folder `/system/state/settingsvc`, and serves them. It serves `mikros.settings.Preferences` to every app, `mikros.settings.Registry` to the install service and the accounts service only, and `mikros.settings.Admin` to holders of `system.settings.manage`. It takes the schemas that declare the settings from the system image, from the registry and from the base copies of system apps, builds the catalog of them for the Settings app, and tells watchers of changes.
 
-It depends on the [service manager](../../servicemgr/index.md), which starts it and forwards each connection with the identity of the client, on the [permission broker](../permbroker/index.md), which it asks before it applies a protected change, and on the [log service](../logsvc/index.md). The install service registers the schemas of packages. Generations describes the files, [values](values.md) the layers and limits, schemas the schema files and the registry, [the catalog](catalog.md) its build and version, watches the events, the administrator protocol the changes that ask the broker, and the [reference](reference.md) the methods of `Preferences` and `Registry` with the types, limits and log lines.
+It depends on the [service manager](../../servicemgr/index.md), which starts it and forwards each connection with the identity of the client, on the [permission broker](../permbroker/index.md), which it asks before it applies a protected change, and on the [log service](../logsvc/index.md). The install service registers the schemas of packages. Generations describes the files, [values](values.md) the layers and limits, schemas the schema files and the registry, [the catalog](catalog.md) its build and version, [watches](watches.md) the events, [the administrator protocol](admin.md) the changes that ask the broker, and the [reference](reference.md) the methods of `Preferences` and `Registry` with the types, limits and log lines.
 
 ## Model
 
@@ -19,7 +19,7 @@ It depends on the [service manager](../../servicemgr/index.md), which starts it 
 | The schemas, their translations, and the root pages | The engine's table of owners, from files and from the store | Schemas |
 | The catalog, its version and its message | The engine and `State`, with the file `catalog.version` | [Catalog](catalog.md) |
 | Transient values | The engine, until they expire | [Values](values.md#transient-values) |
-| Connections, watches, lost events, the versions told to administrators | `State` | Watches |
+| Connections, watches, lost events, the versions told to administrators | `State` | [Watches](watches.md) |
 
 ### Who connects
 
@@ -120,7 +120,7 @@ Deliberately absent: a time limit on the broker's answer, a limit on the number 
 | The broker does not allow | The administrator or the session manager refused | The change returns `DENIED`. | Ask again. |
 | The broker does not answer | A question stays open | The `Admin` connection that asked serves nothing else. Other connections work. | Close the connection. |
 | The process ends | A panic, `TERM`, or a crash | Every connection closes, and the manager starts it again, up to five times in 60 seconds. After that the state is `FAILED`, and `ServiceControl.Start` starts it. | The client library connects again. |
-| An event is not queued | A client's channel refuses it | The watch is marked lost and resent at the next tick (Watches). | Automatic. |
+| An event is not queued | A client's channel refuses it | The watch is marked lost and resent at the next tick ([Watches](watches.md#lost-events)). | Automatic. |
 | A schema file is not valid | A package or the image has an error in it | The file is ignored and logged, at start, and refused at registration (Schemas). | Correct it. |
 | A memory object cannot be made | The kernel has no memory for the reply | `GetSchema`, `GetL10n` and `GetCatalog` return `NO_RESOURCES`. | Repeat. |
 
@@ -138,7 +138,7 @@ Deliberately absent: a time limit on the broker's answer, a limit on the number 
 - The service trusts the identity that the service manager forwards with a connection. A client cannot name its own app ID or user, and a client of `Preferences` cannot name another owner than its own.
 - `Preferences` refuses the app IDs that many programs share, and refuses every change of a key that is of scope `system`, of protection `admin` or kept by its owner. It never gives the value of a key that its owner keeps.
 - `Registry` takes its calls from two app IDs and drops the connections of all others. The service does not check that the owner a caller names is its own.
-- `Admin` is open to a client that holds `system.settings.manage` when it connects. A change that only an administrator should make asks the broker with `Request` and never `Check`, so that an administrator is asked each time and the answer is for that one call. The client is told only `DENIED` or `UNAVAILABLE` of the broker's state. The administrator page has the rules.
+- `Admin` is open to a client that holds `system.settings.manage` when it connects. A change that only an administrator should make asks the broker with `Request` and never `Check`, so that an administrator is asked each time and the answer is for that one call. The client is told only `DENIED` or `UNAVAILABLE` of the broker's state. [The administrator page](admin.md) has the rules.
 - The values of keys are never in a log line, and are left out of the reason of a question when a permission protects reading the key.
 - Every list and file that a client or a package gives is bounded before it is kept: files, translations, schemas, keys, watches and calls, as the [limits table](reference.md#limits-and-constants) lists.
 

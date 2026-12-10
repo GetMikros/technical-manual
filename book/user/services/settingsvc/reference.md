@@ -5,7 +5,7 @@ description: Every method and event of mikros.settings.Preferences and Registry 
 
 ## Overview
 
-The settings service serves `mikros.settings.Preferences` (7 methods and 1 event) and `mikros.settings.Registry` (3 methods) on the connections that the service manager forwards, and `mikros.settings.Admin` (13 methods and 2 events), whose cards are on the administrator page. [Settings service](index.md) describes the service. The pages on [values](values.md), schemas, [the catalog](catalog.md), watches and generations describe how it works. The ordinal of a method is the number after `@` in its MIDL file.
+The settings service serves `mikros.settings.Preferences` (7 methods and 1 event) and `mikros.settings.Registry` (3 methods) on the connections that the service manager forwards, and `mikros.settings.Admin` (13 methods and 2 events), whose cards are on [the administrator page](admin.md). [Settings service](index.md) describes the service. The pages on [values](values.md), schemas, [the catalog](catalog.md), [watches](watches.md) and generations describe how it works. The ordinal of a method is the number after `@` in its MIDL file.
 
 The methods return the value of `SettingsError` that this page lists under Errors, not a `mikros.base.Status`. A connection that the service manager cannot make fails before the service sees it, as [the service directory](../../servicemgr/directory.md) says. In the rows `Access`, `public` is the policy of the method: any process that connects may call it, and the service looks at the app ID and the user of the identity that the service manager forwarded with the connection. A `Value` that holds a member that this version does not know is refused with `INVALID_VALUE` wherever a request carries one. A write that fails returns `NO_SPACE` or `UNAVAILABLE`, and the stored values are then as before.
 
@@ -161,8 +161,8 @@ Ordinal 8, an event.
 
 | Field | Value |
 |---|---|
-| Parameters | `watch`, the number that `Watch` returned. `entries`, at most 32 entries whose keys are relative to the app. `origin`, as Settings service watches says. |
-| Effects | Sent on the connection of the watch, for the cases that Settings service watches lists. |
+| Parameters | `watch`, the number that `Watch` returned. `entries`, at most 32 entries whose keys are relative to the app. `origin`, as [Settings service watches](watches.md#origins) says. |
+| Effects | Sent on the connection of the watch, for the cases that [Settings service watches](watches.md#behavior) lists. |
 
 ### `Registry.RegisterSchema`
 
