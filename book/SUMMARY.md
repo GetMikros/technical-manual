@@ -165,6 +165,8 @@
     - [partition](user/drivers/storage/partition/index.md)
       - [Reference](user/drivers/storage/partition/reference.md)
   - [File systems](user/drivers/filesystems/index.md)
+    - [btrfs](user/drivers/filesystems/btrfs/index.md)
+      - [Nodes](user/drivers/filesystems/btrfs/nodes.md)
     - [fat](user/drivers/filesystems/fat/index.md)
     - [exfat](user/drivers/filesystems/exfat/index.md)
 

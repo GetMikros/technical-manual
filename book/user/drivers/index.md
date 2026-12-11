@@ -24,7 +24,7 @@ This page lists them and shows how a root device leads to each. The rules that t
 | [virtioblk](storage/virtioblk/index.md) | Storage | `pci:v1af4d1042` | normal | `dma` | A virtio block disk. |
 | [usbstorage](storage/usbstorage/index.md) | Storage | `usb:c08s06p50` | normal | `dma` | USB mass storage disks. |
 | [partition](storage/partition/index.md) | Storage | `storage:disk` | normal | none | The partitions of a disk. |
-| btrfs | File systems | `gpt:fa730af6-8ba3-42d9-b155-466909d08135`, `fs:btrfs` | normal | none | The root file system. |
+| [btrfs](filesystems/btrfs/index.md) | File systems | `gpt:fa730af6-8ba3-42d9-b155-466909d08135`, `fs:btrfs` | normal | none | The root file system. |
 | [fat](filesystems/fat/index.md) | File systems | `gpt:c12a7328-f81f-11d2-ba4b-00a0c93ec93b`, `fs:fat` | normal | none | FAT volumes and the EFI system partition. |
 | [exfat](filesystems/exfat/index.md) | File systems | `fs:exfat` | normal | none | exFAT volumes. |
 | ps2 | Input | `acpi:i8042` | normal | `ioports` | The PS/2 keyboard and mouse. |
