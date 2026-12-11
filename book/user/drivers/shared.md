@@ -5,7 +5,7 @@ description: The code that several drivers share, with the cards of what it serv
 
 ## Overview
 
-Some behavior belongs to more than one driver: it lives in libraries under `user/lib`, which each driver links. This page describes it once, with the cards of the protocols it serves, so that the pages of the drivers say only what is theirs. It covers the storage code (`mikros-storage`), the virtio transport (`mikros-virtio`) and the input devices (`mikros-evdev` and `mikros-inputdev`). The GPU device library and the FAT file server are described with their drivers, on the display drivers page and the file system drivers page.
+Some behavior belongs to more than one driver: it lives in libraries under `user/lib`, which each driver links. This page describes it once, with the cards of the protocols it serves, so that the pages of the drivers say only what is theirs. It covers the storage code (`mikros-storage`), the virtio transport (`mikros-virtio`) and the input devices (`mikros-evdev` and `mikros-inputdev`). The GPU device library and the FAT file server are described with their drivers, on the display drivers page and [the file system drivers page](filesystems/index.md).
 
 The page depends on the [PCI bus driver](platform/pcibus/index.md), through which every PCI driver reaches its function, and on the [device manager](../services/devicemgr/index.md), which publishes the services.
 

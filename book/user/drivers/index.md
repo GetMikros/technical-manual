@@ -25,8 +25,8 @@ This page lists them and shows how a root device leads to each. The rules that t
 | [usbstorage](storage/usbstorage/index.md) | Storage | `usb:c08s06p50` | normal | `dma` | USB mass storage disks. |
 | [partition](storage/partition/index.md) | Storage | `storage:disk` | normal | none | The partitions of a disk. |
 | btrfs | File systems | `gpt:fa730af6-8ba3-42d9-b155-466909d08135`, `fs:btrfs` | normal | none | The root file system. |
-| fat | File systems | `gpt:c12a7328-f81f-11d2-ba4b-00a0c93ec93b`, `fs:fat` | normal | none | FAT volumes and the EFI system partition. |
-| exfat | File systems | `fs:exfat` | normal | none | exFAT volumes. |
+| [fat](filesystems/fat/index.md) | File systems | `gpt:c12a7328-f81f-11d2-ba4b-00a0c93ec93b`, `fs:fat` | normal | none | FAT volumes and the EFI system partition. |
+| [exfat](filesystems/exfat/index.md) | File systems | `fs:exfat` | normal | none | exFAT volumes. |
 | ps2 | Input | `acpi:i8042` | normal | `ioports` | The PS/2 keyboard and mouse. |
 | usbhid | Input | `usb:c03` | normal | none | USB keyboards, mice and pointers. |
 | basicgraphics | Display | `platform:boot-framebuffer`, `display:boot-framebuffer`, `platform:basic-render` | fallback | none | The boot framebuffer and a software render device. |
@@ -73,7 +73,7 @@ flowchart TD
 
 - The libraries that several drivers use are on [Shared driver code](shared.md): the block protocols and pinned memory of the storage drivers, the virtio transport, and the input devices.
 - The display drivers share the GPU device library and the protocols of `mikros.gpu`, on the display drivers page.
-- The FAT and exFAT drivers share one file server, on the file system drivers page.
+- The FAT and exFAT drivers share one file server, on [the file system drivers page](filesystems/index.md).
 - Every driver answers `mikros.driver.Driver` and keeps its own channel to the device manager. The `Start` of each is described on its page; a start that finds the device in the wrong state, or is a second start, answers `BAD_STATE`. The drivers answer `PrepareShutdown` with `NOT_SUPPORTED`, except the ACPI server.
 
 ## Invariants

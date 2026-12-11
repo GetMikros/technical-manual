@@ -164,6 +164,9 @@
       - [Reference](user/drivers/storage/usbstorage/reference.md)
     - [partition](user/drivers/storage/partition/index.md)
       - [Reference](user/drivers/storage/partition/reference.md)
+  - [File systems](user/drivers/filesystems/index.md)
+    - [fat](user/drivers/filesystems/fat/index.md)
+    - [exfat](user/drivers/filesystems/exfat/index.md)
 
 ---
 

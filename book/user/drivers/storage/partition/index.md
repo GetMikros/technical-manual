@@ -7,7 +7,7 @@ description: The partition driver reads the GPT or MBR of each disk, adds a devi
 
 The partition driver drives each device with the hardware ID `storage:disk`, which the disk drivers ([AHCI](../ahci/index.md), [NVMe](../nvme/index.md), [virtio block](../virtioblk/index.md) and [USB storage](../usbstorage/index.md)) publish. `Start` reads the disk's partition table through the `mikros.storage.Block` channel that it gets as the bus channel: a GUID partition table, or else a master boot record with its extended boot records, or else a file system that starts at the first block of the disk. It adds a child device `part-<n>` for each partition, with hardware IDs for the table's type, the file system that its first bytes show and `storage:partition`. On the bus channel that `ConnectChild` gives, it serves `Block` for the partition by forwarding to the disk, and it publishes the partition's raw access service of the class `storage`. It never writes the table.
 
-The file system drivers (btrfs, FAT and exFAT) and the device manager's volume handling bind to the devices it adds. The [reference](reference.md) has its limits.
+The file system drivers (btrfs, [FAT](../../filesystems/fat/index.md) and [exFAT](../../filesystems/exfat/index.md)) and the device manager's volume handling bind to the devices it adds. The [reference](reference.md) has its limits.
 
 ## Model
 
