@@ -147,6 +147,8 @@
   - [Platform and buses](user/drivers/platform/index.md)
     - [acpi](user/drivers/platform/acpi/index.md)
       - [Reference](user/drivers/platform/acpi/reference.md)
+    - [pcibus](user/drivers/platform/pcibus/index.md)
+      - [Reference](user/drivers/platform/pcibus/reference.md)
 
 ---
 

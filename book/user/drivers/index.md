@@ -16,7 +16,7 @@ This page lists them and shows how a root device leads to each. The rules that t
 | Driver | Area | Matches | Kind | Needs | What it does |
 |---|---|---|---|---|---|
 | [acpi](platform/acpi/index.md) | Platform | `platform:acpi` | normal | `bus`, `ioports` | Runs ACPICA, adds the namespace's devices, routes interrupts, powers off, restarts. |
-| pcibus | Platform | `platform:pci-host-ecam` | normal | `bus`, `dma` | Finds the PCI functions, claims their BARs, serves their configuration, interrupts and reset. |
+| [pcibus](platform/pcibus/index.md) | Platform | `platform:pci-host-ecam` | normal | `bus`, `dma` | Finds the PCI functions, claims their BARs, serves their configuration, interrupts and reset. |
 | xhci | Platform | `pci:c0c0330` | normal | `dma` | The USB host: enumerates devices and serves their interfaces. |
 | rtc | Platform | `acpi:pnp0b00`, `acpi:pnp0b01`, `acpi:pnp0b02` | normal | `ioports` | The CMOS real-time clock. |
 | ahci | Storage | `pci:c010601` | normal | `dma` | SATA disks. |

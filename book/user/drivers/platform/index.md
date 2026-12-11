@@ -5,7 +5,7 @@ description: The drivers of the platform. The ACPI server and the PCI bus driver
 
 ## Overview
 
-Four drivers make the devices that other drivers bind to, and one of them is a device itself. The [ACPI server](acpi/index.md) adds the devices that the firmware describes in the ACPI namespace and serves power control. The PCI bus driver adds the PCI functions behind each host bridge and serves their configuration space, interrupts and DMA. The xHCI driver adds the devices of the USB bus, as interfaces. The real-time clock driver is a leaf: it drives the CMOS clock that the ACPI server adds, for the time service.
+Four drivers make the devices that other drivers bind to, and one of them is a device itself. The [ACPI server](acpi/index.md) adds the devices that the firmware describes in the ACPI namespace and serves power control. The [PCI bus driver](pcibus/index.md) adds the PCI functions behind each host bridge and serves their configuration space, interrupts and DMA. The xHCI driver adds the devices of the USB bus, as interfaces. The real-time clock driver is a leaf: it drives the CMOS clock that the ACPI server adds, for the time service.
 
 Each of them is bound to a device by its hardware ID, as [the drivers page](../index.md) lists, and each has a concept page and a reference page.
 
