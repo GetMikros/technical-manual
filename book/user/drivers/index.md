@@ -21,9 +21,9 @@ This page lists them and shows how a root device leads to each. The rules that t
 | [rtc](platform/rtc/index.md) | Platform | `acpi:pnp0b00`, `acpi:pnp0b01`, `acpi:pnp0b02` | normal | `ioports` | The CMOS real-time clock. |
 | [ahci](storage/ahci/index.md) | Storage | `pci:c010601` | normal | `dma` | SATA disks. |
 | [nvme](storage/nvme/index.md) | Storage | `pci:c010802` | normal | `dma` | NVMe namespaces. |
-| virtioblk | Storage | `pci:v1af4d1042` | normal | `dma` | A virtio block disk. |
-| usbstorage | Storage | `usb:c08s06p50` | normal | `dma` | USB mass storage disks. |
-| partition | Storage | `storage:disk` | normal | none | The partitions of a disk. |
+| [virtioblk](storage/virtioblk/index.md) | Storage | `pci:v1af4d1042` | normal | `dma` | A virtio block disk. |
+| [usbstorage](storage/usbstorage/index.md) | Storage | `usb:c08s06p50` | normal | `dma` | USB mass storage disks. |
+| [partition](storage/partition/index.md) | Storage | `storage:disk` | normal | none | The partitions of a disk. |
 | btrfs | File systems | `gpt:fa730af6-8ba3-42d9-b155-466909d08135`, `fs:btrfs` | normal | none | The root file system. |
 | fat | File systems | `gpt:c12a7328-f81f-11d2-ba4b-00a0c93ec93b`, `fs:fat` | normal | none | FAT volumes and the EFI system partition. |
 | exfat | File systems | `fs:exfat` | normal | none | exFAT volumes. |

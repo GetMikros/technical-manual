@@ -5,7 +5,7 @@ description: The AHCI driver takes a SATA host controller over from firmware, st
 
 ## Overview
 
-The AHCI driver drives a PCI function of class `010601`, an AHCI SATA host bus adapter (HBA). `Start` takes the HBA over from firmware, resets it, sets up and starts each port that it implements, and identifies the SATA disks on the ports. It adds each disk with 48-bit addressing as a child device `disk-<port>` with the hardware ID `storage:disk`, serves `mikros.storage.Block` for it on the bus channel that `ConnectChild` gives, and publishes its raw access service of the class `storage`. The partition driver is the usual client of a disk's `Block`.
+The AHCI driver drives a PCI function of class `010601`, an AHCI SATA host bus adapter (HBA). `Start` takes the HBA over from firmware, resets it, sets up and starts each port that it implements, and identifies the SATA disks on the ports. It adds each disk with 48-bit addressing as a child device `disk-<port>` with the hardware ID `storage:disk`, serves `mikros.storage.Block` for it on the bus channel that `ConnectChild` gives, and publishes its raw access service of the class `storage`. The [partition driver](../partition/index.md) is the usual client of a disk's `Block`.
 
 The driver depends on the [PCI bus driver](../../platform/pcibus/index.md) for the HBA's register BAR, its interrupt and DMA, on the [device manager](../../../services/devicemgr/index.md) for the devices it adds and the `DMA` resource, and on the [shared storage code](../../shared.md) for the `Block` protocol, the pinned memory and the raw access service. The [reference](reference.md) has its limits.
 

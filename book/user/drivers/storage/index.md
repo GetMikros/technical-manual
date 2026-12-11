@@ -5,7 +5,7 @@ description: The AHCI, NVMe, virtio block and USB storage drivers publish disks,
 
 ## Overview
 
-Five drivers make storage. Four of them drive a controller and publish a disk device with the hardware ID `storage:disk` for each disk: the [AHCI driver](ahci/index.md) for SATA, the [NVMe driver](nvme/index.md), the virtio block driver and the USB storage driver. The partition driver binds to each of these disks and publishes the partitions of its table, with the type of the table and the file system that its first bytes show. The file system drivers bind to those partitions.
+Five drivers make storage. Four of them drive a controller and publish a disk device with the hardware ID `storage:disk` for each disk: the [AHCI driver](ahci/index.md) for SATA, the [NVMe driver](nvme/index.md), the [virtio block driver](virtioblk/index.md) and the [USB storage driver](usbstorage/index.md). The [partition driver](partition/index.md) binds to each of these disks and publishes the partitions of its table, with the type of the table and the file system that its first bytes show. The file system drivers bind to those partitions.
 
 All of them serve `mikros.storage.Block` on the channel that `ConnectChild` gives, and a raw access service of the class `storage`, with the code on [Shared driver code](../shared.md), which describes the protocol.
 

@@ -5,7 +5,7 @@ description: The NVMe driver brings up an NVMe controller with one admin and one
 
 ## Overview
 
-The NVMe driver drives a PCI function of class `010802`, an NVM Express controller. `Start` brings the controller up with one admin queue pair and one I/O queue pair, identifies it and its active namespaces, and adds each namespace that has 512- or 4096-byte blocks and no metadata as a child device `disk-<nsid>` with the hardware ID `storage:disk`. It serves `mikros.storage.Block` for a namespace on the bus channel that `ConnectChild` gives, and publishes the namespace's raw access service of the class `storage`. The partition driver is the usual client.
+The NVMe driver drives a PCI function of class `010802`, an NVM Express controller. `Start` brings the controller up with one admin queue pair and one I/O queue pair, identifies it and its active namespaces, and adds each namespace that has 512- or 4096-byte blocks and no metadata as a child device `disk-<nsid>` with the hardware ID `storage:disk`. It serves `mikros.storage.Block` for a namespace on the bus channel that `ConnectChild` gives, and publishes the namespace's raw access service of the class `storage`. The [partition driver](../partition/index.md) is the usual client.
 
 It depends on the [PCI bus driver](../../platform/pcibus/index.md) for the controller's BAR 0, its interrupts and DMA, on the [device manager](../../../services/devicemgr/index.md) for devices and the `DMA` resource, and on the [shared storage code](../../shared.md) for the `Block` protocol. The [reference](reference.md) has its limits.
 

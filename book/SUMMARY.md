@@ -158,6 +158,12 @@
       - [Reference](user/drivers/storage/ahci/reference.md)
     - [nvme](user/drivers/storage/nvme/index.md)
       - [Reference](user/drivers/storage/nvme/reference.md)
+    - [virtioblk](user/drivers/storage/virtioblk/index.md)
+      - [Reference](user/drivers/storage/virtioblk/reference.md)
+    - [usbstorage](user/drivers/storage/usbstorage/index.md)
+      - [Reference](user/drivers/storage/usbstorage/reference.md)
+    - [partition](user/drivers/storage/partition/index.md)
+      - [Reference](user/drivers/storage/partition/reference.md)
 
 ---
 

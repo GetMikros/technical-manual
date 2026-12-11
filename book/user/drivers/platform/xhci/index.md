@@ -5,7 +5,7 @@ description: The xHCI driver is the USB host process of one xHCI controller. It 
 
 ## Overview
 
-The xHCI driver drives a PCI function of class `0c0330`, an xHCI USB controller. One process serves one controller. It takes the controller over from firmware, brings it up with a command ring and the event ring of interrupter 0, enumerates the devices on the root hub ports and on the hubs behind them, selects each device's first configuration, and adds a device for each interface of it, named `usb-<port>-<interface>`. The driver of an interface, such as the mass storage driver or the HID driver, gets `mikros.usb.Interface` on the bus channel that `ConnectChild` gives it, and moves data only through its own interface's endpoints.
+The xHCI driver drives a PCI function of class `0c0330`, an xHCI USB controller. One process serves one controller. It takes the controller over from firmware, brings it up with a command ring and the event ring of interrupter 0, enumerates the devices on the root hub ports and on the hubs behind them, selects each device's first configuration, and adds a device for each interface of it, named `usb-<port>-<interface>`. The driver of an interface, such as the [mass storage driver](../../storage/usbstorage/index.md) or the HID driver, gets `mikros.usb.Interface` on the bus channel that `ConnectChild` gives it, and moves data only through its own interface's endpoints.
 
 The driver depends on the [PCI bus driver](../pcibus/index.md) for the controller's BAR, interrupts and DMA, and on the [device manager](../../../services/devicemgr/index.md) for the devices it adds and for the `DMA` resource. The cards of `Interface` are in the [reference](reference.md).
 

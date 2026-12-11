@@ -13,7 +13,7 @@ The page depends on the [PCI bus driver](platform/pcibus/index.md), through whic
 
 ### What the library gives a disk driver
 
-A disk driver implements the trait `Disk` for each disk it drives: the `BlockInfo` it reports, the `DMA` resource and the bus transaction initiator (BTI) from which buffers are made and pinned, whether buffers must be below 4 GiB, and its transfers (reads and writes of the pages at physical addresses, a flush and a discard). It makes a `Writer` for the disk, and calls `serve_bus` for each bus channel that `ConnectChild` gives and `serve_provider` for the provider that it publishes with the class `storage`. The disk drivers are [AHCI](storage/ahci/index.md), [NVMe](storage/nvme/index.md), virtio block and USB storage, and the partition driver forwards the same protocol for a partition.
+A disk driver implements the trait `Disk` for each disk it drives: the `BlockInfo` it reports, the `DMA` resource and the bus transaction initiator (BTI) from which buffers are made and pinned, whether buffers must be below 4 GiB, and its transfers (reads and writes of the pages at physical addresses, a flush and a discard). It makes a `Writer` for the disk, and calls `serve_bus` for each bus channel that `ConnectChild` gives and `serve_provider` for the provider that it publishes with the class `storage`. The disk drivers are [AHCI](storage/ahci/index.md), [NVMe](storage/nvme/index.md), [virtio block](storage/virtioblk/index.md) and [USB storage](storage/usbstorage/index.md), and the [partition driver](storage/partition/index.md) forwards the same protocol for a partition.
 
 A disk that has no BTI, as a USB storage disk, has buffers that are pinned memory objects made from the `DMA` resource, and its transfers move the data of the memory object instead of physical pages.
 
@@ -155,7 +155,7 @@ A controller driver adds a disk device with two properties: `serial`, the serial
 
 ## Virtio transport
 
-The library `mikros-virtio` is what the virtio block driver and the virtio GPU driver use to drive a modern virtio PCI device. A driver calls `Transport::start` with the function's bus channel, the `DMA` resource, the features it implements and the number of virtqueues.
+The library `mikros-virtio` is what the [virtio block driver](storage/virtioblk/index.md) and the virtio GPU driver use to drive a modern virtio PCI device. A driver calls `Transport::start` with the function's bus channel, the `DMA` resource, the features it implements and the number of virtqueues.
 
 ### Initialization
 
