@@ -28,7 +28,7 @@ This page lists them and shows how a root device leads to each. The rules that t
 | [fat](filesystems/fat/index.md) | File systems | `gpt:c12a7328-f81f-11d2-ba4b-00a0c93ec93b`, `fs:fat` | normal | none | FAT volumes and the EFI system partition. |
 | [exfat](filesystems/exfat/index.md) | File systems | `fs:exfat` | normal | none | exFAT volumes. |
 | [ps2](input/ps2/index.md) | Input | `acpi:i8042` | normal | `ioports` | The PS/2 keyboard and mouse. |
-| usbhid | Input | `usb:c03` | normal | none | USB keyboards, mice and pointers. |
+| [usbhid](input/usbhid/index.md) | Input | `usb:c03` | normal | none | USB keyboards, mice and pointers. |
 | basicgraphics | Display | `platform:boot-framebuffer`, `display:boot-framebuffer`, `platform:basic-render` | fallback | none | The boot framebuffer and a software render device. |
 | virtiogpu | Display | `pci:v1af4d1050` | normal | `dma` | A virtio GPU display. |
 
@@ -72,7 +72,7 @@ flowchart TD
 ### What drivers share
 
 - The libraries that several drivers use are on [Shared driver code](shared.md): the block protocols and pinned memory of the storage drivers, the virtio transport, and the input devices.
-- The display drivers share the GPU device library and the protocols of `mikros.gpu`, on the display drivers page.
+- The display drivers share the GPU device library and the protocols of `mikros.gpu`, on [the display drivers page](display/index.md).
 - The FAT and exFAT drivers share one file server, on [the file system drivers page](filesystems/index.md).
 - Every driver answers `mikros.driver.Driver` and keeps its own channel to the device manager. The `Start` of each is described on its page; a start that finds the device in the wrong state, or is a second start, answers `BAD_STATE`. The drivers answer `PrepareShutdown` with `NOT_SUPPORTED`, except the ACPI server.
 

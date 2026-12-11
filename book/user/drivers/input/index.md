@@ -5,7 +5,7 @@ description: The PS/2 driver and the USB HID driver publish keyboards, mice and 
 
 ## Overview
 
-Two drivers make input devices: the [PS/2 driver](ps2/index.md) for the i8042 keyboard and mouse, and the USB HID driver for the human interface devices on USB. Each publishes one service of the class `input` for each device. The service serves `mikros.input.Input`, which lets one reader at a time open a `Device` connection and receive the device's events; the compositor, the console and the session manager are the readers.
+Two drivers make input devices: the [PS/2 driver](ps2/index.md) for the i8042 keyboard and mouse, and the [USB HID driver](usbhid/index.md) for the human interface devices on USB. Each publishes one service of the class `input` for each device. The service serves `mikros.input.Input`, which lets one reader at a time open a `Device` connection and receive the device's events; the compositor, the console and the session manager are the readers.
 
 The code that publishes the devices and keeps their state is on [Shared driver code](../shared.md), with the cards of the protocols.
 

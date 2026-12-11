@@ -173,6 +173,9 @@
   - [Input](user/drivers/input/index.md)
     - [ps2](user/drivers/input/ps2/index.md)
       - [Reference](user/drivers/input/ps2/reference.md)
+    - [usbhid](user/drivers/input/usbhid/index.md)
+      - [Reference](user/drivers/input/usbhid/reference.md)
+  - [Display](user/drivers/display/index.md)
 
 ---
 

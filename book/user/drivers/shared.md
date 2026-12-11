@@ -5,7 +5,7 @@ description: The code that several drivers share, with the cards of what it serv
 
 ## Overview
 
-Some behavior belongs to more than one driver: it lives in libraries under `user/lib`, which each driver links. This page describes it once, with the cards of the protocols it serves, so that the pages of the drivers say only what is theirs. It covers the storage code (`mikros-storage`), the virtio transport (`mikros-virtio`) and the input devices (`mikros-evdev` and `mikros-inputdev`). The GPU device library and the FAT file server are described with their drivers, on the display drivers page and [the file system drivers page](filesystems/index.md).
+Some behavior belongs to more than one driver: it lives in libraries under `user/lib`, which each driver links. This page describes it once, with the cards of the protocols it serves, so that the pages of the drivers say only what is theirs. It covers the storage code (`mikros-storage`), the virtio transport (`mikros-virtio`) and the input devices (`mikros-evdev` and `mikros-inputdev`). The GPU device library and the FAT file server are described with their drivers, on [the display drivers page](display/index.md) and [the file system drivers page](filesystems/index.md).
 
 The page depends on the [PCI bus driver](platform/pcibus/index.md), through which every PCI driver reaches its function, and on the [device manager](../services/devicemgr/index.md), which publishes the services.
 
@@ -177,7 +177,7 @@ A split virtqueue takes a request as a chain of buffers, each a physical address
 
 ## Input devices
 
-The library `mikros-inputdev`, with the event model of `mikros-evdev`, publishes the keyboards, mice and pointers of the [PS/2 driver](input/ps2/index.md) and the USB HID driver. A driver makes an `InputDevice` for each device with its description and a `Backend` that sets LEDs, publishes it with `PublishService` as the class `input`, and reports each group of events.
+The library `mikros-inputdev`, with the event model of `mikros-evdev`, publishes the keyboards, mice and pointers of the [PS/2 driver](input/ps2/index.md) and the [USB HID driver](input/usbhid/index.md). A driver makes an `InputDevice` for each device with its description and a `Backend` that sets LEDs, publishes it with `PublishService` as the class `input`, and reports each group of events.
 
 ### Events
 
