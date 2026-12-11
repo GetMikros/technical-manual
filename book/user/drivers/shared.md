@@ -155,7 +155,7 @@ A controller driver adds a disk device with two properties: `serial`, the serial
 
 ## Virtio transport
 
-The library `mikros-virtio` is what the [virtio block driver](storage/virtioblk/index.md) and the virtio GPU driver use to drive a modern virtio PCI device. A driver calls `Transport::start` with the function's bus channel, the `DMA` resource, the features it implements and the number of virtqueues.
+The library `mikros-virtio` is what the [virtio block driver](storage/virtioblk/index.md) and the [virtio GPU driver](display/virtiogpu/index.md) use to drive a modern virtio PCI device. A driver calls `Transport::start` with the function's bus channel, the `DMA` resource, the features it implements and the number of virtqueues.
 
 ### Initialization
 

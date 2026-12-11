@@ -176,6 +176,10 @@
     - [usbhid](user/drivers/input/usbhid/index.md)
       - [Reference](user/drivers/input/usbhid/reference.md)
   - [Display](user/drivers/display/index.md)
+    - [basicgraphics](user/drivers/display/basicgraphics/index.md)
+      - [Reference](user/drivers/display/basicgraphics/reference.md)
+    - [virtiogpu](user/drivers/display/virtiogpu/index.md)
+      - [Reference](user/drivers/display/virtiogpu/reference.md)
 
 ---
 

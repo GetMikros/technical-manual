@@ -5,7 +5,7 @@ description: How the display drivers publish a GPU device, who owns the display,
 
 ## Overview
 
-A display driver, the basic graphics driver or the virtio GPU driver, publishes one GPU device with the library `mikros-gpudev`: the service class `gpu`, whose protocol `device.gpu` serves `mikros.gpu.Device`. A client opens the display or the render part of the device through it. One client at a time owns the display, with a `Display` connection; while none does, the library shows the system log on the driver's screen. The compositor and the console are the clients of the display.
+A display driver, the [basic graphics driver](basicgraphics/index.md) or the [virtio GPU driver](virtiogpu/index.md), publishes one GPU device with the library `mikros-gpudev`: the service class `gpu`, whose protocol `device.gpu` serves `mikros.gpu.Device`. A client opens the display or the render part of the device through it. One client at a time owns the display, with a `Display` connection; while none does, the library shows the system log on the driver's screen. The compositor and the console are the clients of the display.
 
 This page describes the part that the drivers share: the library, the log screen and the three protocols, `Device`, `Display` and `Render`, with a card for each method. What a driver does differently is on its own pages. It depends on the [device manager](../../services/devicemgr/index.md) for the device, on the [permission broker](../../services/permbroker/index.md) for the permission to own the display, and on the [log service](../../services/logsvc/index.md) for the records it shows.
 

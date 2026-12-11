@@ -29,8 +29,8 @@ This page lists them and shows how a root device leads to each. The rules that t
 | [exfat](filesystems/exfat/index.md) | File systems | `fs:exfat` | normal | none | exFAT volumes. |
 | [ps2](input/ps2/index.md) | Input | `acpi:i8042` | normal | `ioports` | The PS/2 keyboard and mouse. |
 | [usbhid](input/usbhid/index.md) | Input | `usb:c03` | normal | none | USB keyboards, mice and pointers. |
-| basicgraphics | Display | `platform:boot-framebuffer`, `display:boot-framebuffer`, `platform:basic-render` | fallback | none | The boot framebuffer and a software render device. |
-| virtiogpu | Display | `pci:v1af4d1050` | normal | `dma` | A virtio GPU display. |
+| [basicgraphics](display/basicgraphics/index.md) | Display | `platform:boot-framebuffer`, `display:boot-framebuffer`, `platform:basic-render` | fallback | none | The boot framebuffer and a software render device. |
+| [virtiogpu](display/virtiogpu/index.md) | Display | `pci:v1af4d1050` | normal | `dma` | A virtio GPU display. |
 
 No `driver.yaml` of these sets `boot` or `priority`; every driver is in the boot image by its package metadata, as [the manifests chapter](../manifests/index.md) says. Each of the seven drivers that needs `dma` is started only when an IOMMU isolates DMA.
 
