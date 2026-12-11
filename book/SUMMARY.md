@@ -142,6 +142,8 @@
     - [Line discipline](user/services/termsvc/line-discipline.md)
   - [diagsvc](user/services/diagsvc/index.md)
     - [Reference](user/services/diagsvc/reference.md)
+- [Drivers](user/drivers/index.md)
+  - [Shared code](user/drivers/shared.md)
 
 ---
 
