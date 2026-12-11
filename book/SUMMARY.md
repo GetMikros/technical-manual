@@ -149,6 +149,10 @@
       - [Reference](user/drivers/platform/acpi/reference.md)
     - [pcibus](user/drivers/platform/pcibus/index.md)
       - [Reference](user/drivers/platform/pcibus/reference.md)
+    - [xhci](user/drivers/platform/xhci/index.md)
+      - [Reference](user/drivers/platform/xhci/reference.md)
+    - [rtc](user/drivers/platform/rtc/index.md)
+      - [Reference](user/drivers/platform/rtc/reference.md)
 
 ---
 
