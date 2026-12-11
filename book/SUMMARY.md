@@ -166,9 +166,13 @@
       - [Reference](user/drivers/storage/partition/reference.md)
   - [File systems](user/drivers/filesystems/index.md)
     - [btrfs](user/drivers/filesystems/btrfs/index.md)
+      - [Reference](user/drivers/filesystems/btrfs/reference.md)
       - [Nodes](user/drivers/filesystems/btrfs/nodes.md)
     - [fat](user/drivers/filesystems/fat/index.md)
     - [exfat](user/drivers/filesystems/exfat/index.md)
+  - [Input](user/drivers/input/index.md)
+    - [ps2](user/drivers/input/ps2/index.md)
+      - [Reference](user/drivers/input/ps2/reference.md)
 
 ---
 
