@@ -19,8 +19,8 @@ This page lists them and shows how a root device leads to each. The rules that t
 | [pcibus](platform/pcibus/index.md) | Platform | `platform:pci-host-ecam` | normal | `bus`, `dma` | Finds the PCI functions, claims their BARs, serves their configuration, interrupts and reset. |
 | [xhci](platform/xhci/index.md) | Platform | `pci:c0c0330` | normal | `dma` | The USB host: enumerates devices and serves their interfaces. |
 | [rtc](platform/rtc/index.md) | Platform | `acpi:pnp0b00`, `acpi:pnp0b01`, `acpi:pnp0b02` | normal | `ioports` | The CMOS real-time clock. |
-| ahci | Storage | `pci:c010601` | normal | `dma` | SATA disks. |
-| nvme | Storage | `pci:c010802` | normal | `dma` | NVMe namespaces. |
+| [ahci](storage/ahci/index.md) | Storage | `pci:c010601` | normal | `dma` | SATA disks. |
+| [nvme](storage/nvme/index.md) | Storage | `pci:c010802` | normal | `dma` | NVMe namespaces. |
 | virtioblk | Storage | `pci:v1af4d1042` | normal | `dma` | A virtio block disk. |
 | usbstorage | Storage | `usb:c08s06p50` | normal | `dma` | USB mass storage disks. |
 | partition | Storage | `storage:disk` | normal | none | The partitions of a disk. |

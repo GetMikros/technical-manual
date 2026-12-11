@@ -153,6 +153,11 @@
       - [Reference](user/drivers/platform/xhci/reference.md)
     - [rtc](user/drivers/platform/rtc/index.md)
       - [Reference](user/drivers/platform/rtc/reference.md)
+  - [Storage](user/drivers/storage/index.md)
+    - [ahci](user/drivers/storage/ahci/index.md)
+      - [Reference](user/drivers/storage/ahci/reference.md)
+    - [nvme](user/drivers/storage/nvme/index.md)
+      - [Reference](user/drivers/storage/nvme/reference.md)
 
 ---
 
