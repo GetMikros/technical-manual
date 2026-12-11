@@ -144,6 +144,9 @@
     - [Reference](user/services/diagsvc/reference.md)
 - [Drivers](user/drivers/index.md)
   - [Shared code](user/drivers/shared.md)
+  - [Platform and buses](user/drivers/platform/index.md)
+    - [acpi](user/drivers/platform/acpi/index.md)
+      - [Reference](user/drivers/platform/acpi/reference.md)
 
 ---
 
