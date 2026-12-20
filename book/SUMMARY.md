@@ -211,6 +211,7 @@
   - [System administration](user/programs/system/index.md)
     - [Reporting and running](user/programs/system/running.md)
     - [Setup and tests](user/programs/system/session.md)
+- [System apps](user/apps/index.md)
 
 ---
 
