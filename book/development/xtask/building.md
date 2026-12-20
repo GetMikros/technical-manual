@@ -11,7 +11,7 @@ The system is built in three steps. `cargo xtask build` compiles the boot progra
 
 ### Kinds
 
-A build has a kind, chosen with `--kind`; `build`, `image`, `run` and the tests take it, with the default `debug`.
+A build has a kind, chosen with `--kind`; `build`, `image`, `run`, `debug` and the tests take it, with the default `debug`.
 
 | Kind | Build profile | What differs |
 |---|---|---|
@@ -29,7 +29,7 @@ A system has an edition, chosen with `--edition`, with the default `desktop`. Th
 
 ### Stand-ins
 
-In every kind but `production`, a desktop image also holds stand-ins: a development stand-in for the shell and a development account, so that a developer can log in. The account's password is its name followed by `-password`. The image prints a notice that says so and that the image must not be published.
+In every kind but `production`, a desktop image also holds stand-ins: a development stand-in for the shell and a development account, so that a developer can log in. The account has a known password, which the image prints in a notice that also says that the image must not be published.
 
 ## Behavior
 
@@ -50,14 +50,14 @@ It writes:
 | `target/x86_64-unknown-none/PROFILE/kernel` | The kernel, and the debug information split from it as `.build-id/XX/REST.debug` |
 | `user/target/x86_64-unknown-mikros/PROFILE/` | The user-space programs |
 | `target/ported/NAME/` | The build and install folders of the ports |
-| `target/boot/KIND/` | `boot.img`, and `system.img` or `system-desktop.img`; the images of tests |
+| `target/boot/KIND/` | `boot.img`, and `system.img` or `system-desktop.img`; for the tests, the archives of the test images, which `image --tests` puts on a disk and `test` boots |
 | `target/c/NAME/` | The test-only C programs |
 
 It prints a line for each result: `built PATH`; `checked PATH holds no MP services protocol GUID` for the bootloader, `checked PATH uses no x87 or vector state` for the kernel, and `checked PATH has the debug build's settings` for the kernel of the `debug` and `diag` kinds; and `ok PATH` for the fonts. It builds nothing that cargo can show unchanged, and a second run with nothing changed does little. The first run builds LLVM and every port, which takes a long time. It needs the Rust component `rust-src` for the standard library, and not the firmware.
 
 ### sysroot
 
-`cargo xtask sysroot` has no flags. It builds LLVM from source into `target/llvm` when that is not there (needing `cmake`, `ninja`, `tar` and `patch` on the host), checks that clang and lld are the pinned LLVM and that clang supports the target, and writes `target/sysroot`:
+`cargo xtask sysroot` has no flags. It builds LLVM from source into `target/llvm` when that is not there (needing `cmake`, `ninja`, `tar`, `patch` and `clang` on the host), checks that clang and lld are the pinned LLVM and that clang supports the target, and writes `target/sysroot`:
 
 | Path | Holds |
 |---|---|
@@ -88,8 +88,8 @@ The image has a GPT with two partitions:
 
 | Partition | Holds |
 |---|---|
-| `EFI system partition`, FAT32, label `EFI SYSTEM`; its size is the files and a quarter more and 16 MiB, rounded up to whole MiB and at least 64 MiB | `EFI/Mikros/bootmenu.efi`, a copy of it as `EFI/BOOT/BOOTX64.EFI`, `EFI/Mikros/mikrosboot.efi` and `EFI/Mikros/boot.conf`, whose command line is `root=PARTUUID=GUID`, followed by `live` with `--live`, `renew_guids` except with `--tests`, and `kaslr=off` for the `fuzz` kind |
-| `Mikros`, a btrfs file system made by the host's `mkfs.btrfs` | The subvolume `@system` with one read-only subvolume for the system version, named `VERSION-KIND`, the subvolumes that are shared between versions (`config`, `state`, `logs`, `drivers`, `libraries`, `apps`, `public`, `users`), and the link `current` to the version that boots |
+| `EFI system partition`, FAT32, label `EFI SYSTEM`; its size is the files and a quarter more and 16 MiB, rounded up to whole MiB and at least 64 MiB | `EFI/Mikros/bootmenu.efi`, a copy of it as `EFI/BOOT/BOOTX64.EFI`, `EFI/Mikros/mikrosboot.efi`, `EFI/Mikros/boot.conf` and, with `--signed`, the key files in `EFI/Mikros/keys`, as [the boot chapter](../../boot/index.md) lists them; `boot.conf`'s command line is `root=PARTUUID=GUID`, followed by `live` with `--live`, `renew_guids` except with `--tests`, and `kaslr=off` for the `fuzz` kind |
+| `Mikros`, a btrfs file system made by the host's `mkfs.btrfs` | The directory `@system` with one subvolume for the system version, named `VERSION-KIND` (`VERSION-production` for `staging`), and the link `current` to the version that boots, and the subvolumes that are shared between versions (`config`, `state`, `logs`, `drivers`, `libraries`, `apps`, `public`, `users`) |
 
 The partition GUIDs are random for each image, and the command line asks the system to make new ones at its first boot, except for a test image. Signing a key that does not exist yet creates `mikros.key` and `mikros.crt` in the key folder; a missing `HOME` is `HOME is not set`. How the partitions are used at boot is in [the boot chapter](../../boot/index.md).
 
@@ -106,7 +106,7 @@ A folder of `--demos` is checked before anything is built: it has to hold only t
 ## Invariants
 
 - A command writes under `target`, `user/target` or, for `casefold`, the one table file; no command changes any other file of the repository.
-- A kind and an edition that name an image name the same files in `build`, `image` and `run`.
+- A kind and an edition that name an image name the same files in `build`, `image` and `run`; `debug` writes the image of its kind and of the desktop edition anew, with kernel address randomization off.
 - `staging` is built as `production`.
 
 ## Failure modes

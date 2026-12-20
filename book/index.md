@@ -24,4 +24,4 @@ A part is a folder of `book/` named in lowercase, and it appears in the sidebar 
 | Graphics | The GPU protocol, the graphics stack, Vulkan and Mesa, and display mechanisms: buffers, presentation timing, input routing, Wayland and its extensions. |
 | SDK | What programs build against: the native API for C and Rust, the POSIX layer, the standard libraries, library naming and versioning, the toolchain and the target. |
 | Compatibility | Linux programs in a micro VM, and Windows programs. |
-| Development | The tools of the repository: the build tool xtask, which sets up the host, builds and images the system, runs, debugs and tests it and checks changes. |
+| Development | The build tool xtask: setting up the host, building and imaging the system, running, debugging and testing it, and checking changes. |

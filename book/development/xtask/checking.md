@@ -1,6 +1,6 @@
 ---
 title: Checking changes and fuzzing
-description: What cargo xtask check verifies before a change is pushed, in order, with its limits and messages, and how cargo xtask fuzz runs one of the fuzz targets of tools/fuzz on the host.
+description: What cargo xtask check verifies before a change is pushed, in order, with its limits and messages, and how cargo xtask fuzz runs one fuzz target on the host.
 ---
 
 ## Overview
@@ -50,7 +50,7 @@ xtask has no rule about the subject line of a commit and no list of forbidden tr
 
 ## fuzz
 
-`cargo xtask fuzz TARGET [--time SECONDS]` runs the fuzz target `TARGET` on the host with `cargo fuzz run`, in an optimized build with debug assertions and the address sanitizer, for `--time` seconds (default 60). It needs `cargo-fuzz`, which [`setup`](setup.md) checks. The output of libFuzzer goes to the terminal, and new inputs are kept where `cargo-fuzz` keeps them. A name that is not a target is `no fuzz target NAME; the targets are LIST`, and a failing run is `fuzz target NAME failed`. The targets are those of the folders `kernel/fuzz`, `boot/mikrosboot/fuzz` and `tools/fuzz`. The six targets of `tools/fuzz` are:
+`cargo xtask fuzz TARGET [--time SECONDS]` runs the fuzz target `TARGET` on the host with `cargo fuzz run`, in an optimized build with debug assertions and the address sanitizer, for `--time` seconds (default 60). It needs `cargo-fuzz`, which [`setup`](setup.md) checks. The output of libFuzzer goes to the terminal, and new inputs are kept in the folder `corpus/TARGET` of the fuzz project, which is in the source tree. A name that is not a target is `no fuzz target NAME; the targets are LIST`, and a failing run is `fuzz target NAME failed`. The targets are those of the folders `kernel/fuzz`, `boot/mikrosboot/fuzz` and `tools/fuzz`. The six targets of `tools/fuzz` are:
 
 | Target | What it fuzzes |
 |---|---|
@@ -65,7 +65,7 @@ xtask has no rule about the subject line of a commit and no list of forbidden tr
 
 ## Invariants
 
-- `check` changes no source file; it writes under `target` and `user/target`.
+- `check` changes no source file; it writes under `target` and `user/target`, and `fuzz` adds inputs to the corpus of its target.
 - A problem that `check` collects and the first tool failure are never both reported: a tool failure ends the command at once.
 - A fuzz target that fails exits with status 1.
 
@@ -74,7 +74,7 @@ xtask has no rule about the subject line of a commit and no list of forbidden tr
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
 | `failed TEXT` lines and `error: N check(s) failed` | One or more checks fail | Exit status 1 | Correct each problem |
-| `error: git rev-list --no-merges --reverse BASE..HEAD failed: ...` | The base branch does not exist | Only the error is printed, after the other checks | Name a branch with `--base` |
+| `error: git rev-list --no-merges --reverse BASE..HEAD failed: ...` | The base branch does not exist | The other checks have run; only the error is printed | Name a branch with `--base` |
 | `the settings schema of PACKAGE: REASON` | `settingsgen check` rejects the schema | A problem | Correct `settings.yaml` |
 | `failed to run cargo fuzz; install it with cargo xtask setup` | `cargo` itself cannot start | Exit status 1 | Install cargo |
 | `fuzz target NAME failed` | `cargo fuzz` ends with an error, also when `cargo-fuzz` is missing | Exit status 1 | Run `cargo xtask setup`, then read the output |

@@ -11,7 +11,7 @@ description: The commands of cargo xtask, the tool that sets up the host, builds
 
 ### The commands
 
-There are 16 commands. The first column links to the page that describes the command.
+There are 16 commands. The first column links to the page that describes a command that has one.
 
 | Command | What it does |
 |---|---|
@@ -32,7 +32,7 @@ There are 16 commands. The first column links to the page that describes the com
 | `btrfs [--host]` | Builds Linux's btrfs code on the btrfs shim into a static library, for Mikros or for the build host |
 | `dawn [--test] [--kind K] [--timeout S]` | Builds Dawn, the WebGPU library, for Mikros; with `--test` it also builds the test program, boots a system whose only test it is and fails unless it passes; `--kind` and `--timeout` (default 240 seconds) need `--test`; it takes the machine flags |
 
-The last three build one port each into a library; they are described with [the ports](../../user/ports/index.md).
+The last three build one port each into a library; their flags are in the table, and what they build is described with [the ports](../../user/ports/index.md).
 
 ### A developer's order
 
@@ -55,11 +55,11 @@ xtask writes under `target` in the repository, and the user-space programs under
 | Folder | Holds | Written by |
 |---|---|---|
 | `target/firmware/RELEASE` | The pinned firmware of a release, `code.fd` and `vars.fd`; the Secure Boot firmware is a release of its own | `setup` |
-| `target/sources`, `target/ported`, `target/prebuilt` | Unpacked ports, their builds and prebuilt libraries | `build`, `sysroot` |
+| `target/sources`, `target/ported`, `target/prebuilt` | Unpacked ports, their builds and prebuilt libraries, and the downloaded archives | `setup`, `build`, `sysroot`, `casefold` |
 | `target/llvm`, `target/meson`, `target/cmake` | The pinned toolchain and build tools | `sysroot`, `build` |
 | `target/sysroot` | The headers and libraries for C and C++ | `sysroot` |
 | `target/x86_64-unknown-uefi`, `target/x86_64-unknown-none` | The boot programs, the kernel and its debug information | `build` |
-| `target/boot/KIND` | The boot and system archives, and the images of tests | `build` |
+| `target/boot/KIND` | The boot and system archives, and the archives of the test images | `build`, `test` |
 | `target/image` | The disk images, their firmware variables and serial logs | `image`, `run`, `debug` |
 | `target/test` | The runs of `test` | `test`, `dawn` |
 | `target/c`, `target/syzkaller/mikros` | The test-only C programs; the system-call descriptions of the `fuzz` kind | `build` |
@@ -73,15 +73,15 @@ The build kinds and editions that many commands take are described on [the build
 
 ### Exit status and messages
 
-A command that succeeds exits with status 0. A command that fails writes `error: ` and the chain of causes on one line, joined by `: `, from the outermost to the innermost, to standard error and exits with status 1; there are no other codes from xtask itself. A mistake in the flags is reported by the argument parser, which prints its usage and exits with status 2. Every command takes `--help`. A command prints a line for each file it makes, such as `built PATH`, `created PATH` or `wrote PATH`, and nothing for a step that had nothing to do.
+A command that succeeds exits with status 0. A command that fails writes `error: ` and the chain of causes on one line, joined by `: `, from the outermost to the innermost, to standard error and exits with status 1; there are no other codes from xtask itself. A mistake in the flags is reported by the argument parser, which prints its usage and exits with status 2. Every command takes `--help`. A command prints a line for each file it makes, such as `built PATH`, `created PATH` or `wrote PATH`; the downloads of `setup` print `ok` for a file that is there already.
 
 ### The environment
 
-xtask reads `CARGO`, the cargo to call, which cargo sets itself and which otherwise defaults to `cargo`, and `HOME`, for the default folder of the signing key of `image --signed`. It sets the variables that cargo needs to build the standard library for Mikros when it builds user space. It reads no other variables, and its flags are the only other settings. The machine flags of the commands that start QEMU are on [the page on running](running.md#the-machine).
+xtask reads `CARGO`, the cargo to call, which cargo sets itself and which otherwise defaults to `cargo`, and `HOME`, for the default folder of the signing key of `image --signed`. It sets the variables that cargo needs to build the standard library for Mikros when it builds user space. It also reads `TMPDIR`, for the monitor sockets of `test`. It reads no other variables, and its flags are the only other settings. The machine flags of the commands that start QEMU are on [the page on running](running.md#the-machine).
 
 ## Invariants
 
-- A command changes only `target`, `user/target` and, for `casefold`, one table file in the source tree.
+- A command writes under `target` and `user/target`, and besides that only the key folder of `image --signed`, the one table file of `casefold` and the corpus folder of a fuzz target; `setup --install` runs the install commands of the distribution after each is confirmed.
 - A failing command exits with status 1 and a message that starts with `error: `.
 - Two commands that name the same kind and edition mean the same build.
 
@@ -95,4 +95,4 @@ xtask reads `CARGO`, the cargo to call, which cargo sets itself and which otherw
 
 ## Security considerations
 
-xtask runs the host's tools with the developer's rights, downloads the sources and the firmware that its pins name and checks their SHA-256 sums before it uses them, and writes only under the repository. It starts QEMU and GDB for the developer; their rights are the developer's. It makes no network connection except the downloads of the pins.
+xtask runs the host's tools with the developer's rights, downloads the sources and the firmware that its pins name and checks their SHA-256 sums before it uses them, and writes under the repository and, for a signing key, under the developer's home. It starts QEMU and GDB for the developer; their rights are the developer's. It makes no network connection except the downloads of the pins, and the installs that `setup --install` offers.

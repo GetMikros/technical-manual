@@ -5,7 +5,7 @@ description: What cargo xtask test runs and in what order, its flags and default
 
 ## Overview
 
-`cargo xtask test` runs every test of the repository. It first runs the unit tests on the build host and replays the stored corpora of the fuzz targets, then builds the test images and runs about 30 passes in QEMU, each of which boots a test image and watches the guest. The passes are grouped into four lanes that run side by side. The command has no summary line: it exits with status 0 when every pass passed, and otherwise lists the lanes that failed. This page describes the command, and not the tests themselves. The page depends on [running the system](running.md), whose machine flags it takes, on [the ports](../../user/ports/input.md#the-tests), whose `xkbcommon` tests it runs on the host, and on [`selftest`](../../user/programs/system/session.md#selftest), which runs the system tests inside the guest.
+`cargo xtask test` runs every test of the repository. It first runs the unit tests on the build host and replays the stored corpora of the fuzz targets, then builds the test images and runs the passes of the table below in QEMU, each of which boots a test image and watches the guest. The passes are grouped into four lanes that run side by side. The command has no summary line: it exits with status 0 when every pass passed, and otherwise lists the lanes that failed. This page describes the command, and not the tests themselves. The page depends on [running the system](running.md), whose machine flags it takes, on [the ports](../../user/ports/input.md#the-tests), whose `xkbcommon` tests it runs on the host, and on [`selftest`](../../user/programs/system/session.md#selftest), which runs the system tests inside the guest.
 
 ## Model
 
@@ -38,7 +38,7 @@ The passes are in four lanes. A lane runs its passes one after another and stops
 
 ### The passes
 
-Each pass boots a test image or a scenario of the test init and prints its own line when it passes (the second column).
+Each pass boots a test image or a scenario of the test init; where the second column is a line in code font, the pass prints it when it passes.
 
 | Lane | Pass | What it boots and checks |
 |---|---|---|
@@ -52,7 +52,7 @@ Each pass boots a test image or a scenario of the test init and prints its own l
 | kernel | `boot menu runs passed` | The boot menu, including the runs with a previous version on the disk |
 | kernel | `Secure Boot runs passed` | A signed image boots on the Secure Boot firmware with its key enrolled, and an unsigned one is refused |
 | system | `power-off run passed` | The power button is pressed and the machine powers off |
-| system | System tests | `selftest` runs every program of `/system/bin/tests`, in up to three boots: plain, on the AMD IOMMU unless `--no-iommu`, and with page-table isolation, not in `fuzz`; it prints `system tests passed: N` and the same with `on AMD-Vi` and `with kernel page-table isolation` |
+| system | System tests | `selftest` runs every program of `/system/bin/tests`, in up to three boots: plain, on the AMD IOMMU unless `--no-iommu`, and with page-table isolation, not in `fuzz`; it prints the runner reads the lines of `selftest` and prints `system tests passed: N`, and the same `on AMD-Vi` and `with kernel page-table isolation` |
 | system | `desktop run passed` and `real shell run passed`, not in `production` | The desktop test system, and the system with the real shell |
 | system | `USB volumes run passed` | Volumes on USB sticks |
 | system | `namespaces run passed`, `accounts run passed`, `live run passed` | Process namespaces, accounts and a live image |
@@ -60,7 +60,7 @@ Each pass boots a test image or a scenario of the test init and prints its own l
 | disks | `root disk runs passed`, `fresh GUIDs run passed`, `dirty ESP run passed`, `missing boot disk run passed` | The root on NVMe and AHCI disks, new partition GUIDs, a dirty EFI system partition, and a missing boot disk |
 | disks | `bus restart runs passed`, `ACPI restart run passed` | A restart of the bus driver, on virtio, NVMe and AHCI, and of the ACPI server |
 | disks | `input run passed`, `console run passed` | PS/2 and USB input devices, and a login on console 2, after which the session of the first user on console 1 runs `ls` |
-| setup | `setup run passed` | The first-boot setup, answered through the console, and a script of about 50 commands |
+| setup | `setup run passed` | The first-boot setup, answered through the console, and a script of commands that it types |
 | setup | `takeover run passed`, `durability run passed` | A takeover of the seat, and writes to disks that are checked after a cut |
 
 No pass needs KVM or an Intel processor: a pass falls back to QEMU's emulation. The passes of the machine, of the desktop and of the scenarios use the plain VGA device whatever `--gpu` says.
@@ -78,15 +78,15 @@ The base is `--timeout`, 240 seconds by default. The boot of the AMD-Vi passes, 
 
 ### The machine
 
-Every pass uses the machine of [`run`](running.md#the-machine) with these changes: no display, the `isa-debug-exit` device, a `edu` device, an NVMe disk, an AHCI disk, a USB stick on the xHCI controller, a hub with a USB keyboard, a watchdog, and no reboot (the passes that restart the machine allow it). The serial port goes to a file. The CPU is the host's under KVM and QEMU's `max` otherwise. The isolation pass uses the host's processor with the capability `RDCL_NO` hidden under KVM on an Intel host, and otherwise QEMU's `max` with the vendor `GenuineIntel`; `--emulated-isolation` forces the second. The memory is 3G.
+Every pass uses the machine of [`run`](running.md#the-machine) with these changes: no display, the `isa-debug-exit` device, a `edu` device, an NVMe disk, an AHCI disk, a USB stick on the xHCI controller, a hub with a USB keyboard, a watchdog, no display window (`-display none`), and no reboot (the passes that restart the machine allow it). The serial port goes to a file. The CPU is the host's under KVM and QEMU's `max` otherwise. The isolation pass uses the host's processor with the capability `RDCL_NO` hidden under KVM on an Intel host, and otherwise QEMU's `max` with the vendor `GenuineIntel`; `--emulated-isolation` forces the second. The memory is 3G.
 
 ### Files
 
 | Path | Holds |
 |---|---|
 | `target/boot/KIND` | The boot archive `test-boot.img` and the test images |
-| `target/test/KIND` | The disks and serial logs of the first passes, `disk.img` and `serial.log`, `amd-iommu-disk.img` and `amd-iommu-serial.log`, `isolation-disk.img` and so on, and the scratch disks `nvme.img`, `ahci.img`, `usb.img` and `virtio.img` with their `.writes` logs |
-| `target/test/KIND/NAME` | The folder of each pass, with its `disk.img`, `serial.log` and screen dumps |
+| `target/test/KIND` | The disks and serial logs of the kernel lane, `disk.img` and `serial.log`, `amd-iommu-disk.img` and `amd-iommu-serial.log`, `isolation-disk.img` and so on, and the scratch disks of the kernel lane |
+| `target/test/KIND/NAME` | The folder of each other pass, with its `disk.img`, `serial.log`, screen dumps and its own scratch disks `nvme.img`, `ahci.img`, `usb.img` and `virtio.img` with their `.writes` logs |
 
 The monitor sockets are in the temporary folder, `TMPDIR` when it is set.
 
@@ -101,7 +101,7 @@ The monitor sockets are in the temporary folder, `TMPDIR` when it is set.
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
 | `the host unit tests failed` | A unit test fails | Exit status 1 before any QEMU pass | Run `cargo test` for the package |
-| `fuzz target NAME failed` | `cargo-fuzz` is missing, or the replay of the corpus of NAME fails | The replay stops at that target; exit status 1 | Run `cargo xtask setup --install`, then read the output |
+| `fuzz target NAME failed` | `cargo-fuzz` is missing, or the replay of the corpus of NAME fails | The replay stops at that target; exit status 1 | Run `cargo xtask setup` (with `--install` to install it), then read the output |
 | `the firmware is missing; fetch it with cargo xtask setup` | `setup` was not run | The integration pass stops | Run `cargo xtask setup` |
 | `integration tests... failed: REASON; serial output in LOG` | A pass failed | The lane stops; `the LANE lane failed` | Read the serial log |
 | `the integration tests timed out after N s; serial output in LOG` | The guest did not end | QEMU is killed | Raise `--timeout` or read the log |
