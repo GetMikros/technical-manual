@@ -7,7 +7,7 @@ description: How the session manager starts the compositor of a user's session, 
 
 A user's desktop is the compositor, started by the session manager as the leader of a login session of its own, with the user's identity. It starts in one of two ways: from a text session, through `Desktop.StartDesktop` or after a text login of a user whose login mode is `DESKTOP`, and from the greeter's `Login` for such a user. The session manager gives it a `Compositor` channel, a `Session` channel and the seat, serves the `Session` channel, forwards the Wayland, opener and file picker connections of the user's apps to it, and ends its login session when the compositor exits or the text session it came from ends.
 
-At most one desktop runs or starts at a time. The `StartDesktop` card is in [the reference](reference.md#desktopstartdesktop), the greeter's side in [the greeter](greeter.md), the seat in [seats](seats.md) and the questions that the `Session` channel carries in [authorization and elevation](authorization.md). What the compositor does with its channels is not described here.
+At most one desktop runs or starts at a time. The `StartDesktop` card is in [the reference](reference.md#desktopstartdesktop), the greeter's side in [the greeter](greeter.md), the seat in [seats](seats.md) and the questions that the `Session` channel carries in [authorization and elevation](authorization.md). What the compositor does with its channels is described with [the compositor](../../programs/compositor/index.md#connections).
 
 ## Model
 
@@ -156,7 +156,7 @@ The manifest provides `wayland`, `mikros.desktop.Opener` and `mikros.desktop.Fil
 | A process of the greeter account, user 1, while the compositor in greeter mode runs | `wayland` | `Compositor.Connect` of the greeter's compositor. |
 | Any other client, or when no compositor runs for it | Any | The server end is dropped, which closes the connection, and nothing is logged. |
 
-The three messages are one-way. The identity is the `ClientIdentity` that the service manager forwarded. A failed send is logged as "forwarding a {protocol} connection failed". The client's user is compared with the desktop's user only: a process of that user in the text session is forwarded as well. The greeter's compositor takes `wayland` only, so an opener or file picker connection from the greeter account is dropped.
+The three messages are one-way. The identity is the `ClientIdentity` that the service manager forwarded. A failed send is logged as "forwarding a {protocol} connection failed". The client's user is compared with the desktop's user only: a process of that user in the text session is forwarded as well. The greeter's compositor takes `wayland` only, so an opener or file picker connection from the greeter account is dropped. The compositor of a user's session serves `Connect` only; it logs and drops `ConnectOpener` and `ConnectFilePicker` too (see [the compositor](../../programs/compositor/index.md#connections)).
 
 ### The Session channel
 
