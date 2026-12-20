@@ -209,6 +209,8 @@
     - [Sorting, counting and making text](user/programs/text/transforming.md)
   - [Archives and sums](user/programs/archives/index.md)
   - [System administration](user/programs/system/index.md)
+    - [Reporting and running](user/programs/system/running.md)
+    - [Setup and tests](user/programs/system/session.md)
 
 ---
 

@@ -77,3 +77,19 @@ The tables of a tool list its operands (with their kind, and whether one is requ
 | `services` | Lists and controls services | [System administration](system/index.md#services) |
 | `volumes` | Lists, mounts and ejects volumes | [System administration](system/index.md#volumes) |
 | `devices` | Lists devices | [System administration](system/index.md#devices) |
+| `logs` | Writes and follows the system log | [Reporting and running](system/running.md#logs) |
+| `ps` | Lists the processes | [Reporting and running](system/running.md#ps) |
+| `uname` | Writes what system this is | [Reporting and running](system/running.md#uname) |
+| `uptime` | Writes how long the system has run | [Reporting and running](system/running.md#uptime) |
+| `hostname` | Writes the host name | [Reporting and running](system/running.md#hostname) |
+| `whoami` | Writes the caller's user | [Reporting and running](system/running.md#whoami) |
+| `date` | Writes and sets the time | [Reporting and running](system/running.md#date) |
+| `env` | Runs a command with a changed environment | [Reporting and running](system/running.md#env) |
+| `timeout` | Runs a command with a time limit | [Reporting and running](system/running.md#timeout) |
+| `sleep` | Waits | [Reporting and running](system/running.md#sleep) |
+| `true` | Succeeds | [Reporting and running](system/running.md#true-and-false) |
+| `false` | Fails | [Reporting and running](system/running.md#true-and-false) |
+| `clear` | Clears the screen | [Reporting and running](system/running.md#clear) |
+| `setup` | Makes the computer's name and first account | [Setup and tests](system/session.md#setup) |
+| `desktop` | Starts the desktop from the text console | [Setup and tests](system/session.md#desktop) |
+| `selftest` | Runs the tests of a test image | [Setup and tests](system/session.md#selftest) |
