@@ -1,11 +1,11 @@
 ---
 title: The settings generator settingsgen
-description: What settingsgen does with the settings.yaml of an app. It checks the schema and its translations and writes typed accessors for Rust and C. Its commands, input forms, who runs it and its exit status.
+description: settingsgen checks the settings.yaml of an app and its translations and writes typed accessors for Rust and C. It takes a package or the image's settings folder, and exits with status 0, 1 or 2.
 ---
 
 ## Overview
 
-`settingsgen` is a command-line tool in `tools/settingsgen` that reads the settings schema of an app, the file `settings.yaml`, and does one of three things: it checks the schema with its translations, or it writes the typed accessors that the app's code uses for its settings, in Rust or in C. The accessors are written for the [client library](../../user/lib/config/settings/index.md), which they call, so that an app reads a setting by a type with a name and a default and not by a key in a string. The tool applies the rules of the [schema file](../../user/services/settingsvc/schemas.md), which the settings service also applies, and adds the rules that a name in generated code needs. [`cargo xtask check`](../xtask/checking.md) runs its `check` command on every system app and on the schemas of the image. What the generated code is made of is in the [reference](reference.md).
+`settingsgen` is a command-line tool in `tools/settingsgen` that reads the settings schema of an app, the file `settings.yaml`, and does one of three things: it checks the schema with its translations, or it writes the typed accessors that the app's code uses for its settings, in Rust or in C. The accessors are written for the [client library](../../user/lib/config/settings/index.md), which they call, so that an app reads a setting by a type with a name and a default and not by a key in a string. The tool applies the rules of the [schema file](../../user/services/settingsvc/schemas.md), which the settings service also applies, and adds the rules that a name in generated code needs. [`cargo xtask check`](../xtask/checking.md) runs its `check` command on every system app that has a `settings.yaml` and on the schemas of the image. What the generated code is made of is in the [reference](reference.md).
 
 ## Model
 
@@ -15,7 +15,7 @@ The tool takes one folder, in one of two forms:
 
 | Form | The folder | Owner |
 |---|---|---|
-| A package | A package of an app: a `settings.yaml` and, beside it, a folder `l10n` with the translations `*.yaml` | Named with `--owner ID`, which has to be the `owner` of the file |
+| A package | A package of an app: a `settings.yaml` and, beside it, a folder `l10n` with the translations `*.yaml` | Named with `--owner ID`, which has to be the `owner` of the file, the ID of the app (for a system app, `system.mikros.NAME`) |
 | The image | A folder laid out as `/system/share/settings`, selected with `--image`: one file `OWNER.yaml` for each owner, the file `pages.yaml` with the root pages, and a folder `l10n` | The file's name without `.yaml`, which has to be the `owner` of the file; the commands that write name the owner whose accessors they write with `--owner` |
 
 In the package form a schema is read as a third-party schema; in the image form every schema is read as a first-party schema, and a setting's `place` is checked against `pages.yaml`. The image form needs `pages.yaml`: when it is missing, the one problem is `file_missing` for it, with the line 0, and when it is missing or has an error, no place is checked. A translation in the image form is checked for its form only.
@@ -26,23 +26,17 @@ A command that writes makes one file in the folder that `--out` names, which it 
 
 ## Behavior
 
-### The command line
+### The commands
 
-`settingsgen COMMAND FOLDER [OPTIONS]`; the options may also come before the folder and in any order, and a repeated `--owner` or `--out` replaces the earlier one.
+`settingsgen` has three commands. Their options and arguments are in the [reference](reference.md#operations).
 
 | Command | What it does |
 |---|---|
-| `check` | Reads the files and reports their problems; writes nothing, and takes no `--out` |
-| `rust` | Does what `check` does and, when there is no error, writes `settings_accessors.rs`; needs `--out` |
-| `c` | The same, writing `settings_accessors.h`; needs `--out` |
+| `check` | Reads the files and reports their problems; writes nothing |
+| `rust` | Does what `check` does and, when there is no error, writes `settings_accessors.rs` |
+| `c` | The same, writing `settings_accessors.h` |
 
-| Option | Meaning |
-|---|---|
-| `--owner ID` | The owner of the schema. Needed in the package form. In the image form it is only for `rust` and `c`, which write the accessors of that owner, and `check --image` takes none |
-| `--image` | The folder is in the image form |
-| `--out FOLDER` | The folder that the generated file goes to |
-
-An option is written in full, with its value as the next argument; a folder is given once. The generated Rust needs `std` and the crate `mikros_settings`, and the C needs `mikros/settings_client.h` on its include path; the app includes the generated file itself.
+The generated Rust needs `std` and the crate `mikros_settings`, and the C needs `mikros/settings_client.h` on its include path; the app includes the generated file itself.
 
 ### A run
 
@@ -51,7 +45,7 @@ An option is written in full, with its value as the next argument; a folder is g
 3. When any file has an error, the command ends with status 1 and writes nothing, whatever the command was. A warning does not fail it. In the image form one broken schema of any owner fails the run, also when only the accessors of another owner are asked.
 4. For `check` that is the end, with status 0. `rust` and `c` pick the schema of `--owner` and write the file.
 
-A schema problem is printed as `FILE:LINE: error: CODE KEY` or `FILE:LINE: warning: CODE KEY`, with the key left out when the problem is not about one; the codes are the codes of the [schema file](../../user/services/settingsvc/schemas.md#what-is-checked). A problem of the names is printed without a line, as `FILE: error: CODE KEYS NAME`.
+A schema problem is printed as `FILE:LINE: error: CODE KEY` or `FILE:LINE: warning: CODE KEY`, with the key left out when the problem is not about one; the codes are the codes of the [schema file](../../user/services/settingsvc/schemas.md#what-is-checked). A problem of the names is printed without a line, as `FILE: error: name_collision KEYS NAME`, or `FILE: error: empty_name KEY`.
 
 ### The exit status
 
@@ -76,8 +70,7 @@ A schema problem is printed as `FILE:LINE: error: CODE KEY` or `FILE:LINE: warni
 | Failure | Cause | Effect | Recovery |
 |---|---|---|---|
 | Exit status 1 with `FILE:LINE: error: CODE` lines | A schema, a translation or `pages.yaml` has an error | Nothing is written | Correct the file |
-| `FILE: error: name_collision KEYS NAME` | Two keys, or two options of one setting, make the same name in the generated code | Nothing is written | Rename a key or an option |
-| `FILE: error: empty_name KEY` | A key or an option has no letter or digit that a name could be made of | Nothing is written | Rename it |
+| A `name_collision` or `empty_name` line | Two names clash in the generated code, or a name cannot be made, as the [reference](reference.md#names) says | Nothing is written | Rename a key or an option |
 | ``settingsgen: no schema of the owner `OWNER` `` | `--owner` names an owner with no file | Exit status 2 | Name an owner of the folder |
 | `settingsgen: FILE: ERROR` | A file cannot be read, or `--out` cannot be written | Exit status 2 | Fix the path or the rights |
 
