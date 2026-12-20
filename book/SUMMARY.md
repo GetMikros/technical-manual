@@ -240,6 +240,8 @@
   - [Setting up the host](development/xtask/setup.md)
   - [Building the system and its images](development/xtask/building.md)
   - [Running and debugging the system](development/xtask/running.md)
+  - [Running the tests](development/xtask/testing.md)
+  - [Checking changes and fuzzing](development/xtask/checking.md)
 
 ---
 

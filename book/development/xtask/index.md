@@ -23,9 +23,9 @@ There are 16 commands. The first column links to the page that describes the com
 | [`run`](running.md#run) | Boots an image in QEMU |
 | [`debug`](running.md#debug) | Boots the kernel halted in QEMU and attaches GDB |
 | [`symbolize`](running.md#symbolize) | Replaces the addresses in the panic reports of a serial log with names |
-| `test` | Runs the host unit tests, replays the fuzz corpora and runs the integration tests in QEMU |
-| `check` | Checks formatting, lints, the settings schemas and the commits since the base branch |
-| `fuzz` | Runs one fuzz target on the host |
+| [`test`](testing.md) | Runs the host unit tests, replays the fuzz corpora and runs the integration tests in QEMU |
+| [`check`](checking.md#check) | Checks formatting, lints, the settings schemas and the commits since the base branch |
+| [`fuzz`](checking.md#fuzz) | Runs one fuzz target on the host |
 | [`casefold`](building.md#rust-package-casefold-and-cursors) | Generates the case folding table of `mikros-casefold` |
 | [`cursors`](building.md#rust-package-casefold-and-cursors) | Builds a cursor theme and draws a preview |
 | `acpica [--host]` | Builds ACPICA, which the ACPI server runs on, into a static library, for Mikros or for the build host |

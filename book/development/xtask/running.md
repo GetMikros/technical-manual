@@ -11,7 +11,7 @@ Three commands start or inspect a running system. `cargo xtask run` boots a disk
 
 ### The machine
 
-`run` and `debug` start the same virtual machine, and so do `test` and `dawn` for their passes. The machine flags are the same for all of them:
+`run` and `debug` start the same virtual machine, and so do [`test`](testing.md) and `dawn` for their passes. The machine flags are the same for all of them:
 
 | Flag | Values | Default | Meaning |
 |---|---|---|---|
