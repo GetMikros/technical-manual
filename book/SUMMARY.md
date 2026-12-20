@@ -202,6 +202,9 @@
   - [Command line](user/lib/commands/index.md)
     - [Argument library](user/lib/commands/cli/index.md)
   - [Graphics session](user/lib/wire/index.md)
+- [Programs](user/programs/index.md)
+  - [File listing](user/programs/files/index.md)
+    - [Copying and removing](user/programs/files/changing.md)
 
 ---
 
