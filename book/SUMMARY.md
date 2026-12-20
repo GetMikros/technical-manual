@@ -225,6 +225,14 @@
     - [Tiling and snapping](user/programs/compositor/tiling.md)
     - [Moves, resizes and settings](user/programs/compositor/interaction.md)
 - [System apps](user/apps/index.md)
+- [Ports](user/ports/index.md)
+  - [Port file reference](user/ports/reference.md)
+  - [C runtime and toolchain](user/ports/runtime.md)
+  - [Vulkan and Mesa](user/ports/vulkan.md)
+  - [Dawn, SDL3 and Elegance](user/ports/toolkit.md)
+  - [Wayland](user/ports/wayland.md)
+  - [Input, fonts and time zones](user/ports/input.md)
+  - [Hardware and file system sources](user/ports/hardware.md)
 
 ---
 
