@@ -19,7 +19,7 @@ There are 34 libraries. The ones that file system and device drivers share are d
 | casefold | `mikros-casefold` | Unicode simple case folding | [Text and data libraries](text/index.md#case-folding-casefold) |
 | cli | `mikros-cli` | The base of the command-line programs | [Command line libraries](commands/index.md) |
 | command | `mikros-command` | Reaching services from a command | [Command line libraries](commands/index.md) |
-| curpack | `mikros-curpack` | Cursor theme files | Wayland wire, keymap and cursor theme libraries |
+| curpack | `mikros-curpack` | Cursor theme files | [Wayland wire, keymap and cursor theme libraries](wire/index.md#cursor-themes-curpack) |
 | display | `mikros-display` | The pixel conversion and the log screen of the display drivers | [Display drivers and the GPU protocols](../drivers/display/index.md) |
 | evdev | `mikros-evdev` | The event model of input devices | [Shared driver code](../drivers/shared.md) |
 | exfat | `mikros-exfat` | The volume code of exFAT | [File system drivers and the FAT server](../drivers/filesystems/index.md) |
@@ -43,8 +43,8 @@ There are 34 libraries. The ones that file system and device drivers share are d
 | tz | `mikros-tz` | Time zones | [Text and data libraries](text/index.md#time-zones-tz) |
 | userdb | `mikros-userdb` | User records and password hashes | [Settings and account libraries](config/index.md) |
 | virtio | `mikros-virtio` | The virtio transport | [Shared driver code](../drivers/shared.md) |
-| wlwire | `mikros-wlwire` | Wayland messages | Wayland wire, keymap and cursor theme libraries |
-| xkb | `mikros-xkb` | The keyboard map wrapper | Wayland wire, keymap and cursor theme libraries |
+| wlwire | `mikros-wlwire` | Wayland messages | [Wayland wire, keymap and cursor theme libraries](wire/index.md#wayland-messages-wlwire) |
+| xkb | `mikros-xkb` | The keyboard map wrapper | [Wayland wire, keymap and cursor theme libraries](wire/index.md#keyboard-maps-xkb) |
 | yaml | `mikros-yaml` | The YAML reader | [Text and data libraries](text/index.md#the-yaml-reader-yaml) |
 | zipfile | `mikros-zip` | The zip central directory reader | [Package and archive libraries](packages/index.md#the-zip-reader-zipfile) |
 
@@ -55,5 +55,5 @@ There are 34 libraries. The ones that file system and device drivers share are d
 - **Settings, accounts and manifests:** manifest, schema, prefs, settings and userdb, in [Settings and account libraries](config/index.md).
 - **Text and data:** yaml, glob, printf, casefold, tz and logview, in [Text and data libraries](text/index.md).
 - **Command line:** cli, command and sums, in [Command line libraries](commands/index.md).
-- **Graphics session:** wlwire, xkb and curpack, in Wayland wire, keymap and cursor theme libraries.
+- **Graphics session:** wlwire, xkb and curpack, in [Wayland wire, keymap and cursor theme libraries](wire/index.md).
 - **Drivers:** storage, virtio, gpudev, display, inputdev, evdev, fatserver, fat and exfat, in [Drivers](../drivers/index.md).

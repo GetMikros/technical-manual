@@ -201,6 +201,7 @@
   - [Text and data](user/lib/text/index.md)
   - [Command line](user/lib/commands/index.md)
     - [Argument library](user/lib/commands/cli/index.md)
+  - [Graphics session](user/lib/wire/index.md)
 
 ---
 
