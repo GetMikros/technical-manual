@@ -55,6 +55,8 @@
 - [User space](user/index.md)
 - [Program start and the runtime](user/runtime/index.md)
   - [Reference](user/runtime/reference.md)
+  - [C library](user/runtime/libc/index.md)
+    - [Reference](user/runtime/libc/reference.md)
 - [MIDL and the wire format](user/midl/index.md)
   - [Reference](user/midl/reference.md)
 - [Manifests](user/manifests/index.md)
