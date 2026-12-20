@@ -211,6 +211,9 @@
   - [System administration](user/programs/system/index.md)
     - [Reporting and running](user/programs/system/running.md)
     - [Setup and tests](user/programs/system/session.md)
+  - [The text console](user/programs/console/index.md)
+    - [Terminal emulation](user/programs/console/terminal.md)
+    - [Authorization prompt](user/programs/console/authorization.md)
 - [System apps](user/apps/index.md)
 
 ---

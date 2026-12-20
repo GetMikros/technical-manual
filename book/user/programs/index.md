@@ -93,3 +93,4 @@ The tables of a tool list its operands (with their kind, and whether one is requ
 | `setup` | Makes the computer's name and first account | [Setup and tests](system/session.md#setup) |
 | `desktop` | Starts the desktop from the text console | [Setup and tests](system/session.md#desktop) |
 | `selftest` | Runs the tests of a test image | [Setup and tests](system/session.md#selftest) |
+| `console` | The text consoles | [The text console](console/index.md) |
