@@ -193,6 +193,9 @@
   - [Packages and archives](user/lib/packages/index.md)
     - [The .mika format](user/lib/packages/mika/index.md)
       - [Reference](user/lib/packages/mika/reference.md)
+  - [Boot image and file servers](user/lib/images/index.md)
+    - [Boot file system](user/lib/images/bootfs/index.md)
+  - [Text and data](user/lib/text/index.md)
 
 ---
 

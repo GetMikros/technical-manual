@@ -13,10 +13,10 @@ There are 34 libraries. The ones that file system and device drivers share are d
 
 | Library | Package | What it is | Described in |
 |---|---|---|---|
-| acl | `mikros-acl` | Access lists of nodes | Boot image and file server libraries |
-| bootfs | `mikros-bootfs` | The boot image as a read-only file system | The boot file system library |
-| bootimage | `mikros-bootimage` | The index of the boot image | Boot image and file server libraries |
-| casefold | `mikros-casefold` | Unicode simple case folding | Text and data libraries |
+| acl | `mikros-acl` | Access lists of nodes | [Boot image and file server libraries](images/index.md#access-lists-acl) |
+| bootfs | `mikros-bootfs` | The boot image as a read-only file system | [The boot file system library](images/bootfs/index.md) |
+| bootimage | `mikros-bootimage` | The index of the boot image | [Boot image and file server libraries](images/index.md#the-boot-image-bootimage) |
+| casefold | `mikros-casefold` | Unicode simple case folding | [Text and data libraries](text/index.md#case-folding-casefold) |
 | cli | `mikros-cli` | The base of the command-line programs | Command line libraries |
 | command | `mikros-command` | Reaching services from a command | Command line libraries |
 | curpack | `mikros-curpack` | Cursor theme files | Wayland wire, keymap and cursor theme libraries |
@@ -26,34 +26,34 @@ There are 34 libraries. The ones that file system and device drivers share are d
 | extract | `mikros-extract` | Safe extraction of archives | [Package and archive libraries](packages/index.md#extracting-safely-extract) |
 | fat | `mikros-fat` | The volume code of FAT12, FAT16 and FAT32 | [File system drivers and the FAT server](../drivers/filesystems/index.md) |
 | fatserver | `mikros-fatserver` | The file server of the FAT drivers | [File system drivers and the FAT server](../drivers/filesystems/index.md) |
-| glob | `mikros-glob` | Wildcard patterns | Text and data libraries |
+| glob | `mikros-glob` | Wildcard patterns | [Text and data libraries](text/index.md#wildcard-patterns-glob) |
 | gpudev | `mikros-gpudev` | The GPU device that GPU drivers publish | [Display drivers and the GPU protocols](../drivers/display/index.md) |
 | inputdev | `mikros-inputdev` | The publication of keyboards, mice and pointers | [Shared driver code](../drivers/shared.md) |
-| loader | `mikros-loader` | Loading ELF programs | Boot image and file server libraries |
-| logview | `mikros-logview` | Log lines for the screen | Text and data libraries |
+| loader | `mikros-loader` | Loading ELF programs | [Boot image and file server libraries](images/index.md#loading-a-program-loader) |
+| logview | `mikros-logview` | Log lines for the screen | [Text and data libraries](text/index.md#log-lines-logview) |
 | manifest | `mikros-manifest` | Manifests, grants, profiles, paths and start order | [Manifests](../manifests/index.md) |
 | mika | `mikros-mika` | The `.mika` package format | [Packages and the .mika format](packages/mika/index.md) |
 | prefs | `mikros-prefs` | The settings service's engine and store | Settings and account libraries |
-| printf | `mikros-printf` | The number conversions of `printf` | Text and data libraries |
-| runtrack | `mikros-runtrack` | The state of running files | Boot image and file server libraries |
+| printf | `mikros-printf` | The number conversions of `printf` | [Text and data libraries](text/index.md#number-conversions-printf) |
+| runtrack | `mikros-runtrack` | The state of running files | [Boot image and file server libraries](images/index.md#files-that-run-runtrack) |
 | schema | `mikros-schema` | Settings schemas | Settings and account libraries |
 | settings | `mikros-settings` | The preferences client of apps | The settings client library |
 | storage | `mikros-storage` | The block protocols and the code of the disk drivers | [Shared driver code](../drivers/shared.md) |
 | sums | `mikros-sums` | The checksum commands' core | Command line libraries |
-| tz | `mikros-tz` | Time zones | Text and data libraries |
+| tz | `mikros-tz` | Time zones | [Text and data libraries](text/index.md#time-zones-tz) |
 | userdb | `mikros-userdb` | User records and password hashes | Settings and account libraries |
 | virtio | `mikros-virtio` | The virtio transport | [Shared driver code](../drivers/shared.md) |
 | wlwire | `mikros-wlwire` | Wayland messages | Wayland wire, keymap and cursor theme libraries |
 | xkb | `mikros-xkb` | The keyboard map wrapper | Wayland wire, keymap and cursor theme libraries |
-| yaml | `mikros-yaml` | The YAML reader | Text and data libraries |
+| yaml | `mikros-yaml` | The YAML reader | [Text and data libraries](text/index.md#the-yaml-reader-yaml) |
 | zipfile | `mikros-zip` | The zip central directory reader | [Package and archive libraries](packages/index.md#the-zip-reader-zipfile) |
 
 ## Groups
 
 - **Packages and archives:** mika, zipfile and extract, in [Package and archive libraries](packages/index.md).
-- **Boot image and file servers:** bootimage, bootfs, loader, runtrack and acl, in Boot image and file server libraries.
+- **Boot image and file servers:** bootimage, bootfs, loader, runtrack and acl, in [Boot image and file server libraries](images/index.md).
 - **Settings, accounts and manifests:** manifest, schema, prefs, settings and userdb, in Settings and account libraries.
-- **Text and data:** yaml, glob, printf, casefold, tz and logview, in Text and data libraries.
+- **Text and data:** yaml, glob, printf, casefold, tz and logview, in [Text and data libraries](text/index.md).
 - **Command line:** cli, command and sums, in Command line libraries.
 - **Graphics session:** wlwire, xkb and curpack, in Wayland wire, keymap and cursor theme libraries.
 - **Drivers:** storage, virtio, gpudev, display, inputdev, evdev, fatserver, fat and exfat, in [Drivers](../drivers/index.md).

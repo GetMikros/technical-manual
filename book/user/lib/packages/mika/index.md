@@ -7,7 +7,7 @@ description: The mikros-mika library reads, checks and writes .mika packages, re
 
 A `.mika` file is one package: an index of entries sorted by path, a string table of the paths, and the data of the files. The library `mikros-mika` reads a package from any source of bytes, checks that it keeps the rules of the format, reads the entries with their contents checked against a checksum, writes a package from a tree, and reads and checks the package's `manifest.yaml`. It also holds the rules for package IDs and versions, the names that an ELF image's dynamic section carries, and the reasons that an app gives for its permissions.
 
-The library is `no_std` with `alloc`. It depends on `mikros-yaml` for the manifest, a zstd decoder for compressed entries, and SHA-256. The [install service](../../../services/pkgsvc/installing.md), the process manager, the settings service, the `pkg` program and the build tool use it. The layouts, the keys of `manifest.yaml` and the reasons for a refusal are in the [reference](reference.md).
+The library is `no_std` with `alloc`. It depends on [`mikros-yaml`](../../text/index.md#the-yaml-reader-yaml) for the manifest, a zstd decoder for compressed entries, and SHA-256. The [install service](../../../services/pkgsvc/installing.md), the process manager, the settings service, the `pkg` program and the build tool use it. The layouts, the keys of `manifest.yaml` and the reasons for a refusal are in the [reference](reference.md).
 
 ## Model
 
