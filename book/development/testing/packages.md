@@ -5,7 +5,7 @@ description: The packages of user/tests by class. The infrastructure, the 23 sys
 
 ## Overview
 
-`user/tests` holds 55 Rust packages and 21 folders of C and C++ code. This page lists them by class, with what each checks, which pass of [`cargo xtask test`](../xtask/testing.md) or which command runs it, and the chapter whose subject it checks. How a test is written and reported is on [the page on testing](index.md). Where a row says that a test is run by the kernel integration pass, it is one of the tests that the test init runs when it gets no scenario.
+`user/tests` holds 55 Rust packages and 21 folders of C and C++ code. This page lists them by class, with what each checks, what runs it (a pass of [`cargo xtask test`](../xtask/testing.md), another command, or a program that starts it), and the chapter whose subject it checks. How a test is written and reported is on [the page on testing](index.md). Where a row says that a test is run by the kernel integration pass, it is one of the tests that the test init runs when it gets no scenario.
 
 ## The infrastructure
 
@@ -18,14 +18,14 @@ description: The packages of user/tests by class. The infrastructure, the 23 sys
 
 ## The system tests
 
-All are in `user/tests/system`, run by `selftest` in the system test image. "Checks" is the number of checks that the program registers.
+All are in `user/tests/system`, run by `selftest` in the system test image. "Checks" is the number of checks that the program registers, or the number of steps of a program that runs one sequence.
 
 | Test | Checks | What it checks | Chapter |
 |---|---|---|---|
 | `archives` | 13 | `tar` and `zip`/`unzip`: archives made, listed and extracted, errors, and entries that lead out of the folder | [Archives and sums](../../user/programs/archives/index.md) |
 | `client-settings` | 16 steps | The settings client library: store, read, reset, watch, a second handle and transient values | [The settings client library](../../user/lib/config/settings/index.md) |
-| `files-change` | 34 | `cat`, `cp`, `mv`, `rm`, `rmdir`, `mkdir`, `ln` and `touch`: exit status and the files that are left | [File listing](../../user/programs/files/index.md) |
-| `files-info` | 18 | `stat`, `chmod`, `du`, `df`, `dd` and `sync` | [File listing](../../user/programs/files/index.md) |
+| `files-change` | 34 | `cat`, `cp`, `mv`, `rm`, `rmdir`, `mkdir`, `ln` and `touch`: exit status and the files that are left | [Copying and removing](../../user/programs/files/changing.md) |
+| `files-info` | 18 | `stat`, `chmod`, `du`, `df`, `dd` and `sync` | [File listing](../../user/programs/files/index.md), [Copying and removing](../../user/programs/files/changing.md) |
 | `files-paths` | 19 | `pwd`, `realpath`, `readlink`, `basename`, `dirname`, `mktemp` and `find` | [File listing](../../user/programs/files/index.md) |
 | `runtime` | 4 | The heap of `mikros-rt`, MIDL bindings made for the test, and the executor | [Program start and the runtime](../../user/runtime/index.md) |
 | `services-boot` | 1 | The boot attempts service from a program that has no permission | [The boot service](../../user/services/bootsvc/index.md) |
@@ -42,9 +42,9 @@ All are in `user/tests/system`, run by `selftest` in the system test image. "Che
 | `syscalls-signals` | 8 | Signal frames, alternate stacks, queued signals, and sleeps, calls and waits that a signal interrupts | [Signals and exceptions](../../kernel/processes/signals.md) |
 | `syscalls-smp` | 9 | The processor count and affinity, cross-processor signals, futexes and threads on every processor | [Interrupts, time and processors](../../kernel/processors/index.md) |
 | `syscalls-threads` | 12 | Thread start, the segment bases, registers across preemption, suspend and extended state, and the thread list | [Processes and threads](../../kernel/processes/index.md) |
-| `system` | 21 | `date`, `env`, `sleep`, `true` and `false`, `timeout`, `uptime`, `hostname`, `uname` and `whoami` | [System administration](../../user/programs/system/index.md) |
+| `system` | 21 | `date`, `env`, `sleep`, `true` and `false`, `timeout`, `uptime`, `hostname`, `uname` and `whoami` | [Reporting and running](../../user/programs/system/running.md) |
 | `text` | 42 | The text commands: lines, matching, numbers and streams | [Reading and selecting text](../../user/programs/text/index.md) |
-| `utilities` | 31 | `devices`, `clear`, `less`, `ps`, `power`, `logs`, `services`, `permissions`, `accounts` and `ls`: exit status, output, and the cases of no authority and bad arguments | [System administration](../../user/programs/system/index.md) |
+| `utilities` | 31 | `devices`, `clear`, `less`, `ps`, `power`, `logs`, `services`, `permissions`, `accounts` and `ls`: exit status, output, and the cases of no authority and bad arguments | [System administration](../../user/programs/system/index.md), [Reporting and running](../../user/programs/system/running.md), [File listing](../../user/programs/files/index.md) |
 
 ## The probes
 
@@ -56,14 +56,14 @@ A probe is a service or a program that stands in for part of the system in a tes
 | `app-probe` | A portable app that the session shell packs and runs | Started by the session shell | [System apps](../../user/apps/index.md) |
 | `broker-probe` | The permission broker's `Bind` requests, with the probe standing in for the service manager | Kernel integration | [The permission broker](../../user/services/permbroker/index.md) |
 | `directory-probe` | The service directory, as a boot service | Kernel integration | [The service manager](../../user/servicemgr/index.md) |
-| `forge-probe` | A forged client is not asked and no grant is recorded | `setup run passed`, started by `global-check` | [The process manager](../../user/processmgr/index.md) |
+| `forge-probe` | A forged client is not asked and no grant is recorded | `setup run passed`, started by `global-check` | [The permission broker](../../user/services/permbroker/index.md) |
 | `input-probe` | Input readers, revocation, LEDs and key delivery, and the display's buffer, commit and memory import | `input run passed` | [Input drivers](../../user/drivers/input/index.md) |
 | `launcher-probe` | The launcher: programs, memory objects, handles, raw system calls, manifests and elevations | Kernel integration | [The process manager](../../user/processmgr/index.md) |
-| `live-probe` | The live system's `/system/config` and `/system` | `live run passed` | [Boot image libraries](../../user/lib/images/index.md) |
+| `live-probe` | The live system's `/system/config` and `/system` | `live run passed` | [The bootloader](../../boot/loader/index.md) |
 | `log-probe` | Writing and reading the log service | Kernel integration | [The log service](../../user/services/logsvc/index.md) |
 | `namespace-probe` | The namespaces that the process manager builds from the root | `namespaces run passed` | [The process manager](../../user/processmgr/index.md) |
-| `power-probe` | The power button stops the services in order | `power-off run passed` | [The ACPI server](../../user/drivers/platform/acpi/index.md) |
-| `restart-probe` | A killed bus driver or ACPI server is restarted, the file on the root is readable, and dynamic programs start from the root | `bus restart runs passed` and `ACPI restart run passed` | [The PCI bus driver](../../user/drivers/platform/pcibus/index.md) |
+| `power-probe` | The power button stops the services in order | `power-off run passed` | [The ACPI server](../../user/drivers/platform/acpi/index.md), [shutdown](../../user/services/devicemgr/shutdown.md) |
+| `restart-probe` | A killed bus driver or ACPI server is restarted, the file on the root is readable, and dynamic programs start from the root | `bus restart runs passed` and `ACPI restart run passed` | [The PCI bus driver](../../user/drivers/platform/pcibus/index.md), [the ACPI server](../../user/drivers/platform/acpi/index.md) |
 | `term-probe` | What the terminal shows, with the C program `term-c` as its client | Kernel integration | [The terminal service](../../user/services/termsvc/index.md) |
 | `time-probe` | The time service after it starts | Kernel integration | [The time service](../../user/services/timesvc/index.md) |
 | `tmpfs-probe` | The directory budget of the temporary file system and its access lists | Kernel integration | [The temporary file system](../../user/services/tmpfs/index.md) |
@@ -77,12 +77,12 @@ A probe is a service or a program that stands in for part of the system in a tes
 | `pie` | That the loader runs a position-independent program and refuses bad images | Kernel integration | [The process manager](../../user/processmgr/index.md) |
 | `spawn-std` | Process creation from a program with the standard library; a job in the shell script | `setup run passed` | [The Rust standard library](../../user/runtime/std/index.md) |
 | `hello-std` | A program with the standard library, placed in the launcher test image | Kernel integration (the launcher probe) | [The Rust standard library](../../user/runtime/std/index.md) |
-| `global-check` | Installing packages for every user | `setup run passed` | [Packages](../../user/lib/packages/index.md) |
+| `global-check` | Installing packages for every user | `setup run passed` | [The package service](../../user/services/pkgsvc/index.md) |
 | `channel-echo` | A server that answers one message with a memory object | Kernel integration | [Channel](../../kernel/channel/index.md) |
 | `call-server` | A server of calls: a late reply after 50 ms, a reply larger than any buffer, and `quit` | Kernel integration | [Channel](../../kernel/channel/index.md) |
 | `idle-service` | A boot service that the console script stops and starts | `setup run passed` | [Services](../../user/services/index.md) |
 | `managed` | The managed start-up transfer, accepted and refused | Kernel integration | [Program start and the runtime](../../user/runtime/index.md) |
-| `debuggee` | A program with modes for exceptions, thread events, memory exhaustion and I/O ports | Kernel integration | [Diagnostics](../../kernel/diagnostics/index.md) |
+| `debuggee` | A program with modes for exceptions, thread events, memory exhaustion and I/O ports | Kernel integration | [Signals and exceptions](../../kernel/processes/signals.md) |
 | `session-shell` | The shell that the test images install as `msh`, with its manifests | `console run passed`, `setup run passed` | [The shell msh](../../user/programs/msh/index.md) |
 | `msh-check` | `msh` with an options file, placed in the launcher test image | Kernel integration (the launcher probe) | [The shell msh](../../user/programs/msh/index.md) |
 

@@ -61,7 +61,7 @@ A failing check is written to the standard error of the test program as `NAME FA
 
 ### How a test is added
 
-A **system test** is a package under `user/tests/system/NAME` whose `[package.metadata.mikros]` has `kind = "test"` and `image = "tests"`. It is built with the system, and installed as `system/bin/tests/NAME` in the system test image only; a build puts nothing of `system/bin/tests` into another image. `selftest` finds it by listing that folder, so no list has to be edited. The keys that a package may have in that table are `kind`, `image`, `manifest`, `runtime`, `kinds`, `editions`, `stand_in`, `path`, `completions`, `config`, `share`, `cursors` and `sdk`, and any other key is an error; `kinds` limits the build kinds in which the package is built.
+A **system test** is a package under `user/tests/system/NAME` whose `[package.metadata.mikros]` has `kind = "test"` and `image = "tests"`. It is built with the system, and installed as `system/bin/tests/NAME` in the test images only; a build puts nothing of `system/bin/tests` into another image. `selftest` finds it by listing that folder, so no list has to be edited. The keys that a package may have in that table are those of the [manifest reference](../../user/manifests/reference.md), and any other key is an error; `kinds` limits the build kinds in which the package is built.
 
 A **probe**, the test init, the port tests and the test driver have no `kind`. xtask does not find them by their manifest: lists in its build place them in the test images that need them (the `launcher`, `broker`, `services`, `tmpfs`, `log`, `time`, `term`, `input`, `power`, `accounts`, `volumes`, `bus`, `restart`, `live`, `first-boot` and other images), and a pass of [`test`](../xtask/testing.md#the-passes) boots the image and watches for the line that says the probe passed. A new probe needs a place in those lists and, when it has a scenario, an entry in the test init and a pass in xtask.
 
@@ -78,7 +78,7 @@ A **C or C++ test** is a folder with its sources. The build compiles it with cla
 ## Invariants
 
 - A system test passes when its exit status is 0, and a test of the test init passes when it returns without a failure.
-- `system/bin/tests` is in the system test image alone.
+- `system/bin/tests` is in the test images alone.
 - A pass of `cargo xtask test` ends in a result that the runner reads from the serial log or from the QEMU exit status.
 
 ## Failure modes
