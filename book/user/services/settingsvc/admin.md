@@ -142,7 +142,7 @@ Ordinal 3.
 | `NOT_ALLOWED` | A key is kept by its owner. | Unchanged. |
 | `DENIED` | The broker's answer is not `ALLOWED`. | Unchanged. |
 | `UNAVAILABLE` | The broker cannot be reached, or the generation cannot be written. | Unchanged. |
-| `NO_RESOURCES` | The user's keys of an owner of the call pass 1024 or 1 MiB of key and value bytes, in the user's layer. | Unchanged. |
+| `NO_RESOURCES` | The user's keys of an owner of the call pass 1024 or 1 MiB of key and value bytes, in the user's layer; a change of a key of the system layer is checked against the same user values. | Unchanged. |
 | `NO_SPACE` | The file system is full, read-only or over a quota. | Unchanged. |
 
 ### `Admin.Reset`

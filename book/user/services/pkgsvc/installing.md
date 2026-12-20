@@ -11,7 +11,7 @@ description: How Inspect and Install check a package, ask the permission broker,
 
 ### What is checked of a package
 
-`Inspect`, `Install`, `Open`, `AddComponent` (for the kept file) and `InstallComponent` check a package with the same function. A failure to read the package is `IO`, a package that breaks a rule is `INVALID_ARGS`. A file shorter than the header, and a read of the client's file that returns nothing, are `IO`.
+`Inspect`, `Install`, `Open`, `AddComponent` (for the kept file) and `InstallComponent` check a package with the same function, which is in the library that [Packages and the .mika format](../../lib/packages/mika/index.md) describes, with the [layout of the file](../../lib/packages/mika/reference.md#the-header). A failure to read the package is `IO`, a package that breaks a rule is `INVALID_ARGS`. A file shorter than the header, and a read of the client's file that returns nothing, are `IO`.
 
 | Checked | Refused when |
 |---|---|
