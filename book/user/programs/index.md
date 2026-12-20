@@ -69,3 +69,11 @@ The tables of a tool list its operands (with their kind, and whether one is requ
 | `unzip` | Unpacks, lists and checks zip archives | [Archives and sums](archives/index.md#unzip) |
 | `md5sum` | Writes and checks MD5 sums | [Archives and sums](archives/index.md#md5sum-and-sha256sum) |
 | `sha256sum` | Writes and checks SHA-256 sums | [Archives and sums](archives/index.md#md5sum-and-sha256sum) |
+| `accounts` | Lists and changes users | [System administration](system/index.md#accounts) |
+| `permissions` | Lists and sets permission decisions | [System administration](system/index.md#permissions) |
+| `sudo` | Runs a command as an administrator | [System administration](system/index.md#sudo) |
+| `pkg` | Installs, removes and makes packages | [System administration](system/index.md#pkg) |
+| `power` | Powers off or restarts the machine | [System administration](system/index.md#power) |
+| `services` | Lists and controls services | [System administration](system/index.md#services) |
+| `volumes` | Lists, mounts and ejects volumes | [System administration](system/index.md#volumes) |
+| `devices` | Lists devices | [System administration](system/index.md#devices) |
