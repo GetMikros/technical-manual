@@ -29,9 +29,9 @@ The page depends on the [startup transfer](../index.md#starting-through-the-c-li
 |---|---|---|
 | Start, startup handles, ABI | this page | `start`, `startup`, `abi`, `crt1.S`, the ABI note |
 | Dynamic libraries | this page | `library` |
-| Descriptors, memory descriptors, terminals | Descriptors | `fd`, `memfd`, `terminal` |
-| Files, folders, paths | Files | `fs`, `files`, `stat`, `dir`, `io` |
-| Memory, threads, time | Memory, threads and time | `privmap`, `thread`, `futex`, `clock`, `affinity` |
+| Descriptors, memory descriptors, terminals | [Descriptors](descriptors.md) | `fd`, `memfd`, `terminal` |
+| Files, folders, paths | [Files](files.md) | `fs`, `files`, `stat`, `dir`, `io` |
+| Memory, threads, time | [Memory, threads and time](memory.md) | `privmap`, `thread`, `futex`, `clock`, `affinity` |
 | Polling, timers, signals | Events | `poll`, `epoll`, `timerfd`, `signal` |
 | Processes, services, users | Processes | `process`, `spawn`, `services`, `users`, `uname`, `sysinfo` |
 | Dispatch, errors | [reference](reference.md) | `syscall`, `errno`, `lock` |
@@ -109,7 +109,7 @@ An image carries the note `.note.mikros.abi`, whose descriptor holds two numbers
 - Every system call of musl goes through `__mikros_syscall`; a number without a handler gives `ENOSYS`.
 - The layer has no `brk`: it returns 0, and `malloc` maps memory.
 - The transfer's handles are never closed: the layer forgets the transfer, so that the handles that it installed or kept stay open.
-- Descriptors 0, 1 and 2 are never used by an `open` while the process lacks them (see Descriptors).
+- Descriptors 0, 1 and 2 are never used by an `open` while the process lacks them (see [Descriptors](descriptors.md)).
 
 ## Failure modes
 

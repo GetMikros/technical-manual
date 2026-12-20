@@ -7,7 +7,7 @@ description: The system calls that the C library handles with their numbers, the
 
 This page lists what the layer of the [C library](index.md) answers. A system call arrives in `__mikros_syscall` with a Linux x86-64 number and up to six arguments, and returns a value or the negated error number. A number that the table does not list returns `ENOSYS`. The exported functions are the ones that C programs, musl's patches and the Rust standard library call. The constants and layouts come after them, then the tables of errors.
 
-Each area has a page that explains the behavior: descriptors, files, memory, threads and time, events and processes.
+Each area has a page that explains the behavior: [descriptors](descriptors.md), [files](files.md), [memory, threads and time](memory.md), events and processes.
 
 ## Syscalls
 
@@ -15,7 +15,7 @@ Each area has a page that explains the behavior: descriptors, files, memory, thr
 
 | Numbers | Calls | Behavior |
 |---|---|---|
-| 0, 1, 19, 20, 17, 18, 8 | `read`, `write`, `readv`, `writev`, `pread64`, `pwrite64`, `lseek` | Files |
+| 0, 1, 19, 20, 17, 18, 8 | `read`, `write`, `readv`, `writev`, `pread64`, `pwrite64`, `lseek` | [Files](files.md) |
 | 2, 257, 3 | `open`, `openat`, `close` | `open` is `openat` with `AT_FDCWD` |
 | 4, 6, 5, 262, 332 | `stat`, `lstat`, `fstat`, `newfstatat`, `statx` | `lstat` is `stat` with `AT_SYMLINK_NOFOLLOW` |
 | 83, 258, 95 | `mkdir`, `mkdirat`, `umask` | The mode of a new directory is masked with the umask before the call |
@@ -42,7 +42,7 @@ Each area has a page that explains the behavior: descriptors, files, memory, thr
 
 | Numbers | Calls | Behavior |
 |---|---|---|
-| 9, 10, 11 | `mmap`, `mprotect`, `munmap` | Memory |
+| 9, 10, 11 | `mmap`, `mprotect`, `munmap` | [Memory](memory.md) |
 | 12 | `brk` | Returns 0 |
 | 205 | `set_thread_area` | Sets the thread pointer, with no check |
 | 218, 186 | `set_tid_address`, `gettid` | |
@@ -54,7 +54,7 @@ Each area has a page that explains the behavior: descriptors, files, memory, thr
 
 | Numbers | Calls | Behavior |
 |---|---|---|
-| 228, 35, 230 | `clock_gettime`, `nanosleep`, `clock_nanosleep` | Memory, threads and time |
+| 228, 35, 230 | `clock_gettime`, `nanosleep`, `clock_nanosleep` | [Memory, threads and time](memory.md) |
 | 7, 271, 23, 270 | `poll`, `ppoll`, `select`, `pselect6` | Events |
 | 213, 291, 233, 232, 281 | `epoll_create`, `epoll_create1`, `epoll_ctl`, `epoll_wait`, `epoll_pwait` | `epoll_wait` is `epoll_pwait` with no mask |
 | 283, 286, 287 | `timerfd_create`, `timerfd_settime`, `timerfd_gettime` | |
@@ -88,7 +88,7 @@ These are the functions that a program, musl or the standard library calls by na
 | `mikros_launcher()` | The process's `Launcher` connection |
 | `mikros_process_self()` | The process's own handle, with the right to map |
 | `mikros_namespace_entry(index, path, len, &directory)` | The `index`th entry of the namespace: its path with a `NUL` and its connection. `ENOENT` past the last, `ERANGE` when the path does not fit, `EFAULT` for a null pointer, `EIO` when the connection cannot be made; returns 0 or -1 with `errno` |
-| `mikros_fd_from_handle`, `mikros_handle_from_fd`, `mikros_fd_handle` | Descriptors and handles |
+| `mikros_fd_from_handle`, `mikros_handle_from_fd`, `mikros_fd_handle` | [Descriptors and handles](descriptors.md#descriptors-and-handles) |
 
 ### Processes
 
@@ -109,12 +109,12 @@ The functions are those of the services table, with the types `mikros_client_t` 
 |---|---|
 | `__mikros_syscall(n, a1 .. a6)` | The dispatcher of the table above |
 | `__mikros_start`, `__mikros_dynamic_start`, `__mikros_system_process` | [The start](index.md#static-and-shared-builds) |
-| `__mikros_volume_path(path, len, cap)` | Files |
+| `__mikros_volume_path(path, len, cap)` | [Files](files.md#other-calls) |
 | `__mikros_runpath(path, origin, buf, len)`, `__mikros_library_path(kind, buf, len)`, `__mikros_library_file(name, buf, len)` | [Dynamic libraries](index.md#dynamic-libraries) |
-| `__mikros_cpu_count()`, `__mikros_sched_affinity(...)`, `__mikros_thread_affinity(...)` | Affinity |
-| `__mikros_timezone(buf, len, refresh)` | Clocks |
+| `__mikros_cpu_count()`, `__mikros_sched_affinity(...)`, `__mikros_thread_affinity(...)` | [Affinity](memory.md#affinity) |
+| `__mikros_timezone(buf, len, refresh)` | [Clocks](memory.md#clocks) |
 | `__mikros_user(...)`, `__mikros_group(...)` | Users and groups |
-| `__mikros_clone`, `__mikros_unmapself`, `__mikros_thread_joined` | Threads |
+| `__mikros_clone`, `__mikros_unmapself`, `__mikros_thread_joined` | [Threads](memory.md#ending-a-thread) |
 | `pthread_yield` | `sched_yield` |
 | `mikros_<name>` | One function for each system call of the kernel, generated at build time from the kernel's table of system calls, such as `mikros_handle_close`; the standard library and the layer call them |
 
