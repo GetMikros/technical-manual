@@ -48,3 +48,19 @@ The tables of a tool list its operands (with their kind, and whether one is requ
 | `mktemp` | Makes a file or folder with a new name | [Copying and removing](files/changing.md#mktemp) |
 | `sync` | Writes files to storage | [Copying and removing](files/changing.md#sync) |
 | `dd` | Copies blocks with conversions | [Copying and removing](files/changing.md#dd) |
+| `cat` | Copies files to standard output | [Reading and selecting text](text/index.md#cat) |
+| `head` | Writes the first lines or bytes | [Reading and selecting text](text/index.md#head) |
+| `tail` | Writes the last lines or bytes, and follows | [Reading and selecting text](text/index.md#tail) |
+| `tee` | Copies input to files and standard output | [Reading and selecting text](text/index.md#tee) |
+| `cut` | Writes selected columns or fields | [Reading and selecting text](text/index.md#cut) |
+| `grep` | Writes the lines that match a pattern | [Reading and selecting text](text/index.md#grep) |
+| `less` | Shows text one screen at a time | [Reading and selecting text](text/index.md#less) |
+| `sort` | Sorts lines | [Sorting, counting and making text](text/transforming.md#sort) |
+| `uniq` | Writes runs of equal lines once | [Sorting, counting and making text](text/transforming.md#uniq) |
+| `tr` | Translates, deletes and squeezes characters | [Sorting, counting and making text](text/transforming.md#tr) |
+| `wc` | Counts lines, words and bytes | [Sorting, counting and making text](text/transforming.md#wc) |
+| `seq` | Writes a sequence of numbers | [Sorting, counting and making text](text/transforming.md#seq) |
+| `printf` | Writes a format with arguments | [Sorting, counting and making text](text/transforming.md#printf) |
+| `echo` | Writes its arguments | [Sorting, counting and making text](text/transforming.md#echo) |
+| `yes` | Writes a line again and again | [Sorting, counting and making text](text/transforming.md#yes) |
+| `base64` | Encodes and decodes Base64 | [Sorting, counting and making text](text/transforming.md#base64) |

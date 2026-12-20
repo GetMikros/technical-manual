@@ -205,6 +205,8 @@
 - [Programs](user/programs/index.md)
   - [File listing](user/programs/files/index.md)
     - [Copying and removing](user/programs/files/changing.md)
+  - [Reading and selecting text](user/programs/text/index.md)
+    - [Sorting, counting and making text](user/programs/text/transforming.md)
 
 ---
 
