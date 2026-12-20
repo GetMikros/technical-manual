@@ -5,7 +5,7 @@ description: The libraries for the graphical session. This page covers the Wayla
 
 ## Overview
 
-Three libraries serve the graphical session. `mikros-wlwire` reads and writes the messages that a Wayland client and the compositor exchange over a channel. `mikros-xkb` wraps the keyboard map library `xkbcommon`, which turns key presses into symbols and text. `mikros-curpack` reads and writes the cursor theme file, `.curpack`, and rasterizes a cursor's frame. They use the standard library; `mikros-xkb` links the `xkbcommon` port, which the build tool makes before the programs that use it.
+Three libraries serve the graphical session. `mikros-wlwire` reads and writes the messages that a Wayland client exchanges with the compositor over a channel; the compositor has a reader and writer of its own and does not use the library. `mikros-xkb` wraps the keyboard map library `xkbcommon`, which turns key presses into symbols and text. `mikros-curpack` reads and writes the cursor theme file, `.curpack`, and rasterizes a cursor's frame. They use the standard library; `mikros-xkb` links the `xkbcommon` port, which the build tool makes before the programs that use it.
 
 The page depends on [the compositor](../../programs/compositor/index.md) and [the seats](../../services/sessionmgr/seats.md) for what they do with these formats. The settings app and the files app use `wlwire`, the compositor and the console use `xkb`, and the compositor and the build tool use `curpack`.
 

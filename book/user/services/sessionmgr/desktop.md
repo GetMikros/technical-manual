@@ -156,7 +156,7 @@ The manifest provides `wayland`, `mikros.desktop.Opener` and `mikros.desktop.Fil
 | A process of the greeter account, user 1, while the compositor in greeter mode runs | `wayland` | `Compositor.Connect` of the greeter's compositor. |
 | Any other client, or when no compositor runs for it | Any | The server end is dropped, which closes the connection, and nothing is logged. |
 
-The three messages are one-way. The identity is the `ClientIdentity` that the service manager forwarded. A failed send is logged as "forwarding a {protocol} connection failed". The client's user is compared with the desktop's user only: a process of that user in the text session is forwarded as well. The greeter's compositor takes `wayland` only, so an opener or file picker connection from the greeter account is dropped.
+The three messages are one-way. The identity is the `ClientIdentity` that the service manager forwarded. A failed send is logged as "forwarding a {protocol} connection failed". The client's user is compared with the desktop's user only: a process of that user in the text session is forwarded as well. The greeter's compositor takes `wayland` only, so an opener or file picker connection from the greeter account is dropped. The compositor of a user's session serves `Connect` only; it logs and drops `ConnectOpener` and `ConnectFilePicker` too (see [the compositor](../../programs/compositor/index.md#connections)).
 
 ### The Session channel
 

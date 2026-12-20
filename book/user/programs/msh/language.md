@@ -19,7 +19,7 @@ description: The syntax and values of msh, the shell of Mikros. The lexical rule
 | Statement ends | A line feed, a carriage return, `;`, the end of the text, and `}` inside a block. Only spaces and a comment may stand between the end of a statement and the next. |
 | Keywords | `let if for while match fn param try use return delete extern`, recognized only at the start of a statement and only as a whole word (not followed by a letter, digit, `_`, `-` or `.`). `else`, `catch`, `in`, `from`, `cached`, `complete`, `not`, `and`, `or`, `true`, `false`, `null` and `_` have a meaning only in the forms that name them. |
 | Names | A name starts with an ASCII letter or `_` and goes on with letters, digits, `_` and `-`; a variable's name has letters, digits and `_` only. |
-| Bare words | End at a blank or one of `| ; & > < ( ) { } [ ]`. `#`, `=`, `,`, `*`, `?` and a `~` after the first character are ordinary, and a `$` before a letter or `_` starts a variable. A bare word has no backslash escape. |
+| Bare words | End at a blank or one of `\| ; & > < ( ) { } [ ]`. `#`, `=`, `,`, `*`, `?` and a `~` after the first character are ordinary, and a `$` before a letter or `_` starts a variable. A bare word has no backslash escape. |
 | Single quotes | `'...'` holds any characters, a line feed included, with no escape, and ends at the next `'`. |
 | Double quotes | `"..."` takes the escapes `\n \t \r \0 \" \\ \$ \{ \}` and `\u{H}` with one to six hexadecimal digits for a Unicode scalar value, and any other `\` is an error (`` `\x` is not an escape ``). `$name` interpolates a variable, with a path such as `$name.field.0`; `{expr}` interpolates an expression; a `$` that no name follows is itself. A line feed may stand inside. |
 | Keys and field names | A name, or single quotes, or double quotes with no interpolation. |
@@ -33,7 +33,7 @@ A block is statements separated by line feeds or `;`. A statement is:
 | Form | Syntax |
 |---|---|
 | A pipeline | `command ( \| command )* [&]`; a command is a list of words and redirections in any order with at least one word, with `NAME=value` or `env.NAME=value` words before it that set its environment, or `(expression)` alone; an argument is a word, `{ block }`, `[list]` or `(expression)` |
-| Redirections | `> WORD`, `>> WORD`, `< WORD`, `2> WORD`, `2>&1`, `>&2`; a target is a word or `(expression)`; there is no `2>>`. `&&` and `||` do not exist. |
+| Redirections | `> WORD`, `>> WORD`, `< WORD`, `2> WORD`, `2>&1`, `>&2`; a target is a word or `(expression)`; there is no `2>>`. `&&` and `\|\|` do not exist. |
 | An expression | One that starts with `$ ( " ' [ {`, a number, or `not true false null`; it may be piped with `\|` into commands. A statement that begins with a quote or a variable is an expression, so it cannot be a command name. |
 | Assignment | `TARGET = value`, `TARGET += value`, `TARGET -= value`, the target a name or `env.NAME` with an optional path (`.field`, `.0`); the tight form `NAME=value` with no spaces takes one word or one expression, and when a command follows it is an environment prefix of that command instead |
 | `let` | `let NAME = value` |

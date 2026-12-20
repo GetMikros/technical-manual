@@ -153,7 +153,7 @@ To announce the selection, the compositor makes a `wl_data_offer` of version 3 f
 
 ### Fractional scale and viewports
 
-Every output is at scale 100 percent. `get_fractional_scale(id, surface)` sends `preferred_scale` of 120 at once, once, and never again; a second object for a surface is `FRACTIONAL_SCALE_EXISTS`, `the surface has a fractional scale object`.
+Every output is at scale 100 percent, which is the scale 1 that `wl_output` reports and which this protocol counts as 120 (in 120ths). `get_fractional_scale(id, surface)` sends `preferred_scale` of 120 at once, once, and never again; a second object for a surface is `FRACTIONAL_SCALE_EXISTS`, `the surface has a fractional scale object`.
 
 `get_viewport(id, surface)` makes a viewport; a second one for a surface is `VIEWPORT_EXISTS`, `the surface has a viewport`. `set_source(x, y, w, h)` takes 24.8 fixed-point numbers and unsets the source when all four are -1; a negative origin or an empty area is `BAD_VALUE`, `a source with a negative origin or no area`. `set_destination(w, h)` unsets with (-1, -1); a size that is not positive is `BAD_VALUE`, `a destination without area`. A request on a viewport whose surface is gone is `NO_SURFACE`, `the surface is gone`. At a commit, a source of fractional size and no destination is `BAD_SIZE`, `a source of fractional size and no destination`, and a source that does not fit the buffer (its size divided by the scale, swapped for a transform of 90 or 270 degrees, flipped or not) is `OUT_OF_BUFFER`, `a source that reaches past the buffer`. The size of the surface is the destination, else the size of the source, else the size of the buffer.
 

@@ -15,7 +15,7 @@ A grab is a pointer action that the compositor owns until a button is released: 
 
 ### Shortcuts
 
-The server sees every key press before the client. A key that a shortcut takes is added to a set of swallowed keys, and its release is also not sent. "Super" and "Alt" mean either key of the pair. When the focused window has a shortcut inhibitor (see [the protocol page](protocols.md)), all the shortcuts are off, pending arrows are dropped, and the key goes to the client.
+The server sees every key press before the client. A key that a shortcut takes is added to a set of swallowed keys, and its release is also not sent. "Super" and "Alt" mean either key of the pair. When the focused window has a shortcut inhibitor (see [the protocol page](protocols.md)), all the shortcuts of the server are off (those of the program, Ctrl+Alt with F2 to F7, are not), pending arrows are dropped, and the key goes to the client.
 
 ## Behavior
 
