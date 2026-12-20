@@ -189,6 +189,10 @@
       - [Reference](user/drivers/display/basicgraphics/reference.md)
     - [virtiogpu](user/drivers/display/virtiogpu/index.md)
       - [Reference](user/drivers/display/virtiogpu/reference.md)
+- [Libraries](user/lib/index.md)
+  - [Packages and archives](user/lib/packages/index.md)
+    - [The .mika format](user/lib/packages/mika/index.md)
+      - [Reference](user/lib/packages/mika/reference.md)
 
 ---
 

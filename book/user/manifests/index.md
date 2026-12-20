@@ -23,7 +23,7 @@ xtask puts the files into the boot image and the system image, as the `[package.
 | Grant list | `permissions.yaml` at the root of the base copy `/system/apps/system.mikros.<name>` of a system app | The app's ID | Service manager, install service, xtask |
 | Storage profiles | `config/storage/profiles.yaml` of the root file system | None | Device manager |
 
-A service or program is a component with a binary under `/system`. A package service has its binary under `/apps/<id>/`. The manifest of a package is a different file, `manifest.yaml`, whose `services` map gives each service key a path in the package, and whose `driver` key names `driver.yaml`.
+A service or program is a component with a binary under `/system`. A package service has its binary under `/apps/<id>/`. The manifest of a package is a different file, `manifest.yaml`, whose `services` map gives each service key a path in the package, and whose `driver` key names `driver.yaml`. The keys that the package library reads are in [Keys of manifest.yaml](../lib/packages/mika/reference.md#keys-of-manifestyaml).
 
 ### Names and files
 
