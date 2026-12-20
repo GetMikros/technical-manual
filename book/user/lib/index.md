@@ -17,8 +17,8 @@ There are 34 libraries. The ones that file system and device drivers share are d
 | bootfs | `mikros-bootfs` | The boot image as a read-only file system | [The boot file system library](images/bootfs/index.md) |
 | bootimage | `mikros-bootimage` | The index of the boot image | [Boot image and file server libraries](images/index.md#the-boot-image-bootimage) |
 | casefold | `mikros-casefold` | Unicode simple case folding | [Text and data libraries](text/index.md#case-folding-casefold) |
-| cli | `mikros-cli` | The base of the command-line programs | Command line libraries |
-| command | `mikros-command` | Reaching services from a command | Command line libraries |
+| cli | `mikros-cli` | The base of the command-line programs | [Command line libraries](commands/index.md) |
+| command | `mikros-command` | Reaching services from a command | [Command line libraries](commands/index.md) |
 | curpack | `mikros-curpack` | Cursor theme files | Wayland wire, keymap and cursor theme libraries |
 | display | `mikros-display` | The pixel conversion and the log screen of the display drivers | [Display drivers and the GPU protocols](../drivers/display/index.md) |
 | evdev | `mikros-evdev` | The event model of input devices | [Shared driver code](../drivers/shared.md) |
@@ -33,15 +33,15 @@ There are 34 libraries. The ones that file system and device drivers share are d
 | logview | `mikros-logview` | Log lines for the screen | [Text and data libraries](text/index.md#log-lines-logview) |
 | manifest | `mikros-manifest` | Manifests, grants, profiles, paths and start order | [Manifests](../manifests/index.md) |
 | mika | `mikros-mika` | The `.mika` package format | [Packages and the .mika format](packages/mika/index.md) |
-| prefs | `mikros-prefs` | The settings service's engine and store | Settings and account libraries |
+| prefs | `mikros-prefs` | The settings service's engine and store | [Settings and account libraries](config/index.md) |
 | printf | `mikros-printf` | The number conversions of `printf` | [Text and data libraries](text/index.md#number-conversions-printf) |
 | runtrack | `mikros-runtrack` | The state of running files | [Boot image and file server libraries](images/index.md#files-that-run-runtrack) |
-| schema | `mikros-schema` | Settings schemas | Settings and account libraries |
-| settings | `mikros-settings` | The preferences client of apps | The settings client library |
+| schema | `mikros-schema` | Settings schemas | [Settings and account libraries](config/index.md) |
+| settings | `mikros-settings` | The preferences client of apps | [The settings client library](config/settings/index.md) |
 | storage | `mikros-storage` | The block protocols and the code of the disk drivers | [Shared driver code](../drivers/shared.md) |
-| sums | `mikros-sums` | The checksum commands' core | Command line libraries |
+| sums | `mikros-sums` | The checksum commands' core | [Command line libraries](commands/index.md) |
 | tz | `mikros-tz` | Time zones | [Text and data libraries](text/index.md#time-zones-tz) |
-| userdb | `mikros-userdb` | User records and password hashes | Settings and account libraries |
+| userdb | `mikros-userdb` | User records and password hashes | [Settings and account libraries](config/index.md) |
 | virtio | `mikros-virtio` | The virtio transport | [Shared driver code](../drivers/shared.md) |
 | wlwire | `mikros-wlwire` | Wayland messages | Wayland wire, keymap and cursor theme libraries |
 | xkb | `mikros-xkb` | The keyboard map wrapper | Wayland wire, keymap and cursor theme libraries |
@@ -52,8 +52,8 @@ There are 34 libraries. The ones that file system and device drivers share are d
 
 - **Packages and archives:** mika, zipfile and extract, in [Package and archive libraries](packages/index.md).
 - **Boot image and file servers:** bootimage, bootfs, loader, runtrack and acl, in [Boot image and file server libraries](images/index.md).
-- **Settings, accounts and manifests:** manifest, schema, prefs, settings and userdb, in Settings and account libraries.
+- **Settings, accounts and manifests:** manifest, schema, prefs, settings and userdb, in [Settings and account libraries](config/index.md).
 - **Text and data:** yaml, glob, printf, casefold, tz and logview, in [Text and data libraries](text/index.md).
-- **Command line:** cli, command and sums, in Command line libraries.
+- **Command line:** cli, command and sums, in [Command line libraries](commands/index.md).
 - **Graphics session:** wlwire, xkb and curpack, in Wayland wire, keymap and cursor theme libraries.
 - **Drivers:** storage, virtio, gpudev, display, inputdev, evdev, fatserver, fat and exfat, in [Drivers](../drivers/index.md).

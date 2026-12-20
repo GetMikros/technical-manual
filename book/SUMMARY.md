@@ -195,7 +195,12 @@
       - [Reference](user/lib/packages/mika/reference.md)
   - [Boot image and file servers](user/lib/images/index.md)
     - [Boot file system](user/lib/images/bootfs/index.md)
+  - [Settings and accounts](user/lib/config/index.md)
+    - [Settings client](user/lib/config/settings/index.md)
+      - [C interface](user/lib/config/settings/reference.md)
   - [Text and data](user/lib/text/index.md)
+  - [Command line](user/lib/commands/index.md)
+    - [Argument library](user/lib/commands/cli/index.md)
 
 ---
 
