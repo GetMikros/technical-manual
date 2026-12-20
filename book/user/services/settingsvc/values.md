@@ -37,7 +37,7 @@ A transient `Set` holds its values in memory for the connection that made it, fo
 
 The limits of the changes in a call, of the keys and bytes of an app and user, of the text of an app without a schema, of the hold and the rate of transient values, and of the entries in a reply are in the [limits table](reference.md#limits-and-constants), with the error beyond each. The bytes of an app and user are the keys and values that start with `app_id/` in the user's stored values: a key counts its length, and a value counts 1 for a bool, 8 for an int or a number, its length for a text, and for a list the sum of its items' lengths each plus 1.
 
-They are counted after the change is applied, and include values that no schema declares any more. An administrator's `Set` counts them for the owner of each key it changes, and for the user layer only: a change to the system layer is not counted.
+They are counted after the change is applied, and include values that no schema declares any more. An administrator's `Set` checks them for the owner of each key it changes, against the user's values only: the system layer is not counted, but a change to it is checked against the same values of the user, which it does not change, and fails when they are already over the limit.
 
 ## Behavior
 

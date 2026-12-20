@@ -47,8 +47,8 @@ A value is valid for a setting when:
 | Type | Valid when |
 |---|---|
 | `bool` | It is a bool. |
-| `int` | It is an `i64` of at most 2^53 in size, within `min` and `max`, and, when `step` is given, a whole number of steps from `min`. |
-| `number` | It is finite, within `min` and `max`, and, when `step` and `min` are given, within 1e-9 times the larger of 1 and the number of steps of a whole number of steps from `min`. A `step` without a `min` is not checked. |
+| `int` | It is an `i64` of at most 2^53 in size, within `min` and `max`, and, when `step` is given, a whole number of steps from `min`. A `step` that is not above 0, or that has no `min`, makes the schema `invalid_bounds`. |
+| `number` | It is finite, within `min` and `max`, and, when `step` and `min` are given, within 1e-9 times the larger of 1 and the number of steps of a whole number of steps from `min`. A `step` that is not above 0, or that has no `min`, makes the schema `invalid_bounds`, so a number that is checked against a `step` always has a `min`. |
 | `string` | It is text of at most `max_length` bytes, which is at most 1024. |
 | `enum` | It is text of at most 128 bytes and, when the options are listed, one of them. A setting that takes its options from a folder or its owner accepts any text of that size. |
 | `multi_enum` | It is a list of at most 16 items, between `min_count` and `max_count`, of at most 64 bytes each, with no item twice and each a listed option, or any text for a setting that takes its options from a folder or its owner. |
