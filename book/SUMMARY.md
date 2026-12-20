@@ -219,6 +219,11 @@
   - [The text console](user/programs/console/index.md)
     - [Terminal emulation](user/programs/console/terminal.md)
     - [Authorization prompt](user/programs/console/authorization.md)
+  - [The compositor](user/programs/compositor/index.md)
+    - [The Wayland protocol](user/programs/compositor/protocols.md)
+    - [Windows, popups and layers](user/programs/compositor/windows.md)
+    - [Tiling and snapping](user/programs/compositor/tiling.md)
+    - [Moves, resizes and settings](user/programs/compositor/interaction.md)
 - [System apps](user/apps/index.md)
 
 ---

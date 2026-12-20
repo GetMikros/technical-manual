@@ -95,3 +95,4 @@ The tables of a tool list its operands (with their kind, and whether one is requ
 | `selftest` | Runs the tests of a test image | [Setup and tests](system/session.md#selftest) |
 | `msh` | The shell | [The shell msh](msh/index.md) |
 | `console` | The text consoles | [The text console](console/index.md) |
+| `compositor` | The display server of the desktop | [The compositor](compositor/index.md) |
