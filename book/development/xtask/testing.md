@@ -5,7 +5,7 @@ description: What cargo xtask test runs and in what order, its flags and default
 
 ## Overview
 
-`cargo xtask test` runs every test of the repository. It first runs the unit tests on the build host and replays the stored corpora of the fuzz targets, then builds the test images and runs the passes of the table below in QEMU, each of which boots a test image and watches the guest. The passes are grouped into four lanes that run side by side. The command has no summary line: it exits with status 0 when every pass passed, and otherwise lists the lanes that failed. This page describes the command, and not the tests themselves. The page depends on [running the system](running.md), whose machine flags it takes, on [the ports](../../user/ports/input.md#the-tests), whose `xkbcommon` tests it runs on the host, and on [`selftest`](../../user/programs/system/session.md#selftest), which runs the system tests inside the guest.
+`cargo xtask test` runs every test of the repository. It first runs the unit tests on the build host and replays the stored corpora of the fuzz targets, then builds the test images and runs the passes of the table below in QEMU, each of which boots a test image and watches the guest. The passes are grouped into four lanes that run side by side. The command has no summary line: it exits with status 0 when every pass passed, and otherwise lists the lanes that failed. This page describes the command; [the chapter on testing](../testing/index.md) describes the tests and [their list](../testing/packages.md) says which pass runs which. The page depends on [running the system](running.md), whose machine flags it takes, on [the ports](../../user/ports/input.md#the-tests), whose `xkbcommon` tests it runs on the host, and on [`selftest`](../../user/programs/system/session.md#selftest), which runs the system tests inside the guest.
 
 ## Model
 
@@ -42,7 +42,7 @@ Each pass boots a test image or a scenario of the test init; where the second co
 
 | Lane | Pass | What it boots and checks |
 |---|---|---|
-| kernel | Kernel integration | The test disk with `uefi_selftest`; the kernel's own tests; the log has to show `uefi: GetNextVariableName returned 0x0` |
+| kernel | Kernel integration | The test disk with `uefi_selftest`; the [test init](../testing/index.md#the-test-init) runs its list of 79 tests of the kernel, the loader and the services; the log has to show `uefi: GetNextVariableName returned 0x0` |
 | kernel | AMD-Vi integration, unless `--no-iommu` | The same kernel tests, without the suites of ported software, on the AMD IOMMU; the log has to show `AMD-Vi units` |
 | kernel | Isolation integration, not in `fuzz` | The same without the suites of ported software, with kernel page-table isolation on; the log has to show `page-table isolation on` |
 | kernel | `kernel debugger scripts passed` | GDB drives the kernel through the project's scripts, with address randomization off |
@@ -52,12 +52,12 @@ Each pass boots a test image or a scenario of the test init; where the second co
 | kernel | `boot menu runs passed` | The boot menu, including the runs with a previous version on the disk |
 | kernel | `Secure Boot runs passed` | A signed image boots on the Secure Boot firmware with its key enrolled, and an unsigned one is refused |
 | system | `power-off run passed` | The power button is pressed and the machine powers off |
-| system | System tests | `selftest` runs every program of `/system/bin/tests`, in up to three boots: plain, on the AMD IOMMU unless `--no-iommu`, and with page-table isolation, not in `fuzz`; it prints the runner reads the lines of `selftest` and prints `system tests passed: N`, and the same `on AMD-Vi` and `with kernel page-table isolation` |
+| system | System tests | `selftest` runs every program of `/system/bin/tests`, in up to three boots: plain, on the AMD IOMMU unless `--no-iommu`, and with page-table isolation, not in `fuzz`; the runner reads the lines of `selftest` and prints `system tests passed: N`, and the same `on AMD-Vi` and `with kernel page-table isolation` |
 | system | `desktop run passed` and `real shell run passed`, not in `production` | The desktop test system, and the system with the real shell |
 | system | `USB volumes run passed` | Volumes on USB sticks |
 | system | `namespaces run passed`, `accounts run passed`, `live run passed` | Process namespaces, accounts and a live image |
 | system | `boot attempts run passed` | The machine restarts until the boot rolls back to the previous version |
-| disks | `root disk runs passed`, `fresh GUIDs run passed`, `dirty ESP run passed`, `missing boot disk run passed` | The root on NVMe and AHCI disks, new partition GUIDs, a dirty EFI system partition, and a missing boot disk |
+| disks | `root disk runs passed`, `fresh GUIDs run passed`, `dirty ESP run passed`, `missing boot disk run passed` | The root on NVMe and AHCI disks, a clone of the root behind an AHCI disk, new partition GUIDs, a dirty EFI system partition, and a missing boot disk |
 | disks | `bus restart runs passed`, `ACPI restart run passed` | A restart of the bus driver, on virtio, NVMe and AHCI, and of the ACPI server |
 | disks | `input run passed`, `console run passed` | PS/2 and USB input devices, and a login on console 2, after which the session of the first user on console 1 runs `ls` |
 | setup | `setup run passed` | The first-boot setup, answered through the console, and a script of commands that it types |
