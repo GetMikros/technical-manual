@@ -7,7 +7,7 @@ description: The C library keeps the table of file descriptors. This page lists 
 
 A C program names its open files, pipes, terminals and memory by small numbers. The layer of the [C library](index.md) keeps them in one table of up to 1024 entries; each entry holds a description of one of ten kinds, shared by every descriptor that was duplicated from it, and a close-on-exec flag of its own. The descriptors that a process is started with come from the handles of its startup transfer. The functions `mikros_fd_from_handle`, `mikros_handle_from_fd` and `mikros_fd_handle` move between descriptors and kernel handles.
 
-The page covers the table (`fd`), memory descriptors (`memfd`) and terminals (`terminal`). What a file or folder descriptor does is on the [files page](files.md), and polling and timers on the events page. The page depends on the [startup transfer](../index.md#starting-through-the-c-library) for the handles and on the [terminal service](../../services/termsvc/index.md) for terminals.
+The page covers the table (`fd`), memory descriptors (`memfd`) and terminals (`terminal`). What a file or folder descriptor does is on the [files page](files.md), and polling and timers on the [events page](events.md). The page depends on the [startup transfer](../index.md#starting-through-the-c-library) for the handles and on the [terminal service](../../services/termsvc/index.md) for terminals.
 
 ## Model
 

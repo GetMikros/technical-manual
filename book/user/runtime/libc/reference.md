@@ -7,7 +7,7 @@ description: The system calls that the C library handles with their numbers, the
 
 This page lists what the layer of the [C library](index.md) answers. A system call arrives in `__mikros_syscall` with a Linux x86-64 number and up to six arguments, and returns a value or the negated error number. A number that the table does not list returns `ENOSYS`. The exported functions are the ones that C programs, musl's patches and the Rust standard library call. The constants and layouts come after them, then the tables of errors.
 
-Each area has a page that explains the behavior: [descriptors](descriptors.md), [files](files.md), [memory, threads and time](memory.md), events and processes.
+Each area has a page that explains the behavior: [descriptors](descriptors.md), [files](files.md), [memory, threads and time](memory.md), [events](events.md) and [processes](processes.md).
 
 ## Syscalls
 
@@ -55,7 +55,7 @@ Each area has a page that explains the behavior: [descriptors](descriptors.md), 
 | Numbers | Calls | Behavior |
 |---|---|---|
 | 228, 35, 230 | `clock_gettime`, `nanosleep`, `clock_nanosleep` | [Memory, threads and time](memory.md) |
-| 7, 271, 23, 270 | `poll`, `ppoll`, `select`, `pselect6` | Events |
+| 7, 271, 23, 270 | `poll`, `ppoll`, `select`, `pselect6` | [Events](events.md) |
 | 213, 291, 233, 232, 281 | `epoll_create`, `epoll_create1`, `epoll_ctl`, `epoll_wait`, `epoll_pwait` | `epoll_wait` is `epoll_pwait` with no mask |
 | 283, 286, 287 | `timerfd_create`, `timerfd_settime`, `timerfd_gettime` | |
 | 13, 14, 127, 130, 34, 128, 131 | `rt_sigaction`, `rt_sigprocmask`, `rt_sigpending`, `rt_sigsuspend`, `pause`, `rt_sigtimedwait`, `sigaltstack` | |
@@ -65,7 +65,7 @@ Each area has a page that explains the behavior: [descriptors](descriptors.md), 
 
 | Numbers | Calls | Behavior |
 |---|---|---|
-| 39, 110 | `getpid`, `getppid` | Processes |
+| 39, 110 | `getpid`, `getppid` | [Processes](processes.md) |
 | 102, 107, 104, 108, 115 | `getuid`, `geteuid`, `getgid`, `getegid`, `getgroups` | The first four return the same number |
 | 109, 121, 112, 124 | `setpgid`, `getpgid`, `setsid`, `getsid` | |
 | 59, 61 | `execve`, `wait4` | |
@@ -101,7 +101,7 @@ These are the functions that a program, musl or the standard library calls by na
 
 ### Services and the log
 
-The functions are those of the services table, with the types `mikros_client_t` (process ID, user, app ID of at most 128 bytes with its `NUL`, and the kernel object ID of the client), `mikros_service_status_t` and `mikros_log_record_t` (sequence, time stamps, process ID, app ID, severity, and a message of at most 1024 bytes with its `NUL`).
+The functions are those of the [services](processes.md#services) table, with the types `mikros_client_t` (process ID, user, app ID of at most 128 bytes with its `NUL`, and the kernel object ID of the client), `mikros_service_status_t` and `mikros_log_record_t` (sequence, time stamps, process ID, app ID, severity, and a message of at most 1024 bytes with its `NUL`).
 
 ### Without a header
 
@@ -113,7 +113,7 @@ The functions are those of the services table, with the types `mikros_client_t` 
 | `__mikros_runpath(path, origin, buf, len)`, `__mikros_library_path(kind, buf, len)`, `__mikros_library_file(name, buf, len)` | [Dynamic libraries](index.md#dynamic-libraries) |
 | `__mikros_cpu_count()`, `__mikros_sched_affinity(...)`, `__mikros_thread_affinity(...)` | [Affinity](memory.md#affinity) |
 | `__mikros_timezone(buf, len, refresh)` | [Clocks](memory.md#clocks) |
-| `__mikros_user(...)`, `__mikros_group(...)` | Users and groups |
+| `__mikros_user(...)`, `__mikros_group(...)` | [Users and groups](processes.md#users-and-groups) |
 | `__mikros_clone`, `__mikros_unmapself`, `__mikros_thread_joined` | [Threads](memory.md#ending-a-thread) |
 | `pthread_yield` | `sched_yield` |
 | `mikros_<name>` | One function for each system call of the kernel, generated at build time from the kernel's table of system calls, such as `mikros_handle_close`; the standard library and the layer call them |

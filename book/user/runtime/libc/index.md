@@ -7,7 +7,7 @@ description: The Mikros C library is musl with a layer that carries out Linux sy
 
 The C library of Mikros is musl 1.2.5 with a layer below it, the package `mikros-libc`. Musl makes every system call with a Linux x86-64 number, and the layer takes each in one function, `__mikros_syscall`, and carries it out with kernel calls and MIDL calls to the process manager, the file servers and the services. The layer also receives the startup transfer, keeps the table of descriptors that C programs use, and exports functions that give a program the handles behind its descriptors.
 
-The layer is built twice. `libc.slib` is linked with musl into every static program. With the feature `shared` it is `libc.dlib`, the shared library that is also the dynamic linker. It is written in Rust without the standard library, on [`mikros-rt`](../index.md), which gives it the startup receiver, the MIDL interfaces and the system calls. Programs written in C, C++ or Rust with the standard library start in it.
+The layer is built twice. `libc.slib` is linked with musl into every static program. With the feature `shared` it is `libc.dlib`, the shared library that is also the dynamic linker. It is written in Rust without the standard library, on [`mikros-rt`](../index.md), which gives it the startup receiver, the MIDL interfaces and the system calls. Programs written in C, C++ or Rust with the [standard library](../std/index.md) start in it.
 
 The page depends on the [startup transfer](../index.md#starting-through-the-c-library), the [process manager](../../processmgr/index.md), whose `Launcher` the layer calls for processes, and the file servers named by [manifests](../../manifests/index.md) and [services](../../services/index.md). Musl itself, with its patches, is the port `musl` and is not described here. The syscalls, the exported functions, the constants and the errors are in the [reference](reference.md).
 
@@ -32,8 +32,8 @@ The page depends on the [startup transfer](../index.md#starting-through-the-c-li
 | Descriptors, memory descriptors, terminals | [Descriptors](descriptors.md) | `fd`, `memfd`, `terminal` |
 | Files, folders, paths | [Files](files.md) | `fs`, `files`, `stat`, `dir`, `io` |
 | Memory, threads, time | [Memory, threads and time](memory.md) | `privmap`, `thread`, `futex`, `clock`, `affinity` |
-| Polling, timers, signals | Events | `poll`, `epoll`, `timerfd`, `signal` |
-| Processes, services, users | Processes | `process`, `spawn`, `services`, `users`, `uname`, `sysinfo` |
+| Polling, timers, signals | [Events](events.md) | `poll`, `epoll`, `timerfd`, `signal` |
+| Processes, services, users | [Processes](processes.md) | `process`, `spawn`, `services`, `users`, `uname`, `sysinfo` |
 | Dispatch, errors | [reference](reference.md) | `syscall`, `errno`, `lock` |
 
 ### Errors
