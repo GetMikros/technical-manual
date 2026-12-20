@@ -11,7 +11,7 @@ Wayland is the protocol between the compositor and the programs that show window
 
 ### The pin and the build
 
-The port is Wayland 1.24.0. Only the client library is built: `libwayland.dlib`, which needs neither sockets nor `libffi`. xtask configures the project with Meson as a static library with the options `libraries=true`, no scanner, no tests and no documentation, links the objects into a shared library with the soname `libwayland.dlib`, and writes the pkg-config files `wayland-client`, `wayland-cursor` and `wayland-egl`, each with `-lwayland`. The headers `wayland-*.h` are in the sysroot. The library is in the system image of the desktop edition alone.
+The port is Wayland 1.24.0. Only the client side is built, as `libwayland.dlib`, which needs neither sockets nor `libffi`: the client library and, by patch 0005, the cursor library and the library of the EGL window functions; there is no server. xtask configures the project with Meson as a static library with the options `libraries=true`, no scanner, no tests and no documentation, links the objects into a shared library with the soname `libwayland.dlib`, and writes the pkg-config files `wayland-client`, `wayland-cursor` and `wayland-egl`, each with `-lwayland`. The headers `wayland-*.h` are in the sysroot. The library is in the system image of the desktop edition alone.
 
 `wayland-scanner`, the program that generates code from protocol files, runs on the build host. xtask builds it from the same source and patches with Meson into `target/ported/wayland-scanner`, with the options of the host's build, not of the one for Mikros. Mesa and SDL3 use it. The host scanner is configured only when `build.ninja` is missing from its build folder, so a change of its source or patches does not configure it again.
 
@@ -52,7 +52,7 @@ The port is the protocol files of the wlroots project, at a commit, from which t
 ## Invariants
 
 - A client library of Mikros speaks to the compositor over a channel, never a socket.
-- The compositor's protocol files come from the pinned ports, and the folder that its build reads holds those nine files and no other.
+- The nine protocol files that the compositor takes from the Wayland ports come from the pinned ports, and the folder that its build reads holds those nine and no other; the compositor's own `protocols` folder holds its Mikros extensions.
 - The host scanner and the library are built from the same source and the same patches.
 
 ## Failure modes

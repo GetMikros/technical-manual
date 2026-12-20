@@ -84,7 +84,7 @@ The vector that musl gets is `argc`, the `argv` pointers and a null, the `envp` 
 
 `libc.slib` has the whole start above in `__mikros_start`, which relocates the image first, so that the relocation does not wait for the transfer.
 
-`libc.dlib` is the dynamic linker. The linker saves the bootstrap handle and calls `__mikros_dynamic_start`, which does the receive and returns the vector; it then jumps to the program's entry with `EDI` 0. The program's own `__mikros_start` only runs `run`. The vector is null until the receive has stored it, and the shared `__mikros_start` takes no part in it and does not guard against a call before it. `__mikros_system_process` tells the linker whether the process is a system process, so that it leaves out the library search path of the environment for system components.
+`libc.dlib` is the dynamic linker; the system image carries a copy of it as `ld-mikros.dlib`, the interpreter that programs name. The linker saves the bootstrap handle and calls `__mikros_dynamic_start`, which does the receive and returns the vector; it then jumps to the program's entry with `EDI` 0. The program's own `__mikros_start` only runs `run`. The vector is null until the receive has stored it, and the shared `__mikros_start` takes no part in it and does not guard against a call before it. `__mikros_system_process` tells the linker whether the process is a system process, so that it leaves out the library search path of the environment for system components.
 
 ### The startup handles
 
@@ -94,9 +94,10 @@ The handles of a transfer that no descriptor took stay with the layer in a list,
 
 A dynamic library is named by a bare file name or by `<id>:<path>`. The name `<id>:<path>` is the file `<id>/<path>.dlib`; its parts are not empty, are not `.` or `..`, hold no `:`, and the ID holds no `/`. The linker looks in this order:
 
-1. The `DT_RUNPATH` entries of the object that needs the library, only those that start with `$ORIGIN` or `${ORIGIN}`, contain no other `$`, and stay within the program's package. The origin of the main program is the path that it started from. A process with no bundle has none.
-2. The `libraries` folder of the package, `__mikros_library_path`.
-3. For a bare name, `/system/libraries`; for `<id>:<path>`, `/libraries`.
+1. The folders of `LD_LIBRARY_PATH`, unless the process is a system process.
+2. The `DT_RUNPATH` entries of the object that needs the library, only those that start with `$ORIGIN` or `${ORIGIN}`, contain no other `$`, and stay within the program's package. The origin of the main program is the path that it started from. A process with no bundle has none.
+3. The `libraries` folder of the package, `__mikros_library_path`.
+4. For a bare name, `/system/libraries`; for `<id>:<path>`, `/libraries`.
 
 `__mikros_runpath`, `__mikros_library_path` and `__mikros_library_file` give these results to the linker, and write a result only when it fits the buffer; the return value is the length that it needs. The loading of the files is in the linker patches of musl and not in this layer.
 

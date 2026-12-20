@@ -68,7 +68,8 @@ Replaces `[source]`. All seven keys are required, non-empty strings, and no othe
 | `.mikros-patches` | In the unpacked source: a hash of the names and the contents of the patches |
 | `.mikros-configured` | In `target/ported/NAME`: the configure command, the cross or toolchain file, the patch stamp and the soname of the C library |
 | `ARCHIVE.verified` | Next to an archive: its size and time, which tell that its checksum was checked |
-| `cargo xtask image` | Prints the commit of each prebuilt library that the image holds |
+
+`cargo xtask image` prints the commit of each prebuilt library that the image holds.
 
 ### Pinned versions
 
@@ -83,7 +84,7 @@ The pins of LLVM, Meson, CMake and glslang are in xtask itself and not in a `por
 
 ## Errors
 
-| Text | Where |
+| Text | When it appears |
 |---|---|
 | `reading PATH`, `in PATH` | A `port.toml` cannot be read, or has a TOML error, which follows |
 | `the file has an unknown key K` | A top-level key other than the five tables |

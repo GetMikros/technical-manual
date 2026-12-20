@@ -41,7 +41,7 @@ The patches are applied in the order of their numbers. Where a patch calls a fun
 
 **0011, `realpath` and volumes.** Before it returns, `realpath` passes its result through `__mikros_volume_path`, which rewrites a path under `/volumes/NAME` to `/volumes/ID`, the file system's ID that the volume's server gives. Other paths are unchanged, and so is a volume path whose volume gives no ID or the same name as its ID. When the result does not fit, the call fails as for a path that is too long.
 
-**0012, the birth time.** In `struct stat` of x86-64 the three spare words become a `struct timespec` called `st_birthtim` and one spare word, so the size of the structure is the same. The layer fills it with the time that the node was created.
+**0012, the birth time.** In `struct stat` of x86-64 the three spare words become a `struct timespec` called `st_birthtim` and one spare word, so the size of the structure is the same. The layer fills it with the time that the node was created. The Rust standard library port reads the same two words as `st_birthtime` and `st_birthtime_nsec`.
 
 **0013, the time zone.** When `TZ` is not set, musl reads the file `/system/share/zoneinfo/NAME`, where the name comes from the time service through `__mikros_timezone`, instead of `/etc/localtime`. The name is asked again at every `tzset`. A name that the layer refuses (empty, absolute, with a `.` or `..` part, or too long for the buffer) or a file that cannot be read gives UTC.
 

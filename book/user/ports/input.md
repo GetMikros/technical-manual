@@ -9,7 +9,7 @@ Five ports give the system its keyboard layouts, its fonts and its time zones. `
 
 ## xkbcommon
 
-The port is libxkbcommon 1.13.2, built with Meson without the parts that need X11, Wayland or libxml2, none of which Mikros has, and without its documentation, shell completions and the registry library. It produces `libxkbcommon.dlib`, with its headers and `xkbcommon.pc`, in the sysroot, and the library in every image; the program `xkbcli` is built and checked, not installed. The console and the compositor link it through `mikros-xkb`, and SDL3 links it.
+The port is libxkbcommon 1.13.2, built with Meson with its X11 and Wayland tools and its keyboard registry library switched off (the registry needs libxml2, which Mikros does not have), and without its documentation and shell completions. It produces `libxkbcommon.dlib`, with its headers and `xkbcommon.pc`, in the sysroot, and the library in every image; the program `xkbcli` is built and checked, not installed. The console and the compositor link it through `mikros-xkb`, and SDL3 links it.
 
 The library looks for keyboard maps in its default folder, `/system/share/X11/xkb`, and in two folders of extensions that it would otherwise derive only from an installed `xkeyboard-config`: `/system/share/X11/xkb.d` (versioned) and `/system/share/xkeyboard-config.d` (unversioned). The build gives it these folders as options. It also gives the tests' data folder on Mikros, `/system/share/xkbcommon-tests/test/data`, which is below the port's test source.
 
@@ -21,7 +21,7 @@ The library looks for keyboard maps in its default folder, `/system/share/X11/xk
 
 ### The tests
 
-`xkbcommon` is the one port whose tests xtask runs: its `[tests]` table names `test/data`, and a file `tests.txt` in the port says what each test of its suite is expected to do on Mikros. A line is a test's name and `pass`, `host` (it passes on the build host instead), `expected-fail` (it fails until something is there) or `excluded` (it is not run); the last two also carry the IDs of the requirements that say why. The test runner is part of a boot image of its own; it runs a test with ten times the time that Meson gives it, since it may run emulated.
+`xkbcommon` is the one port whose tests xtask runs: its `[tests]` table names `test/data`, and a file `tests.txt` in the port says what each test of its suite is expected to do on Mikros. A line is a test's name and `pass`, `host` (it passes on the build host instead), `expected-fail` (it fails until something is there) or `excluded` (it is not run); the last two also carry the reason. The test runner is part of a boot image of its own; it runs a test with ten times the time that Meson gives it, since it may run emulated.
 
 ## xkeyboard-config
 

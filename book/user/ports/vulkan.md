@@ -5,7 +5,7 @@ description: The ports vulkan-headers, vulkan-loader and mesa. The Mikros extens
 
 ## Overview
 
-Programs reach Vulkan through the loader, `libvulkan.dlib`, and the only driver of the system is `lavapipe`, Mesa's Vulkan driver that runs on the processor. Three ports make this: `vulkan-headers`, `vulkan-loader` and `mesa`. They add two Mikros extensions to Vulkan, `VK_MIKROS_external_memory_handle` and `VK_MIKROS_external_semaphore_handle`, with which memory and semaphores are shared with the compositor as kernel objects. The page depends on [the ports chapter](index.md), on [the LLVM port](runtime.md#llvm), whose `libLLVM.dlib` Mesa links, and on [the compositor](../programs/compositor/index.md), which serves `mikros_buffer_v1` and receives what Mesa presents. Dawn uses the same headers, as the [toolkit page](toolkit.md) says.
+Programs reach Vulkan through the loader, `libvulkan.dlib`, and the Vulkan driver that the ports provide is `lavapipe`, Mesa's driver that runs on the processor. Three ports make this: `vulkan-headers`, `vulkan-loader` and `mesa`. They add two Mikros extensions to Vulkan, `VK_MIKROS_external_memory_handle` and `VK_MIKROS_external_semaphore_handle`, with which memory and semaphores are shared with the compositor as kernel objects. The page depends on [the ports chapter](index.md), on [the LLVM port](runtime.md#llvm), whose `libLLVM.dlib` Mesa links, and on [the compositor](../programs/compositor/index.md), which serves `mikros_buffer_v1` and receives what Mesa presents. Dawn uses the same headers, as the [toolkit page](toolkit.md) says.
 
 ## vulkan-headers
 

@@ -7,7 +7,7 @@ description: The third-party projects that Mikros user space builds from source.
 
 A port is a third-party project that Mikros builds and ships, pinned in `user/ports/NAME/port.toml` with its Mikros changes beside it as patch files. There are 22 ports: the C library musl, LLVM and its C++ runtimes, the graphics stack (Vulkan, Mesa, Dawn, SDL3), libwayland and its protocol files, the keyboard and font libraries, the time zone database, the ACPI library, the Linux sources of the btrfs driver, and one prebuilt library, Elegance. The ports are built by `xtask`, the build tool of the repository. This chapter says what xtask does with a port and describes each port: its pin, its patches, what it builds and where the result goes.
 
-The chapter depends on [the C library](../runtime/libc/index.md), which is the Mikros layer under musl, on the [drivers](../drivers/index.md) that link the ports `acpica` and `linux`, and on [the compositor](../programs/compositor/index.md), which generates the code of its protocols from the protocol files of three ports. The keys of `port.toml` and the errors of xtask are in the [reference](reference.md). The source URLs and checksums of the pins are not in the manual; they are in the `port.toml` files.
+The chapter depends on [the C library](../runtime/libc/index.md), which is the Mikros layer under musl, on the [drivers](../drivers/index.md) that link the ports `acpica` and `linux`, and on [the compositor](../programs/compositor/index.md), which generates the code of its protocols from the protocol files of three ports and of its own `protocols` folder. The keys of `port.toml` and the errors of xtask are in the [reference](reference.md). The source URLs and checksums of the pins are not in the manual; they are in the `port.toml` files.
 
 ## Model
 
@@ -54,7 +54,7 @@ For each port that has a source, xtask goes through these steps, each only when 
 4. **The sysroot.** What programs are built against, the headers and libraries, is installed in `target/sysroot`. The ports that other programs link are put there, among them the musl layer, libc++, the Vulkan ports, Wayland and xkbcommon; the protocol files that the compositor serves are staged for its build in `target/wayland-protocols`.
 5. **The image.** The files that the system installs are copied into the system image, in the editions that the `[editions]` table of the port names, and in every edition for a file that it does not name.
 
-A port is configured again when its stamp changes: for a Meson or CMake build the stamp holds the command, the cross or toolchain file, the patch stamp and the soname of the C library.
+A port is configured again when its stamp changes (the host `wayland-scanner` is the exception, as the [Wayland page](wayland.md#wayland) says): for a Meson or CMake build the stamp holds the command, the cross or toolchain file, the patch stamp and the soname of the C library.
 
 ### Build systems
 
@@ -79,7 +79,7 @@ The system is built in two editions, `server` and `desktop`. A port's `[editions
 
 ### Host tools
 
-The build needs tools on the build host. `cargo xtask setup` checks QEMU, GDB, `mkfs.btrfs`, `mkfs.exfat`, `cargo-fuzz`, the Python modules `mako`, `packaging` and `yaml`, `flex`, `bison`, `pkg-config` and expat; for the last six it checks only that they exist. xtask builds and pins four tools itself: LLVM 23.1.4, Meson 1.12.1, CMake 4.4.5 and glslang 16.6.0. The tools that the ports' builds use and that `setup` does not check are the host's `cmake` (for the LLVM toolchain, the bootstrap of CMake and glslang), `clang` and `clang++` (which bootstrap LLVM), `cc` (for the CRC table of the Linux port), `ninja`, `patch`, `tar`, `make`, `touch`, `zic`, `python3` and, for Dawn, the Python modules `jinja2` and `markupsafe`.
+The build needs tools on the build host. `cargo xtask setup` checks QEMU, GDB, `mkfs.btrfs`, `mkfs.exfat`, `cargo-fuzz`, the Python modules `mako`, `packaging` and `yaml`, `flex`, `bison`, `pkg-config` and expat; for `packaging`, `yaml`, `flex`, `bison`, `pkg-config` and expat it checks only that they exist. xtask builds and pins four tools itself: LLVM 23.1.4, Meson 1.12.1, CMake 4.4.5 and glslang 16.6.0. The tools that the ports' builds use and that `setup` does not check are the host's `cmake` (for the LLVM toolchain, the bootstrap of CMake and glslang), `clang` and `clang++` (which bootstrap LLVM), `cc` (for the CRC table of the Linux port), `ninja`, `patch`, `tar`, `make`, `touch`, `zic`, `python3` and, for Dawn, the Python modules `jinja2` and `markupsafe`.
 
 ## Invariants
 
