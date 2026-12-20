@@ -26,7 +26,7 @@ The library knows the object `DISPLAY` (1) that every connection has, the reques
 
 ## Keyboard maps: xkb
 
-`Keymap::new(names)` compiles the keymap of the rules `evdev`, with the model, the layout, the variant and the options of `Names`, which come from the keys of `/system/config/keyboard.yaml`, and gives nothing when `xkbcommon` cannot. A `Keymap` holds the context, the keymap and the state of the modifiers.
+`Keymap::new(names)` compiles the keymap of the rules `evdev`, with the model, the layout, the variant and the options of `Names`, which come from the keys of `/system/config/keyboard.yaml`, and gives nothing when `xkbcommon` ([the port](../../ports/input.md#xkbcommon)) cannot. A `Keymap` holds the context, the keymap and the state of the modifiers.
 
 | Function | Behavior |
 |---|---|

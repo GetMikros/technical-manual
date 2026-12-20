@@ -22,7 +22,7 @@ The device manager adds the root device `acpi` with the hardware ID `platform:ac
 | `needs` | `bus`, `ioports` | The device manager gives the channel for the device's children and the right to enable I/O ports. The `dma` need is not asked. |
 | `permissions` | `system.permissions.read`, `system.permissions.request` | The server asks the broker whether a client may power off or restart. |
 
-The package is `image = "boot"`, built on `mikros-rt` without the standard library, and its license is MPL-2.0. ACPICA is not part of the package: `cargo xtask acpica` builds a static library from a pinned release, with the glue of the package in `glue/` written in C under the BSD-3-Clause license, and the package's build script links it.
+The package is `image = "boot"`, built on `mikros-rt` without the standard library, and its license is MPL-2.0. ACPICA is not part of the package: `cargo xtask acpica` builds a static library from a [pinned release](../../../ports/hardware.md#acpica), with the glue of the package in `glue/` written in C under the BSD-3-Clause license, and the package's build script links it.
 
 ### What the server owns
 

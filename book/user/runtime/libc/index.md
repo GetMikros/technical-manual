@@ -9,7 +9,7 @@ The C library of Mikros is musl 1.2.5 with a layer below it, the package `mikros
 
 The layer is built twice. `libc.slib` is linked with musl into every static program. With the feature `shared` it is `libc.dlib`, the shared library that is also the dynamic linker. It is written in Rust without the standard library, on [`mikros-rt`](../index.md), which gives it the startup receiver, the MIDL interfaces and the system calls. Programs written in C, C++ or Rust with the [standard library](../std/index.md) start in it.
 
-The page depends on the [startup transfer](../index.md#starting-through-the-c-library), the [process manager](../../processmgr/index.md), whose `Launcher` the layer calls for processes, and the file servers named by [manifests](../../manifests/index.md) and [services](../../services/index.md). Musl itself, with its patches, is the port `musl` and is not described here. The syscalls, the exported functions, the constants and the errors are in the [reference](reference.md).
+The page depends on the [startup transfer](../index.md#starting-through-the-c-library), the [process manager](../../processmgr/index.md), whose `Launcher` the layer calls for processes, and the file servers named by [manifests](../../manifests/index.md) and [services](../../services/index.md). Musl itself, with its patches, is the port `musl`, which [the ports chapter](../../ports/runtime.md#musl) describes. The syscalls, the exported functions, the constants and the errors are in the [reference](reference.md).
 
 ## Model
 

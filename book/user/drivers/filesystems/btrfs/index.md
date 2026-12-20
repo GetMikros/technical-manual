@@ -19,7 +19,7 @@ It depends on the [partition driver](../../storage/partition/index.md) for the p
 | `kind` | `normal` | A normal driver. |
 | `permissions` | `system.permissions.read`, `system.permissions.request` | To ask the broker whether a subject may manage access lists. |
 
-The package is `image = "boot"`, built on `mikros-rt` without the standard library; its license is GPL-2.0-only, with the file `COPYING`. The package's `build.rs` links the static library `libbtrfs.a` that `cargo xtask` builds from the pinned Linux sources with the shim, and passes a linker option to keep start and stop sections. The shim's own files are under `shim/` and the Rust side of its interface under `src/linux`.
+The package is `image = "boot"`, built on `mikros-rt` without the standard library; its license is GPL-2.0-only, with the file `COPYING`. The package's `build.rs` links the static library `libbtrfs.a` that `cargo xtask` builds from the [pinned Linux sources](../../../ports/hardware.md#linux) with the shim, and passes a linker option to keep start and stop sections. The shim's own files are under `shim/` and the Rust side of its interface under `src/linux`.
 
 ### The partition's properties
 
