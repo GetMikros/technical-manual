@@ -64,3 +64,8 @@ The tables of a tool list its operands (with their kind, and whether one is requ
 | `echo` | Writes its arguments | [Sorting, counting and making text](text/transforming.md#echo) |
 | `yes` | Writes a line again and again | [Sorting, counting and making text](text/transforming.md#yes) |
 | `base64` | Encodes and decodes Base64 | [Sorting, counting and making text](text/transforming.md#base64) |
+| `tar` | Makes, lists and unpacks tar archives | [Archives and sums](archives/index.md#tar) |
+| `zip` | Makes and changes zip archives | [Archives and sums](archives/index.md#zip) |
+| `unzip` | Unpacks, lists and checks zip archives | [Archives and sums](archives/index.md#unzip) |
+| `md5sum` | Writes and checks MD5 sums | [Archives and sums](archives/index.md#md5sum-and-sha256sum) |
+| `sha256sum` | Writes and checks SHA-256 sums | [Archives and sums](archives/index.md#md5sum-and-sha256sum) |

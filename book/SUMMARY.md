@@ -207,6 +207,7 @@
     - [Copying and removing](user/programs/files/changing.md)
   - [Reading and selecting text](user/programs/text/index.md)
     - [Sorting, counting and making text](user/programs/text/transforming.md)
+  - [Archives and sums](user/programs/archives/index.md)
 
 ---
 
