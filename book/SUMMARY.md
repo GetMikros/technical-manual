@@ -244,6 +244,8 @@
   - [Checking changes and fuzzing](development/xtask/checking.md)
 - [The settings generator settingsgen](development/settingsgen/index.md)
   - [Generated settings accessors](development/settingsgen/reference.md)
+- [Testing](development/testing/index.md)
+  - [The test packages](development/testing/packages.md)
 
 ---
 
